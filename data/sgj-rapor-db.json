@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797204125096,
+  "updatedAt": 1797204130347,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -2434,7 +2434,7 @@
       "tanggalDiterima": "13 Juli 2026",
       "semester": "1 (Ganjil)",
       "tahunPelajaran": "2026/2027",
-      "waliKelas": "SITI RACHMAWATI, ",
+      "waliKelas": "SITI RACHMAWATI, S.P",
       "nipWaliKelas": "-",
       "sakit": 1,
       "izin": 0,
@@ -2638,7 +2638,7 @@
         "tanggalDiterima": 1797161308253,
         "semester": 1797161308253,
         "tahunPelajaran": 1797161308253,
-        "waliKelas": 1797204120655,
+        "waliKelas": 1797204126676,
         "nipWaliKelas": 1797161308253,
         "sakit": 1797204064640,
         "izin": 1797161308253,
@@ -2647,7 +2647,7 @@
         "ekskul": 1797161308253,
         "extraFields": 1797161308253
       },
-      "_updatedAt": 1797204120655,
+      "_updatedAt": 1797204126676,
       "_createdAt": 1797161308253,
       "_deleted": false,
       "_deletedAt": 0
