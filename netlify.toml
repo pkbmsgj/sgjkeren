@@ -3,6 +3,9 @@
   publish = "."
   command = ""
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GITHUB_OWNER,GITHUB_REPO,GITHUB_BRANCH,GITHUB_DB_PATH"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
