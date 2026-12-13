@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head>
   <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=20c84d8d-d4f7-4c48-8047-0b5a32e98629
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SGJ-RAPOR | Sistem E-Rapor PKBM Sunan Gunung Jati</title>
 
@@ -66,6 +63,25 @@
 
     .edu-bottom-nav {
       padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Indikator Live Realtime & Animasi Flash saat Nilai Masuk dari Guru Lain */
+    @keyframes sgjLivePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .sgj-live-dot {
+      animation: sgjLivePulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes sgjRowFlash {
+      0% { background-color: rgba(16, 185, 129, 0.28); }
+      100% { background-color: transparent; }
+    }
+
+    .live-flash-row {
+      animation: sgjRowFlash 1.8s ease-out;
     }
 
     /* Sembunyikan otomatis badge / watermark pihak ketiga (termasuk Netlify) */
@@ -538,10 +554,11 @@
 
       <!-- Kontrol Kanan Desktop & Tombol Menu Utama Mobile -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- Status Penyimpanan Permanen -->
-        <button type="button" onclick="switchTab('github')" id="permanent-save-badge" class="edu-menu-btn px-2 sm:px-2.5 py-1.5 rounded-xl hover:bg-emerald-500/25 border text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer bg-emerald-500/15 border-emerald-400/30 text-emerald-300" title="Status penyimpanan permanen Netlify ↔ GitHub">
-          <i class="fa-solid fa-shield-halved text-emerald-300"></i>
-          <span id="permanent-save-text" class="hidden md:inline">Sinkron GitHub Permanen</span>
+        <!-- Status Penyimpanan Permanen & Indikator Live Realtime Multi-Guru -->
+        <button type="button" onclick="switchTab('github')" id="permanent-save-badge" class="edu-menu-btn px-2 sm:px-2.5 py-1.5 rounded-xl hover:bg-emerald-500/25 border text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer bg-emerald-500/15 border-emerald-400/30 text-emerald-300" title="Status sinkronisasi realtime antar perangkat">
+          <span id="permanent-save-dot" class="w-2 h-2 rounded-full bg-emerald-400 sgj-live-dot shrink-0"></span>
+          <span id="permanent-save-text" class="hidden md:inline">Live Realtime Aktif</span>
+          <span id="realtime-peer-count" class="px-1.5 py-0.5 rounded-md bg-white/15 text-white text-[9px] font-extrabold">1 Aktif</span>
         </button>
 
         <!-- Pilihan Kertas Desktop -->
@@ -840,13 +857,7 @@
         </div>
 
         <!-- Ringkasan Laporan Hasil Impor Excel -->
-        <div id="excel-import-report" class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-xs text-emerald-950 space-y-1.5">
-              <div class="font-extrabold flex items-center gap-1.5 text-emerald-800">
-                <i class="fa-solid fa-circle-check"></i>
-                <span>Impor Excel Berhasil &amp; Tersimpan Permanen (daftar_pd-PKBM Sunan Gunung Jati-2026-12-13 13_24_59_PAKET_C_19_Kolom.xlsx)</span>
-              </div>
-              <div>Total diproses: <strong>145</strong> siswa (145 ditambahkan, 0 diperbarui). Sheet: PAKET_C_19Kolom: 145 siswa.</div>
-            </div>
+        <div id="excel-import-report" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-xs text-emerald-950 space-y-1.5"></div>
       </div>
 
       <!-- Tabel Daftar Peserta Didik -->
@@ -895,6 +906,40 @@
     <!-- TAB 2: INPUT NILAI & CAPAIAN KOMPETENSI                             -->
     <!-- =================================================================== -->
     <section id="tab-grades" class="hidden space-y-4 sm:space-y-5">
+      <!-- Bar Kolaborasi Realtime Multi-Guru (Aman Input Bersamaan) -->
+      <div class="bg-white rounded-2xl border border-emerald-200/90 shadow-xs p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-tower-broadcast"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-extrabold text-slate-900">Mode Kolaborasi Realtime Multi-Guru</span>
+              <span id="grade-realtime-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Live Realtime Instan • 17.30.29</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
+              Perubahan nilai digabung otomatis <strong>per mata pelajaran &amp; per kolom</strong> tanpa menimpa input guru lain dan langsung muncul tanpa refresh.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <i class="fa-solid fa-chalkboard-user text-blue-600 text-xs"></i>
+            <input type="text" id="teacher-identity-input" oninput="updateTeacherIdentity(this.value)" placeholder="Nama Guru / Mapel..." class="bg-transparent text-xs font-bold text-slate-800 w-36 sm:w-44 focus:outline-none" title="Identitas guru agar rekan guru lain mengetahui siapa yang sedang menginput">
+          </div>
+          <button type="button" onclick="triggerManualRealtimeRefresh()" class="edu-menu-btn px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold flex items-center gap-1.5" title="Tarik pembaruan terbaru sekarang">
+            <i class="fa-solid fa-rotate"></i>
+            <span class="hidden sm:inline">Sinkronkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Peringatan Kolaborasi jika Ada Guru Lain di Siswa yang Sama -->
+      <div id="coedit-warning-banner" class="hidden rounded-2xl border border-blue-200 bg-blue-50/90 px-4 py-2.5 text-xs text-blue-900 flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 sgj-live-dot shrink-0"></span>
+        <span id="coedit-warning-text" class="font-semibold"></span>
+      </div>
+
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-slate-200">
           <div class="flex flex-col sm:flex-row sm:items-end gap-2.5 flex-1 min-w-0">
@@ -998,7 +1043,7 @@
     <!-- =================================================================== -->
     <!-- TAB 3: PRATINJAU COVER, BIODATA & CETAK A4 / F4 / LEGAL             -->
     <!-- =================================================================== -->
-    <section id="tab-preview" class="space-y-3.5 sm:space-y-4 hidden">
+    <section id="tab-preview" class="hidden space-y-3.5 sm:space-y-4">
       <!-- Control Toolbar (Hilang saat Print) -->
       <div class="no-print bg-white rounded-2xl shadow-xs border border-slate-200 p-3.5 sm:p-4 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1167,28 +1212,49 @@
     <!-- =================================================================== -->
     <section id="tab-github" class="space-y-5 hidden">
       <!-- Banner Status Koneksi Cloud Netlify <-> GitHub Real-Time -->
-      <div id="cloud-banner" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div id="cloud-banner-icon" class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-cloud"></i>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 id="cloud-banner-title" class="text-sm sm:text-base font-extrabold text-slate-900">Terhubung Langsung ke GitHub (pkbmsgj/sgjkeren)</h2>
-              <span id="cloud-mode-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Direct GitHub API (Baca &amp; Tulis)</span>
+      <div id="cloud-banner" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="cloud-banner-icon" class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-cloud"></i>
             </div>
-            <p id="cloud-banner-desc" class="text-xs text-slate-600 mt-0.5">Data tersimpan permanen di perangkat ini dan otomatis disinkronkan langsung ke repository GitHub Anda.</p>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="cloud-banner-title" class="text-sm sm:text-base font-extrabold text-slate-900">Live Realtime Aktif: Sinkron Instan Multi-Perangkat &amp; Multi-Guru</h2>
+                <span id="cloud-mode-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Realtime Instan (&lt; 1 Detik)</span>
+              </div>
+              <p id="cloud-banner-desc" class="text-xs text-slate-600 mt-0.5">Setiap perubahan nilai, biodata, atau identitas PKBM langsung muncul di semua HP/Laptop tanpa refresh dan digabung atomik per mata pelajaran.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="syncCloudNow('pull')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <span>Ambil Data Cloud</span>
+            </button>
+            <button type="button" onclick="syncCloudNow('push')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Simpan Permanen ke Cloud</span>
+            </button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="syncCloudNow('pull')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
-            <span>Ambil Data Cloud</span>
-          </button>
-          <button type="button" onclick="syncCloudNow('push')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-            <span>Simpan Permanen ke Cloud</span>
-          </button>
+
+        <!-- Panel Info Realtime & ID Perangkat Multi-Guru -->
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-slate-400">ID Perangkat / Sesi Guru</div>
+              <div id="realtime-device-id" class="font-mono text-[11px] font-bold text-slate-800 truncate">14576847336346096505</div>
+            </div>
+            <button type="button" onclick="copyTextToClipboard(document.getElementById('realtime-device-id')?.textContent || '')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-bold text-slate-700 shrink-0">Salin</button>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Guru / Perangkat Online</div>
+            <div id="realtime-online-summary" class="text-[11px] font-bold text-emerald-700 mt-0.5 truncate">1 perangkat aktif (Guru-E0LW)</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Proteksi Input Bersamaan</div>
+            <div id="realtime-last-sync-label" class="text-[11px] font-bold text-blue-700 mt-0.5 truncate">Tersinkron 17.30.29 • Merge Per-Mapel</div>
+          </div>
         </div>
       </div>
 
@@ -1345,7 +1411,7 @@
               </button>
             </div>
 
-            <div id="gh-status-box" class="rounded-xl p-3 text-xs font-medium border bg-emerald-50 text-emerald-800 border-emerald-200">Konfigurasi GitHub (pkbmsgj/sgjkeren @ main) tersimpan permanen di perangkat ini.</div>
+            <div id="gh-status-box" class="rounded-xl p-3 text-xs font-medium border bg-emerald-50 text-emerald-800 border-emerald-200">Auto-Sync aktif: 222 data siswa otomatis terbuka dari GitHub Raw (pkbmsgj/sgjkeren).</div>
           </div>
 
           <!-- Backup & Restore JSON Lokal -->
@@ -1528,15 +1594,15 @@
   <!-- ===================================================================== -->
   <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI confirm() BROWSER)                 -->
   <!-- ===================================================================== -->
-  <div id="confirm-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+  <div id="confirm-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
         <div>
-          <h3 id="confirm-modal-title" class="text-sm font-extrabold text-slate-900">Hapus Peserta Didik?</h3>
-          <p id="confirm-modal-message" class="text-xs text-slate-600 mt-1">Apakah Anda yakin ingin menghapus data "MUHAMMAD RIZKY PRATAMA" (Paket C Kelas XI) secara permanen?</p>
+          <h3 id="confirm-modal-title" class="text-sm font-extrabold text-slate-900">Konfirmasi</h3>
+          <p id="confirm-modal-message" class="text-xs text-slate-600 mt-1">Apakah Anda yakin?</p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -1591,6 +1657,7 @@
     const appState = {
       school: { ...DEFAULT_SCHOOL },
       students: [],
+      deletedStudents: {},
       activeStudentId: null,
       paperSize: 'A4',
       activeTab: 'students',
@@ -1598,21 +1665,588 @@
       isDefaultSample: true
     };
 
-    // Status Backend Cloud Netlify Functions <-> GitHub
+    // Status Backend Cloud Netlify Functions <-> GitHub & Live Realtime Multi-Guru
     const cloudSyncState = {
       netlifyBackendAvailable: false,
       netlifyConfigured: false,
       repoLabel: '',
       lastSyncSource: '',
+      lastRemoteSha: '',
       isPushing: false,
       queuedPush: false
     };
+
+    const TEACHER_NAME_KEY = 'sgj_rapor_teacher_name_v1';
+    const DEVICE_ID_KEY = 'sgj_rapor_device_id_v1';
+
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'guru_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'guru_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+    }
+
+    function getSavedTeacherName(deviceId) {
+      try {
+        const saved = localStorage.getItem(TEACHER_NAME_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return 'Guru-' + String(deviceId || 'SGJ').slice(-4).toUpperCase();
+    }
+
+    const realtimeState = {
+      deviceId: getOrCreateDeviceId(),
+      userId: '',
+      teacherName: '',
+      firestoreActive: false,
+      peers: [],
+      pollTimer: null,
+      broadcastChannel: null,
+      lastSyncAt: 0,
+      dirtySchoolFields: new Set(),
+      dirtyStudentPatches: new Map()
+    };
+    realtimeState.userId = realtimeState.deviceId;
+    realtimeState.teacherName = getSavedTeacherName(realtimeState.deviceId);
 
     let pendingConfirmCallback = null;
     let githubAutoSyncTimer = null;
     let mobileAutoFitPreview = true;
     let mobileResizeTimer = null;
     let restoreAfterBatchPrint = false;
+
+    // =========================================================================
+    // ENGINE SMART MERGE MULTI-GURU (AMAN INPUT BERSAMAAN PER-MAPEL & PER-KOLOM)
+    // =========================================================================
+    function normalizeSubjectKey(group, name, index = 0, editableName = false) {
+      const g = String(group || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      if (editableName || g.includes('pilihan')) {
+        return `pilihan_${index}`;
+      }
+      const n = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      return `${g || 'mapel'}__${n || ('row_' + index)}`;
+    }
+
+    function ensureSchoolTimestamps(sch, fallbackTs = 0) {
+      const merged = { ...DEFAULT_SCHOOL, ...(sch || {}) };
+      const existingMap = merged._fieldUpdatedAt && typeof merged._fieldUpdatedAt === 'object' ? { ...merged._fieldUpdatedAt } : {};
+      const baseTs = Number(merged._updatedAt || fallbackTs || 0);
+      Object.keys(DEFAULT_SCHOOL).forEach(k => {
+        if (typeof existingMap[k] !== 'number') existingMap[k] = baseTs;
+      });
+      merged._fieldUpdatedAt = existingMap;
+      merged._updatedAt = Math.max(baseTs, ...Object.values(existingMap).map(v => Number(v) || 0));
+      return merged;
+    }
+
+    function ensureStudentTimestamps(st, fallbackTs = 0) {
+      if (!st || typeof st !== 'object') return st;
+      const baseTs = Number(st._updatedAt || fallbackTs || 0);
+      const fMap = st._fieldUpdatedAt && typeof st._fieldUpdatedAt === 'object' ? { ...st._fieldUpdatedAt } : {};
+
+      const trackedFields = [
+        'nama', 'nisn', 'nis', 'tempatLahir', 'tanggalLahir', 'jenisKelamin', 'agama', 'anakKe',
+        'telepon', 'alamat', 'kelas', 'paket', 'fase', 'sebagai', 'sekolahAsal', 'namaAyah',
+        'namaIbu', 'pekerjaanAyah', 'pekerjaanIbu', 'alamatOrtu', 'namaWali', 'pekerjaanWali',
+        'alamatWali', 'tanggalDiterima', 'semester', 'tahunPelajaran', 'waliKelas', 'nipWaliKelas',
+        'sakit', 'izin', 'alpa', 'catatanWali', 'ekskul', 'extraFields'
+      ];
+      trackedFields.forEach(f => {
+        if (typeof fMap[f] !== 'number') fMap[f] = baseTs;
+      });
+
+      const pilihanIdxCounter = { count: 0 };
+      const grades = (Array.isArray(st.grades) ? st.grades : []).map((g, idx) => {
+        const isPilihan = Boolean(g.editableName) || String(g.group || '').toLowerCase().includes('pilihan');
+        const slotIdx = isPilihan ? pilihanIdxCounter.count++ : idx;
+        const key = g.key || normalizeSubjectKey(g.group, g.name, slotIdx, isPilihan);
+        const gTs = Number(g.updatedAt || baseTs || 0);
+        return {
+          ...g,
+          key,
+          order: typeof g.order === 'number' ? g.order : idx,
+          nilaiUpdatedAt: Number(g.nilaiUpdatedAt ?? gTs),
+          capaianUpdatedAt: Number(g.capaianUpdatedAt ?? gTs),
+          nameUpdatedAt: Number(g.nameUpdatedAt ?? gTs),
+          updatedAt: Math.max(gTs, Number(g.nilaiUpdatedAt || 0), Number(g.capaianUpdatedAt || 0), Number(g.nameUpdatedAt || 0)),
+          updatedBy: g.updatedBy || ''
+        };
+      });
+
+      const maxGradeTs = grades.reduce((mx, g) => Math.max(mx, Number(g.updatedAt || 0)), 0);
+      const maxFieldTs = Object.values(fMap).reduce((mx, v) => Math.max(mx, Number(v) || 0), 0);
+
+      st._fieldUpdatedAt = fMap;
+      st._updatedAt = Math.max(baseTs, maxGradeTs, maxFieldTs);
+      st._createdAt = Number(st._createdAt || baseTs || Date.now());
+      st._deleted = Boolean(st._deleted);
+      st._deletedAt = Number(st._deletedAt || 0);
+      st.grades = grades;
+      return st;
+    }
+
+    function mergeSchoolRecords(localSch, remoteSch) {
+      const a = ensureSchoolTimestamps(localSch);
+      const b = ensureSchoolTimestamps(remoteSch);
+      const out = { ...DEFAULT_SCHOOL, _fieldUpdatedAt: {} };
+      let changed = false;
+
+      Object.keys(DEFAULT_SCHOOL).forEach(k => {
+        const tsA = Number(a._fieldUpdatedAt[k] || 0);
+        const tsB = Number(b._fieldUpdatedAt[k] || 0);
+        if (tsB > tsA || (tsB === tsA && b[k] !== a[k] && tsB > 0)) {
+          if (a[k] !== b[k]) changed = true;
+          out[k] = b[k];
+          out._fieldUpdatedAt[k] = tsB;
+        } else {
+          out[k] = a[k];
+          out._fieldUpdatedAt[k] = tsA;
+        }
+      });
+
+      out._updatedAt = Math.max(a._updatedAt || 0, b._updatedAt || 0);
+      return { merged: out, changed };
+    }
+
+    function mergeGradeArrays(localGrades, remoteGrades) {
+      const listA = Array.isArray(localGrades) ? localGrades : [];
+      const listB = Array.isArray(remoteGrades) ? remoteGrades : [];
+      const mapB = new Map();
+      listB.forEach((g, idx) => {
+        const key = g.key || normalizeSubjectKey(g.group, g.name, idx, g.editableName);
+        mapB.set(key, { ...g, key });
+      });
+
+      const seenKeys = new Set();
+      const merged = [];
+      const changedKeys = [];
+
+      listA.forEach((gA, idx) => {
+        const key = gA.key || normalizeSubjectKey(gA.group, gA.name, idx, gA.editableName);
+        seenKeys.add(key);
+        const gB = mapB.get(key);
+        if (!gB) {
+          merged.push({ ...gA, key });
+          return;
+        }
+
+        const out = { ...gA, key };
+        let rowChanged = false;
+
+        const nA = Number(gA.nilaiUpdatedAt || gA.updatedAt || 0);
+        const nB = Number(gB.nilaiUpdatedAt || gB.updatedAt || 0);
+        if (nB > nA || (nB === nA && String(gB.nilai ?? '') !== String(gA.nilai ?? '') && nB > 0)) {
+          if (String(out.nilai ?? '') !== String(gB.nilai ?? '')) rowChanged = true;
+          out.nilai = gB.nilai;
+          out.nilaiUpdatedAt = nB;
+          if (gB.updatedBy) out.updatedBy = gB.updatedBy;
+        }
+
+        const cA = Number(gA.capaianUpdatedAt || gA.updatedAt || 0);
+        const cB = Number(gB.capaianUpdatedAt || gB.updatedAt || 0);
+        if (cB > cA || (cB === cA && String(gB.capaian || '') !== String(gA.capaian || '') && cB > 0)) {
+          if (String(out.capaian || '') !== String(gB.capaian || '')) rowChanged = true;
+          out.capaian = gB.capaian;
+          out.capaianUpdatedAt = cB;
+          if (gB.updatedBy) out.updatedBy = gB.updatedBy;
+        }
+
+        const nmA = Number(gA.nameUpdatedAt || gA.updatedAt || 0);
+        const nmB = Number(gB.nameUpdatedAt || gB.updatedAt || 0);
+        if (nmB > nmA || (nmB === nmA && String(gB.name || '') !== String(gA.name || '') && nmB > 0)) {
+          if (String(out.name || '') !== String(gB.name || '')) rowChanged = true;
+          out.name = gB.name;
+          out.nameUpdatedAt = nmB;
+        }
+
+        out.updatedAt = Math.max(
+          Number(out.nilaiUpdatedAt || 0),
+          Number(out.capaianUpdatedAt || 0),
+          Number(out.nameUpdatedAt || 0)
+        );
+        if (rowChanged) changedKeys.push(key);
+        merged.push(out);
+      });
+
+      listB.forEach((gB, idx) => {
+        const key = gB.key || normalizeSubjectKey(gB.group, gB.name, idx, gB.editableName);
+        if (!seenKeys.has(key)) {
+          merged.push({ ...gB, key });
+          changedKeys.push(key);
+        }
+      });
+
+      merged.sort((x, y) => (Number(x.order ?? 999) - Number(y.order ?? 999)));
+      return { merged, changedKeys };
+    }
+
+    function mergeSingleStudentRecords(localRaw, remoteRaw) {
+      const a = ensureStudentTimestamps(normalizeLoadedStudent(localRaw));
+      const b = ensureStudentTimestamps(normalizeLoadedStudent(remoteRaw));
+
+      const out = { ...a, _fieldUpdatedAt: { ...a._fieldUpdatedAt } };
+      const changedFields = [];
+
+      const scalarFields = [
+        'nama', 'nisn', 'nis', 'tempatLahir', 'tanggalLahir', 'jenisKelamin', 'agama', 'anakKe',
+        'telepon', 'alamat', 'kelas', 'paket', 'fase', 'sebagai', 'sekolahAsal', 'namaAyah',
+        'namaIbu', 'pekerjaanAyah', 'pekerjaanIbu', 'alamatOrtu', 'namaWali', 'pekerjaanWali',
+        'alamatWali', 'tanggalDiterima', 'semester', 'tahunPelajaran', 'waliKelas', 'nipWaliKelas',
+        'sakit', 'izin', 'alpa', 'catatanWali'
+      ];
+
+      scalarFields.forEach(f => {
+        const tsA = Number(a._fieldUpdatedAt[f] || a._updatedAt || 0);
+        const tsB = Number(b._fieldUpdatedAt[f] || b._updatedAt || 0);
+        if (tsB > tsA || (tsB === tsA && String(b[f] ?? '') !== String(a[f] ?? '') && tsB > 0)) {
+          if (String(out[f] ?? '') !== String(b[f] ?? '')) changedFields.push(f);
+          out[f] = b[f];
+          out._fieldUpdatedAt[f] = tsB;
+        }
+      });
+
+      // Ekskul & extraFields
+      ['ekskul', 'extraFields'].forEach(f => {
+        const tsA = Number(a._fieldUpdatedAt[f] || a._updatedAt || 0);
+        const tsB = Number(b._fieldUpdatedAt[f] || b._updatedAt || 0);
+        if (tsB > tsA) {
+          if (JSON.stringify(out[f]) !== JSON.stringify(b[f])) changedFields.push(f);
+          out[f] = JSON.parse(JSON.stringify(b[f]));
+          out._fieldUpdatedAt[f] = tsB;
+        }
+      });
+
+      // Gabungkan daftar nilai per mata pelajaran (aman saat beberapa guru input mapel berbeda bersamaan!)
+      const kelasRemoteNewer = Number(b._fieldUpdatedAt.kelas || 0) > Number(a._fieldUpdatedAt.kelas || 0) && b.paket !== a.paket;
+      const gradeMerge = kelasRemoteNewer
+        ? mergeGradeArrays(b.grades, a.grades)
+        : mergeGradeArrays(a.grades, b.grades);
+
+      out.grades = gradeMerge.merged;
+      out._updatedAt = Math.max(a._updatedAt || 0, b._updatedAt || 0);
+      out._createdAt = Math.min(a._createdAt || Date.now(), b._createdAt || Date.now());
+      out._deleted = (b._deleted && b._deletedAt >= out._updatedAt) || (a._deleted && a._deletedAt >= out._updatedAt);
+      out._deletedAt = Math.max(a._deletedAt || 0, b._deletedAt || 0);
+
+      return {
+        merged: out,
+        changedFields,
+        changedGradeKeys: gradeMerge.changedKeys,
+        hasChanges: changedFields.length > 0 || gradeMerge.changedKeys.length > 0 || out._deleted !== a._deleted
+      };
+    }
+
+    function mergeDatabaseStates(localDb, remoteDb, preferRemoteIfSample = true) {
+      const localIsSample = Boolean(localDb.isDefaultSample);
+      const remoteStudentsRaw = Array.isArray(remoteDb.students) ? remoteDb.students : [];
+      const localStudentsRaw = (localIsSample && preferRemoteIfSample && remoteStudentsRaw.length > 0)
+        ? []
+        : (Array.isArray(localDb.students) ? localDb.students : []);
+
+      const deletedMap = { ...(localDb.deletedStudents || {}), ...(remoteDb.deletedStudents || {}) };
+      Object.keys(deletedMap).forEach(id => {
+        const t1 = Number(localDb.deletedStudents?.[id] || 0);
+        const t2 = Number(remoteDb.deletedStudents?.[id] || 0);
+        deletedMap[id] = Math.max(t1, t2);
+      });
+
+      const schoolResult = remoteDb.school
+        ? mergeSchoolRecords(localDb.school || DEFAULT_SCHOOL, remoteDb.school)
+        : { merged: ensureSchoolTimestamps(localDb.school || DEFAULT_SCHOOL), changed: false };
+
+      const byId = new Map();
+      const orderIds = [];
+
+      localStudentsRaw.forEach(st => {
+        const norm = ensureStudentTimestamps(normalizeLoadedStudent(st));
+        byId.set(norm.id, norm);
+        orderIds.push(norm.id);
+      });
+
+      let anyChange = schoolResult.changed;
+      const activeStudentDiff = { changedFields: [], changedGradeKeys: [] };
+
+      remoteStudentsRaw.forEach(rRaw => {
+        const rNorm = ensureStudentTimestamps(normalizeLoadedStudent(rRaw));
+        if (rNorm._deleted) {
+          deletedMap[rNorm.id] = Math.max(Number(deletedMap[rNorm.id] || 0), Number(rNorm._deletedAt || rNorm._updatedAt || Date.now()));
+        }
+
+        const existing = byId.get(rNorm.id);
+        if (!existing) {
+          const delTs = Number(deletedMap[rNorm.id] || 0);
+          if (!rNorm._deleted && delTs <= rNorm._updatedAt) {
+            byId.set(rNorm.id, rNorm);
+            orderIds.push(rNorm.id);
+            anyChange = true;
+          }
+        } else {
+          const res = mergeSingleStudentRecords(existing, rNorm);
+          byId.set(rNorm.id, res.merged);
+          if (res.hasChanges) {
+            anyChange = true;
+            if (rNorm.id === appState.activeStudentId) {
+              activeStudentDiff.changedFields.push(...res.changedFields);
+              activeStudentDiff.changedGradeKeys.push(...res.changedGradeKeys);
+            }
+          }
+        }
+      });
+
+      const finalStudents = [];
+      orderIds.forEach(id => {
+        const st = byId.get(id);
+        if (!st) return;
+        const delTs = Number(deletedMap[id] || 0);
+        if (st._deleted || (delTs > 0 && delTs >= Number(st._updatedAt || 0))) {
+          if (localStudentsRaw.some(s => s.id === id)) anyChange = true;
+          return;
+        }
+        finalStudents.push(st);
+      });
+
+      return {
+        school: schoolResult.merged,
+        students: finalStudents,
+        deletedStudents: deletedMap,
+        updatedAt: Math.max(Number(localDb.updatedAt || 0), Number(remoteDb.updatedAt || 0)),
+        changed: anyChange,
+        activeStudentDiff
+      };
+    }
+
+    function updateTeacherIdentity(val) {
+      const clean = String(val || '').trim();
+      realtimeState.teacherName = clean || ('Guru-' + realtimeState.deviceId.slice(-4).toUpperCase());
+      try { localStorage.setItem(TEACHER_NAME_KEY, realtimeState.teacherName); } catch (e) {}
+      if (window.__SGJ_REALTIME_ENGINE__ && typeof window.__SGJ_REALTIME_ENGINE__.updatePresence === 'function') {
+        window.__SGJ_REALTIME_ENGINE__.updatePresence();
+      }
+    }
+
+    function updateRealtimeUiIndicators() {
+      const peerBadge = document.getElementById('realtime-peer-count');
+      const gradePill = document.getElementById('grade-realtime-pill');
+      const deviceIdEl = document.getElementById('realtime-device-id');
+      const onlineSummaryEl = document.getElementById('realtime-online-summary');
+      const lastSyncEl = document.getElementById('realtime-last-sync-label');
+      const coeditBanner = document.getElementById('coedit-warning-banner');
+      const coeditText = document.getElementById('coedit-warning-text');
+
+      const teacherInput = document.getElementById('teacher-identity-input');
+      if (teacherInput && document.activeElement !== teacherInput && teacherInput.value !== realtimeState.teacherName) {
+        teacherInput.value = realtimeState.teacherName;
+      }
+
+      if (deviceIdEl) {
+        deviceIdEl.textContent = realtimeState.userId || realtimeState.deviceId;
+      }
+
+      const activePeers = (realtimeState.peers || []).filter(p => (Date.now() - Number(p.lastSeen || 0)) < 65000);
+      const totalOnline = Math.max(1, activePeers.length);
+
+      if (peerBadge) {
+        if (realtimeState.firestoreActive || totalOnline > 1) {
+          peerBadge.classList.remove('hidden');
+          peerBadge.textContent = `${totalOnline} Aktif`;
+        } else {
+          peerBadge.classList.add('hidden');
+        }
+      }
+
+      if (onlineSummaryEl) {
+        if (activePeers.length > 1) {
+          const names = activePeers.map(p => p.teacherName || 'Guru').slice(0, 4).join(', ');
+          onlineSummaryEl.textContent = `${activePeers.length} guru online (${names}${activePeers.length > 4 ? '...' : ''})`;
+        } else {
+          onlineSummaryEl.textContent = `1 perangkat aktif (${realtimeState.teacherName})`;
+        }
+      }
+
+      const syncTimeText = realtimeState.lastSyncAt
+        ? new Date(realtimeState.lastSyncAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        : '';
+
+      if (gradePill) {
+        if (realtimeState.firestoreActive) {
+          gradePill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          gradePill.textContent = `Live Realtime Instan${syncTimeText ? ' • ' + syncTimeText : ''}`;
+        } else if (cloudSyncState.netlifyConfigured) {
+          gradePill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          gradePill.textContent = `Auto-Sync Cloud Aktif${syncTimeText ? ' • ' + syncTimeText : ''}`;
+        } else {
+          gradePill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200';
+          gradePill.textContent = `Auto-Sync Multi-Perangkat${syncTimeText ? ' • ' + syncTimeText : ''}`;
+        }
+      }
+
+      if (lastSyncEl) {
+        lastSyncEl.textContent = syncTimeText
+          ? `Tersinkron ${syncTimeText} • Merge Per-Mapel`
+          : 'Smart Merge Per-Mapel Aktif';
+      }
+
+      // Tampilkan info jika ada guru lain yang sedang membuka siswa yang sama
+      if (coeditBanner && coeditText) {
+        const activeSt = getActiveStudent();
+        const othersOnSame = activeSt
+          ? activePeers.filter(p => p.userId !== realtimeState.userId && p.activeStudentId === activeSt.id && p.activeTab === 'grades')
+          : [];
+        if (othersOnSame.length > 0) {
+          const names = othersOnSame.map(p => p.teacherName || 'Guru Lain').join(', ');
+          coeditBanner.classList.remove('hidden');
+          coeditText.textContent = `Kolaborasi Aktif: ${names} juga sedang membuka lembar nilai ${activeSt.nama}. Aman diinput bersamaan — nilai & capaian setiap mapel otomatis digabung secara realtime!`;
+        } else {
+          coeditBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    // Patch DOM Tab 2 secara halus saat nilai baru datang dari guru lain tanpa menghilangkan fokus kursor
+    function patchGradeEditorLive(changedFields = [], changedGradeKeys = []) {
+      const st = getActiveStudent();
+      if (!st) return;
+
+      const fieldInputMap = {
+        semester: 'grade-semester',
+        tahunPelajaran: 'grade-tahun',
+        waliKelas: 'grade-walikelas',
+        nipWaliKelas: 'grade-nip-walikelas',
+        sakit: 'grade-sakit',
+        izin: 'grade-izin',
+        alpa: 'grade-alpa',
+        catatanWali: 'grade-catatan'
+      };
+
+      Object.entries(fieldInputMap).forEach(([field, elId]) => {
+        const el = document.getElementById(elId);
+        if (!el || document.activeElement === el) return;
+        const val = st[field] ?? '';
+        if (String(el.value) !== String(val)) {
+          el.value = val;
+        }
+      });
+
+      const tbody = document.getElementById('grade-rows-container');
+      const existingRows = tbody ? Array.from(tbody.querySelectorAll('tr.grade-data-row')) : [];
+      if (!tbody || existingRows.length !== (st.grades || []).length) {
+        const activeInGrades = document.activeElement && document.getElementById('tab-grades')?.contains(document.activeElement);
+        if (!activeInGrades) {
+          renderGradeEditor();
+        }
+        return;
+      }
+
+      (st.grades || []).forEach((g, idx) => {
+        const rowEl = existingRows[idx];
+        const nilaiEl = document.getElementById(`grade-nilai-${idx}`);
+        const capEl = document.getElementById(`grade-capaian-${idx}`);
+        const nameEl = document.getElementById(`grade-name-${idx}`);
+        let updatedThisRow = false;
+
+        if (nilaiEl && document.activeElement !== nilaiEl && String(nilaiEl.value) !== String(g.nilai ?? '')) {
+          nilaiEl.value = g.nilai ?? '';
+          updatedThisRow = true;
+        }
+        if (capEl && document.activeElement !== capEl && String(capEl.value) !== String(g.capaian || '')) {
+          capEl.value = g.capaian || '';
+          updatedThisRow = true;
+        }
+        if (nameEl && document.activeElement !== nameEl && String(nameEl.value) !== String(g.name || '')) {
+          nameEl.value = g.name || '';
+          updatedThisRow = true;
+        }
+
+        if (rowEl && (updatedThisRow || changedGradeKeys.includes(g.key))) {
+          rowEl.classList.remove('live-flash-row');
+          void rowEl.offsetWidth;
+          rowEl.classList.add('live-flash-row');
+        }
+      });
+
+      const ekskulWrap = document.getElementById('ekskul-editor-list');
+      if (changedFields.includes('ekskul') && ekskulWrap && !ekskulWrap.contains(document.activeElement)) {
+        renderEkskulEditor(st);
+      }
+    }
+
+    function applyRealtimeUIRefresh(changedFields = [], changedGradeKeys = [], schoolChanged = false) {
+      if (schoolChanged) syncSchoolHeaderUI();
+
+      // Update Tab 1 jika tidak sedang mengetik di kolom pencarian atau modal siswa
+      const studentModalOpen = !document.getElementById('student-modal')?.classList.contains('hidden');
+      if (!studentModalOpen) {
+        renderStudentTable();
+      } else {
+        syncStudentSelectors();
+      }
+
+      // Update Tab 2 secara halus tanpa mengganggu input guru yang sedang mengetik
+      if (appState.activeTab === 'grades') {
+        patchGradeEditorLive(changedFields, changedGradeKeys);
+      } else {
+        renderGradeEditor();
+      }
+
+      // Update Tab 3 Pratinjau secara realtime
+      if (appState.activeTab === 'preview') {
+        renderRaporPreview();
+      }
+
+      realtimeState.lastSyncAt = Date.now();
+      updateRealtimeUiIndicators();
+    }
+
+    function broadcastLocalChangeToTabs(payload) {
+      if (!realtimeState.broadcastChannel) return;
+      try {
+        realtimeState.broadcastChannel.postMessage({
+          sender: realtimeState.deviceId,
+          ...payload
+        });
+      } catch (e) {}
+    }
+
+    function initBroadcastChannelSync() {
+      if (typeof BroadcastChannel === 'undefined') return;
+      try {
+        const ch = new BroadcastChannel('sgj_rapor_realtime_channel_v1');
+        realtimeState.broadcastChannel = ch;
+        ch.onmessage = function (ev) {
+          const msg = ev.data;
+          if (!msg || msg.sender === realtimeState.deviceId || !msg.snapshot) return;
+          const res = mergeDatabaseStates(appState, msg.snapshot, true);
+          if (res.changed) {
+            appState.school = res.school;
+            appState.students = res.students;
+            appState.deletedStudents = res.deletedStudents;
+            appState.updatedAt = res.updatedAt;
+            appState.isDefaultSample = false;
+            if (!appState.students.some(s => s.id === appState.activeStudentId)) {
+              appState.activeStudentId = appState.students[0]?.id || null;
+            }
+            saveState(true);
+            applyRealtimeUIRefresh(res.activeStudentDiff.changedFields, res.activeStudentDiff.changedGradeKeys, true);
+          }
+        };
+      } catch (e) {}
+    }
+
+    async function triggerManualRealtimeRefresh() {
+      if (realtimeState.firestoreActive) {
+        realtimeState.lastSyncAt = Date.now();
+        updateRealtimeUiIndicators();
+        showToast('Koneksi Live Realtime aktif — semua perubahan sudah sinkron otomatis.', 'success');
+        return;
+      }
+      await syncCloudNow('pull');
+    }
 
     // =========================================================================
     // DETEKSI REPOSITORI DEFAULT (NON-RAHASIA) UNTUK AUTO-LOAD DI HP LAIN
@@ -1972,6 +2606,11 @@
         updateCloudStatusBanner();
       }
 
+      if (window.__SGJ_REALTIME_ENGINE__ && typeof window.__SGJ_REALTIME_ENGINE__.updatePresence === 'function') {
+        window.__SGJ_REALTIME_ENGINE__.updatePresence();
+      }
+      updateRealtimeUiIndicators();
+
       if (window.innerWidth < 1024) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -2145,7 +2784,7 @@
       }
     }
 
-    function saveState(skipCloudSync = false) {
+    function saveState(skipCloudSync = false, realtimeHint = null) {
       if (!skipCloudSync) {
         appState.updatedAt = Date.now();
       }
@@ -2153,6 +2792,7 @@
       const snapshot = {
         school: appState.school,
         students: appState.students,
+        deletedStudents: appState.deletedStudents || {},
         activeStudentId: appState.activeStudentId,
         paperSize: appState.paperSize,
         updatedAt: appState.updatedAt,
@@ -2167,8 +2807,17 @@
 
       writeToPermanentIDB(snapshot, IDB_RECORD_KEY);
 
-      if (cloudSyncState.netlifyConfigured) {
-        updatePermanentSaveBadge(skipCloudSync ? 'Sinkron Netlify ↔ GitHub' : 'Menyimpan ke Cloud...', skipCloudSync ? 'saved' : 'syncing');
+      if (!skipCloudSync) {
+        broadcastLocalChangeToTabs({ snapshot });
+        if (window.__SGJ_REALTIME_ENGINE__ && realtimeState.firestoreActive) {
+          window.__SGJ_REALTIME_ENGINE__.pushDelta(realtimeHint);
+        }
+      }
+
+      if (realtimeState.firestoreActive) {
+        updatePermanentSaveBadge('Live Realtime Aktif', 'saved');
+      } else if (cloudSyncState.netlifyConfigured) {
+        updatePermanentSaveBadge(skipCloudSync ? 'Live Netlify ↔ GitHub' : 'Menyimpan ke Cloud...', skipCloudSync ? 'saved' : 'syncing');
       } else {
         updatePermanentSaveBadge('Tersimpan Permanen', 'saved');
       }
@@ -2217,12 +2866,15 @@
           appState.students = getDefaultSampleStudents();
           appState.isDefaultSample = true;
         }
+        appState.deletedStudents = chosen.deletedStudents && typeof chosen.deletedStudents === 'object' ? { ...chosen.deletedStudents } : {};
+        appState.school = ensureSchoolTimestamps(appState.school, Number(chosen.updatedAt) || 0);
         appState.activeStudentId = chosen.activeStudentId || appState.students[0]?.id || null;
         appState.paperSize = ['A4', 'F4', 'LEGAL'].includes(chosen.paperSize) ? chosen.paperSize : 'A4';
         appState.updatedAt = Number(chosen.updatedAt) || 0;
       } else {
-        appState.school = { ...DEFAULT_SCHOOL };
+        appState.school = ensureSchoolTimestamps({ ...DEFAULT_SCHOOL }, 0);
         appState.students = getDefaultSampleStudents();
+        appState.deletedStudents = {};
         appState.activeStudentId = appState.students[0]?.id || null;
         appState.paperSize = 'A4';
         appState.updatedAt = 0;
@@ -2236,9 +2888,21 @@
 
     // Normalisasi setiap objek siswa yang datang dari GitHub/JSON/Storage agar tidak pernah error saat dirender
     function normalizeLoadedStudent(raw) {
-      if (!raw || typeof raw !== 'object') return createStudentObject({});
+      if (!raw || typeof raw !== 'object') return ensureStudentTimestamps(createStudentObject({}));
       const base = createStudentObject(raw);
-      return {
+      let gradesArr = Array.isArray(raw.grades) && raw.grades.length > 0 ? raw.grades : base.grades;
+      // Dukungan struktur gradesByKey dari Firestore Realtime (digabung atomik per mata pelajaran)
+      if (raw.gradesByKey && typeof raw.gradesByKey === 'object') {
+        const fromMap = Object.entries(raw.gradesByKey).map(([k, v], idx) => ({
+          ...v,
+          key: v.key || k,
+          order: typeof v.order === 'number' ? v.order : idx
+        }));
+        if (fromMap.length > 0) {
+          gradesArr = mergeGradeArrays(gradesArr, fromMap).merged;
+        }
+      }
+      return ensureStudentTimestamps({
         ...base,
         ...raw,
         id: raw.id || base.id,
@@ -2249,9 +2913,9 @@
         izin: Number(raw.izin || 0),
         alpa: Number(raw.alpa || 0),
         ekskul: Array.isArray(raw.ekskul) && raw.ekskul.length > 0 ? raw.ekskul : base.ekskul,
-        grades: Array.isArray(raw.grades) && raw.grades.length > 0 ? raw.grades : base.grades,
+        grades: gradesArr,
         extraFields: raw.extraFields && typeof raw.extraFields === 'object' ? { ...raw.extraFields } : {}
-      };
+      }, Number(raw._updatedAt || 0));
     }
 
     // =========================================================================
@@ -2389,24 +3053,33 @@
       const hasDirectRepo = Boolean(ghCfg.owner && ghCfg.repo);
       const hasDirectToken = Boolean(hasDirectRepo && ghCfg.token);
 
-      if (cloudSyncState.netlifyConfigured) {
+      if (realtimeState.firestoreActive) {
         if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0';
-        if (titleEl) titleEl.textContent = 'Terhubung Permanen: Netlify Functions ↔ GitHub';
+        if (titleEl) titleEl.textContent = 'Live Realtime Aktif: Sinkron Instan Multi-Perangkat & Multi-Guru';
         if (pillEl) {
           pillEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
-          pillEl.textContent = `Aktif (${cloudSyncState.repoLabel || (ghCfg.owner + '/' + ghCfg.repo)})`;
+          pillEl.textContent = 'Realtime Instan (< 1 Detik)';
         }
-        if (descEl) descEl.textContent = 'Seluruh impor Excel, perubahan biodata, dan input nilai otomatis tersimpan & terbuka otomatis di semua HP melalui /api/db.';
-        updatePermanentSaveBadge('Sinkron Netlify ↔ GitHub', 'saved');
+        if (descEl) descEl.textContent = 'Setiap perubahan nilai, biodata, atau identitas PKBM langsung muncul di semua HP/Laptop tanpa refresh dan digabung atomik per mata pelajaran.';
+        updatePermanentSaveBadge('Live Realtime Aktif', 'saved');
+      } else if (cloudSyncState.netlifyConfigured) {
+        if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0';
+        if (titleEl) titleEl.textContent = 'Terhubung Permanen: Netlify Functions ↔ GitHub (Auto-Live & Smart Merge)';
+        if (pillEl) {
+          pillEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+          pillEl.textContent = `Live Auto-Sync (${cloudSyncState.repoLabel || (ghCfg.owner + '/' + ghCfg.repo)})`;
+        }
+        if (descEl) descEl.textContent = 'Seluruh input guru otomatis digabung di server (/api/db) tanpa saling menimpa dan diperbarui otomatis di perangkat lain tanpa refresh.';
+        updatePermanentSaveBadge('Live Netlify ↔ GitHub', 'saved');
       } else if (hasDirectToken) {
         if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg shrink-0';
         if (titleEl) titleEl.textContent = `Terhubung Langsung ke GitHub (${ghCfg.owner}/${ghCfg.repo})`;
         if (pillEl) {
           pillEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200';
-          pillEl.textContent = 'Direct GitHub API (Baca & Tulis)';
+          pillEl.textContent = 'Direct GitHub Live Sync + Merge';
         }
-        if (descEl) descEl.textContent = 'Data tersimpan permanen di perangkat ini dan otomatis disinkronkan langsung ke repository GitHub Anda.';
-        updatePermanentSaveBadge('Sinkron GitHub Permanen', 'saved');
+        if (descEl) descEl.textContent = 'Data digabung otomatis per-mapel sebelum di-push ke GitHub dan dicek otomatis berkala agar tampil tanpa refresh.';
+        updatePermanentSaveBadge('Live GitHub Permanen', 'saved');
       } else if (hasDirectRepo) {
         if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0';
         if (titleEl) titleEl.textContent = `Auto-Sync GitHub Aktif (${ghCfg.owner}/${ghCfg.repo})`;
@@ -2418,7 +3091,7 @@
         updatePermanentSaveBadge('Database GitHub Aktif', 'saved');
       } else {
         if (iconEl) iconEl.className = 'w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg shrink-0';
-        if (titleEl) titleEl.textContent = 'Mode Lokal Permanen (IndexedDB + Persistent Storage)';
+        if (titleEl) titleEl.textContent = 'Mode Lokal Permanen (IndexedDB + Multi-Tab Realtime)';
         if (pillEl) {
           pillEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200';
           pillEl.textContent = 'Lokal Permanen';
@@ -2426,6 +3099,7 @@
         if (descEl) descEl.textContent = 'Data aman tersimpan permanen di perangkat ini. Isi Repository GitHub untuk sinkronisasi antar HP/Laptop.';
         updatePermanentSaveBadge('Tersimpan Permanen', 'saved');
       }
+      updateRealtimeUiIndicators();
     }
 
     function parseDatabaseJsonSafe(rawText) {
@@ -2452,6 +3126,7 @@
         return {
           school: parsed.school && typeof parsed.school === 'object' ? parsed.school : null,
           students: Array.isArray(parsed.students) ? parsed.students : [],
+          deletedStudents: parsed.deletedStudents && typeof parsed.deletedStudents === 'object' ? parsed.deletedStudents : {},
           updatedAt: Number(parsed.updatedAt) || Date.now()
         };
       }
@@ -2460,36 +3135,37 @@
 
     function applyImportedDatabaseObject(decoded, forceApply = true, sourceLabel = 'GitHub') {
       if (!decoded) return false;
-      const remoteUpdated = Number(decoded.updatedAt) || 0;
       const remoteStudents = Array.isArray(decoded.students) ? decoded.students : [];
-
       if (!remoteStudents.length && !decoded.school) {
         return false;
       }
 
-      const shouldApply = forceApply || appState.isDefaultSample || remoteUpdated > (appState.updatedAt || 0);
-      if (!shouldApply) return false;
+      // Gunakan Smart Merge per-siswa & per-mapel agar input guru lokal yang baru diketik tidak pernah terhapus!
+      const mergedResult = mergeDatabaseStates(appState, decoded, true);
+      if (!mergedResult.changed && !forceApply && !appState.isDefaultSample) {
+        realtimeState.lastSyncAt = Date.now();
+        updateRealtimeUiIndicators();
+        return false;
+      }
 
-      if (decoded.school) {
-        appState.school = { ...DEFAULT_SCHOOL, ...decoded.school };
+      appState.school = mergedResult.school;
+      appState.students = mergedResult.students;
+      appState.deletedStudents = mergedResult.deletedStudents;
+      if (!appState.students.some(s => s.id === appState.activeStudentId)) {
+        appState.activeStudentId = appState.students[0]?.id || null;
       }
-      if (remoteStudents.length > 0) {
-        appState.students = remoteStudents.map(st => normalizeLoadedStudent(st));
-        if (!appState.students.some(s => s.id === appState.activeStudentId)) {
-          appState.activeStudentId = appState.students[0]?.id || null;
-        }
-      }
-      appState.updatedAt = remoteUpdated || Date.now();
+      appState.updatedAt = Math.max(Number(appState.updatedAt || 0), Number(mergedResult.updatedAt || Date.now()));
       appState.isDefaultSample = false;
       cloudSyncState.lastSyncSource = sourceLabel;
 
       saveState(true);
-      syncSchoolHeaderUI();
-      renderStudentTable();
-      renderGradeEditor();
-      renderRaporPreview();
+      applyRealtimeUIRefresh(
+        mergedResult.activeStudentDiff.changedFields,
+        mergedResult.activeStudentDiff.changedGradeKeys,
+        true
+      );
       updateCloudStatusBanner();
-      return true;
+      return mergedResult.changed;
     }
 
     async function checkNetlifyCloudBackend() {
@@ -2531,22 +3207,31 @@
         return false;
       }
       try {
-        const res = await fetch('/api/db?t=' + Date.now(), { cache: 'no-store' });
+        const shaParam = silent && cloudSyncState.lastRemoteSha ? `&sha=${encodeURIComponent(cloudSyncState.lastRemoteSha)}` : '';
+        const res = await fetch('/api/db?t=' + Date.now() + shaParam, { cache: 'no-store' });
         const json = await res.json();
         if (!res.ok || !json.ok) {
           throw new Error(json.error || `HTTP ${res.status}`);
+        }
+        if (json.sha) cloudSyncState.lastRemoteSha = json.sha;
+        if (json.unchanged) {
+          realtimeState.lastSyncAt = Date.now();
+          updateRealtimeUiIndicators();
+          return false;
         }
         if (json.empty || !json.data) {
           if (!silent) showToast('Database cloud masih kosong. Silakan klik "Simpan Permanen ke Cloud".', 'info');
           return false;
         }
 
-        const applied = applyImportedDatabaseObject(json.data, !silent, 'Netlify ↔ GitHub');
+        const changed = applyImportedDatabaseObject(json.data, !silent, 'Netlify ↔ GitHub');
         if (!silent) {
-          setGhStatus(`Berhasil menarik ${appState.students.length} siswa dari Cloud Netlify ↔ GitHub.`, 'success');
-          showToast(`Berhasil menarik ${appState.students.length} data siswa dari Cloud Netlify ↔ GitHub!`, 'success');
+          setGhStatus(`Berhasil menyinkronkan ${appState.students.length} siswa dari Cloud Netlify ↔ GitHub.`, 'success');
+          showToast(`Berhasil sinkron ${appState.students.length} data siswa dari Cloud!`, 'success');
+        } else if (changed) {
+          showToast('Pembaruan nilai/data dari guru lain diterima otomatis.', 'info');
         }
-        return applied || true;
+        return changed;
       } catch (err) {
         if (!silent) showToast('Gagal mengambil data dari Cloud: ' + err.message, 'error');
         return false;
@@ -2564,7 +3249,7 @@
       }
 
       cloudSyncState.isPushing = true;
-      updatePermanentSaveBadge('Menyimpan ke Cloud...', 'syncing');
+      updatePermanentSaveBadge('Menyimpan & Menggabung...', 'syncing');
 
       try {
         const res = await fetch('/api/db', {
@@ -2573,16 +3258,23 @@
           body: JSON.stringify({
             updatedAt: appState.updatedAt || Date.now(),
             school: appState.school,
-            students: appState.students
+            students: appState.students,
+            deletedStudents: appState.deletedStudents || {}
           })
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) {
           throw new Error(json.error || `HTTP ${res.status}`);
         }
-        updatePermanentSaveBadge('Sinkron Netlify ↔ GitHub', 'saved');
+        if (json.sha) cloudSyncState.lastRemoteSha = json.sha;
+        if (json.mergedData) {
+          applyImportedDatabaseObject(json.mergedData, false, 'Netlify ↔ GitHub');
+        }
+        realtimeState.lastSyncAt = Date.now();
+        updatePermanentSaveBadge('Live Netlify ↔ GitHub', 'saved');
+        updateRealtimeUiIndicators();
         if (!silent) {
-          setGhStatus(`Berhasil menyimpan permanen ${appState.students.length} siswa ke Cloud GitHub.`, 'success');
+          setGhStatus(`Berhasil menyimpan & menggabung permanen ${appState.students.length} siswa ke Cloud GitHub.`, 'success');
           showToast(`Berhasil menyimpan permanen ${appState.students.length} siswa ke Cloud GitHub!`, 'success');
         }
         return true;
@@ -2697,58 +3389,51 @@
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const text = await res.text();
             const decoded = parseDatabaseJsonSafe(text);
-            return { decoded, source: `Deploy Statis (${filePath})` };
+            return { decoded, source: `Static Deploy (${filePath})` };
           } catch (err) {
             errors.push(`Static [${filePath}]: ${err.message}`);
           }
         }
       }
 
-      throw new Error(errors[0] || 'File database belum ditemukan di GitHub maupun Netlify.');
+      throw new Error(errors.length ? errors[0] : 'Database tidak ditemukan di GitHub maupun file statis.');
     }
 
     async function pullDatabaseFromGithub(silent = false) {
       const cfg = saveGithubConfig(true);
       if (!cfg.owner || !cfg.repo) {
+        if (cloudSyncState.netlifyConfigured) {
+          return await pullDatabaseFromNetlifyBackend(silent);
+        }
         if (!silent) {
           setGhStatus('Isi GitHub Username / Owner dan Nama Repository terlebih dahulu.', 'warning');
-          showToast('Lengkapi Username dan Nama Repository GitHub terlebih dahulu.', 'warning');
+          showToast('Isi Owner dan Nama Repository GitHub terlebih dahulu.', 'warning');
         }
         return false;
       }
 
       if (!silent) {
-        setGhStatus(`Mengambil database dari GitHub (${cfg.owner}/${cfg.repo})...`, 'info');
+        setGhStatus(`Mengambil database dari GitHub ${cfg.owner}/${cfg.repo}...`, 'info');
       }
 
       try {
-        // Jika backend Netlify /api/db sudah dikonfigurasi dan user klik pull tanpa token lokal, gunakan /api/db dulu
-        if (cloudSyncState.netlifyConfigured && !cfg.token) {
-          const okNetlify = await pullDatabaseFromNetlifyBackend(silent);
-          if (okNetlify) return true;
-        }
-
         const { decoded, source } = await fetchDatabaseFromGithubMultiSource(cfg);
         const applied = applyImportedDatabaseObject(decoded, !silent, source);
-
         if (!silent) {
-          setGhStatus(`BERHASIL! ${appState.students.length} data siswa & identitas PKBM berhasil dimuat dari ${source}.`, 'success');
-          showToast(`Berhasil impor ${appState.students.length} siswa dari ${source}!`, 'success');
-        } else if (applied) {
-          setGhStatus(`Auto-Sync berhasil memuat ${appState.students.length} siswa dari ${source}.`, 'success');
+          setGhStatus(`BERHASIL! Database (${appState.students.length} siswa) berhasil ditarik dari ${source}.`, 'success');
+          showToast(`Berhasil mengambil ${appState.students.length} data siswa dari ${source}!`, 'success');
         }
-        return true;
+        return applied;
       } catch (err) {
-        const msg = `Gagal mengambil database dari GitHub (${cfg.owner}/${cfg.repo}): ${err.message}. Pastikan file "${cfg.path}" sudah pernah di-Push ke GitHub, atau jika repo bersifat Private masukkan GitHub Token / atur Environment Variables Netlify.`;
         if (!silent) {
-          setGhStatus(msg, 'error');
-          showToast('Impor database GitHub gagal: ' + err.message, 'error');
+          setGhStatus('Gagal Pull DB dari GitHub: ' + err.message, 'error');
+          showToast('Gagal mengambil DB dari GitHub: ' + err.message, 'error');
         }
         return false;
       }
     }
 
-    async function putSingleFileToGithub(cfg, filePath, contentText, commitMessage, retryCount = 0) {
+    async function putSingleFileToGithub(cfg, filePath, contentText, commitMessage) {
       const cleanPath = String(filePath || '').replace(/^\/+/, '');
       const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}`;
@@ -2762,37 +3447,27 @@
       try {
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
         if (getRes.ok) {
-          const existing = await getRes.json();
-          existingSha = existing.sha || null;
+          const meta = await getRes.json();
+          existingSha = meta.sha || null;
         }
       } catch (e) {}
 
-      const bodyPayload = {
-        message: commitMessage,
+      const body = {
+        message: commitMessage || `Update ${cleanPath}`,
         content: encodeUtf8Base64(contentText),
         branch: cfg.branch
       };
-      if (existingSha) bodyPayload.sha = existingSha;
+      if (existingSha) body.sha = existingSha;
 
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify(bodyPayload)
-      });
-
-      if (putRes.status === 409 && retryCount < 1) {
-        // Konflik SHA (ada perubahan paralel) -> coba ulang otomatis 1x
-        return await putSingleFileToGithub(cfg, filePath, contentText, commitMessage, retryCount + 1);
-      }
-
+      const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
       if (!putRes.ok) {
         const errJson = await putRes.json().catch(() => ({}));
-        throw new Error(errJson.message || `HTTP ${putRes.status}`);
+        throw new Error(errJson.message || `HTTP ${putRes.status} (${cleanPath})`);
       }
-      return await putRes.json();
+      return await putRes.json().catch(() => ({}));
     }
 
-    async function pushDatabaseToGithub(silent = false) {
+    async function pushDatabaseToGithub(silent = false, attempt = 0) {
       const cfg = saveGithubConfig(true);
       if (!cfg.owner || !cfg.repo || !cfg.token) {
         if (cloudSyncState.netlifyConfigured) {
@@ -2806,21 +3481,87 @@
       }
 
       if (!silent) {
-        setGhStatus(`Mengunggah database ke ${cfg.owner}/${cfg.repo}/${cfg.path}...`, 'info');
+        setGhStatus(`Menggabung & mengunggah database ke ${cfg.owner}/${cfg.repo}/${cfg.path}...`, 'info');
       }
 
       try {
-        const dbContent = getCurrentDatabaseJsonText();
-        await putSingleFileToGithub(
-          cfg,
-          cfg.path,
-          dbContent,
-          `Update database SGJ-RAPOR (${appState.students.length} siswa) - ${new Date().toISOString()}`
-        );
-        updatePermanentSaveBadge('Sinkron GitHub Permanen', 'saved');
+        // Baca versi terbaru di GitHub terlebih dahulu lalu lakukan Smart Merge agar tidak menimpa input guru lain!
+        const cleanPath = String(cfg.path || 'data/sgj-rapor-db.json').replace(/^\/+/, '');
+        const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}`;
+        const headers = {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        let existingSha = null;
+        let payloadToSave = {
+          updatedAt: appState.updatedAt || Date.now(),
+          school: appState.school,
+          students: appState.students,
+          deletedStudents: appState.deletedStudents || {}
+        };
+
+        try {
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            existingSha = meta.sha || null;
+            let rawText = '';
+            if (meta && typeof meta.content === 'string' && meta.content.trim()) {
+              rawText = decodeBase64Utf8(meta.content);
+            } else if (meta && meta.sha) {
+              const blobRes = await fetch(
+                `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/git/blobs/${meta.sha}`,
+                { headers, cache: 'no-store' }
+              );
+              if (blobRes.ok) {
+                const blobJson = await blobRes.json();
+                if (blobJson && blobJson.content) rawText = decodeBase64Utf8(blobJson.content);
+              }
+            }
+            if (rawText) {
+              const remoteDecoded = parseDatabaseJsonSafe(rawText);
+              const merged = mergeDatabaseStates(payloadToSave, remoteDecoded, false);
+              payloadToSave = {
+                updatedAt: Math.max(Date.now(), merged.updatedAt),
+                school: merged.school,
+                students: merged.students,
+                deletedStudents: merged.deletedStudents
+              };
+              if (merged.changed) {
+                applyImportedDatabaseObject(payloadToSave, false, `GitHub Merge (${cfg.owner}/${cfg.repo})`);
+              }
+            }
+          }
+        } catch (mergeReadErr) {}
+
+        const putBody = {
+          message: `Sync SGJ-RAPOR (${payloadToSave.students.length} siswa) oleh ${realtimeState.teacherName} - ${new Date().toISOString()}`,
+          content: encodeUtf8Base64(JSON.stringify(payloadToSave, null, 2)),
+          branch: cfg.branch
+        };
+        if (existingSha) putBody.sha = existingSha;
+
+        const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+        if (putRes.status === 409 && attempt < 3) {
+          // Konflik karena guru lain menyimpan pada detik yang sama -> re-fetch, re-merge, lalu coba lagi otomatis!
+          await new Promise(r => setTimeout(r, 250 + Math.floor(Math.random() * 300)));
+          return await pushDatabaseToGithub(silent, attempt + 1);
+        }
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `HTTP ${putRes.status}`);
+        }
+        const putJson = await putRes.json().catch(() => ({}));
+        if (putJson?.content?.sha) cloudSyncState.lastRemoteSha = putJson.content.sha;
+        realtimeState.lastSyncAt = Date.now();
+        updatePermanentSaveBadge('Live GitHub Permanen', 'saved');
+        updateRealtimeUiIndicators();
         if (!silent) {
-          setGhStatus(`BERHASIL! Database (${appState.students.length} siswa) tersimpan permanen di GitHub ${cfg.owner}/${cfg.repo}/${cfg.path}.`, 'success');
-          showToast(`Database berhasil di-Push ke GitHub (${appState.students.length} siswa)!`, 'success');
+          setGhStatus(`BERHASIL! Database (${payloadToSave.students.length} siswa) digabung & tersimpan permanen di GitHub ${cfg.owner}/${cfg.repo}/${cfg.path}.`, 'success');
+          showToast(`Database berhasil digabung & di-Push ke GitHub (${payloadToSave.students.length} siswa)!`, 'success');
         }
         return true;
       } catch (err) {
@@ -2844,12 +3585,45 @@
           try {
             updatePermanentSaveBadge('Menyimpan ke GitHub...', 'syncing');
             await pushDatabaseToGithub(true);
-            updatePermanentSaveBadge('Sinkron GitHub Permanen', 'saved');
+            updatePermanentSaveBadge('Live GitHub Permanen', 'saved');
           } catch (err) {
             updatePermanentSaveBadge('Tersimpan Lokal Permanen', 'warning');
           }
         }
       }, 900);
+    }
+
+    // Watcher Live Polling Otomatis untuk Mode Netlify/GitHub (Tanpa Refresh, Hemat Kuota via Cek SHA)
+    function startRealtimePollingLoop() {
+      if (realtimeState.pollTimer) clearInterval(realtimeState.pollTimer);
+
+      const pollTick = async () => {
+        if (document.hidden || realtimeState.firestoreActive || cloudSyncState.isPushing) return;
+        if (cloudSyncState.netlifyConfigured) {
+          await pullDatabaseFromNetlifyBackend(true);
+          return;
+        }
+        const ghCfg = getGithubConfigFromForm();
+        if (ghCfg.owner && ghCfg.repo && ghCfg.autoPull) {
+          try {
+            const { decoded, source } = await fetchDatabaseFromGithubMultiSource(ghCfg);
+            const changed = applyImportedDatabaseObject(decoded, false, source);
+            if (changed) {
+              showToast('Data terbaru dari perangkat lain masuk otomatis.', 'info');
+            }
+          } catch (e) {}
+        }
+      };
+
+      const intervalMs = cloudSyncState.netlifyConfigured ? 5000 : 12000;
+      realtimeState.pollTimer = setInterval(pollTick, intervalMs);
+
+      window.addEventListener('focus', () => {
+        if (!realtimeState.firestoreActive) pollTick();
+      });
+      window.addEventListener('online', () => {
+        if (!realtimeState.firestoreActive) pollTick();
+      });
     }
 
     async function syncCloudNow(action = 'push') {
@@ -2904,6 +3678,7 @@
       }
 
       updateCloudStatusBanner();
+      startRealtimePollingLoop();
     }
 
     // =========================================================================
@@ -2913,7 +3688,8 @@
       return JSON.stringify({
         updatedAt: appState.updatedAt || Date.now(),
         school: appState.school,
-        students: appState.students
+        students: appState.students,
+        deletedStudents: appState.deletedStudents || {}
       }, null, 2);
     }
 
@@ -2948,7 +3724,7 @@
     }
 
     function getNetlifyFunctionDbJsContent() {
-      return `// Netlify Serverless Function: Sinkronisasi Permanen Database SGJ-RAPOR <-> GitHub
+      return `// Netlify Serverless Function: Sinkronisasi Permanen & Smart Merge Multi-Guru SGJ-RAPOR <-> GitHub
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
@@ -2962,6 +3738,143 @@ function respond(statusCode, payload) {
     statusCode,
     headers: CORS_HEADERS,
     body: JSON.stringify(payload)
+  };
+}
+
+function normalizeSubjectKey(group, name, idx, editableName) {
+  const g = String(group || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  if (editableName || g.includes('pilihan')) return 'pilihan_' + idx;
+  const n = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  return (g || 'mapel') + '__' + (n || ('row_' + idx));
+}
+
+function mergeGradesServer(listA, listB) {
+  const a = Array.isArray(listA) ? listA : [];
+  const b = Array.isArray(listB) ? listB : [];
+  const mapB = new Map();
+  b.forEach((g, idx) => {
+    const k = g.key || normalizeSubjectKey(g.group, g.name, idx, g.editableName);
+    mapB.set(k, Object.assign({}, g, { key: k }));
+  });
+  const seen = new Set();
+  const out = [];
+  a.forEach((gA, idx) => {
+    const k = gA.key || normalizeSubjectKey(gA.group, gA.name, idx, gA.editableName);
+    seen.add(k);
+    const gB = mapB.get(k);
+    if (!gB) { out.push(Object.assign({}, gA, { key: k })); return; }
+    const row = Object.assign({}, gA, { key: k });
+    if (Number(gB.nilaiUpdatedAt || gB.updatedAt || 0) >= Number(gA.nilaiUpdatedAt || gA.updatedAt || 0)) {
+      row.nilai = gB.nilai;
+      row.nilaiUpdatedAt = Number(gB.nilaiUpdatedAt || gB.updatedAt || 0);
+      if (gB.updatedBy) row.updatedBy = gB.updatedBy;
+    }
+    if (Number(gB.capaianUpdatedAt || gB.updatedAt || 0) >= Number(gA.capaianUpdatedAt || gA.updatedAt || 0)) {
+      row.capaian = gB.capaian;
+      row.capaianUpdatedAt = Number(gB.capaianUpdatedAt || gB.updatedAt || 0);
+      if (gB.updatedBy) row.updatedBy = gB.updatedBy;
+    }
+    if (Number(gB.nameUpdatedAt || gB.updatedAt || 0) >= Number(gA.nameUpdatedAt || gA.updatedAt || 0)) {
+      row.name = gB.name;
+      row.nameUpdatedAt = Number(gB.nameUpdatedAt || gB.updatedAt || 0);
+    }
+    row.updatedAt = Math.max(Number(row.nilaiUpdatedAt || 0), Number(row.capaianUpdatedAt || 0), Number(row.nameUpdatedAt || 0));
+    out.push(row);
+  });
+  b.forEach((gB, idx) => {
+    const k = gB.key || normalizeSubjectKey(gB.group, gB.name, idx, gB.editableName);
+    if (!seen.has(k)) out.push(Object.assign({}, gB, { key: k }));
+  });
+  out.sort((x, y) => Number(x.order ?? 999) - Number(y.order ?? 999));
+  return out;
+}
+
+function mergeStudentServer(remoteSt, incomingSt) {
+  const out = Object.assign({}, remoteSt);
+  const fA = (remoteSt && remoteSt._fieldUpdatedAt) || {};
+  const fB = (incomingSt && incomingSt._fieldUpdatedAt) || {};
+  const outF = Object.assign({}, fA);
+  const fields = [
+    'nama', 'nisn', 'nis', 'tempatLahir', 'tanggalLahir', 'jenisKelamin', 'agama', 'anakKe',
+    'telepon', 'alamat', 'kelas', 'paket', 'fase', 'sebagai', 'sekolahAsal', 'namaAyah',
+    'namaIbu', 'pekerjaanAyah', 'pekerjaanIbu', 'alamatOrtu', 'namaWali', 'pekerjaanWali',
+    'alamatWali', 'tanggalDiterima', 'semester', 'tahunPelajaran', 'waliKelas', 'nipWaliKelas',
+    'sakit', 'izin', 'alpa', 'catatanWali', 'ekskul', 'extraFields'
+  ];
+  fields.forEach(f => {
+    const tA = Number(fA[f] || remoteSt._updatedAt || 0);
+    const tB = Number(fB[f] || incomingSt._updatedAt || 0);
+    if (tB >= tA && incomingSt[f] !== undefined) {
+      out[f] = incomingSt[f];
+      outF[f] = tB;
+    }
+  });
+  out._fieldUpdatedAt = outF;
+  out.grades = mergeGradesServer(remoteSt.grades, incomingSt.grades);
+  out._updatedAt = Math.max(Number(remoteSt._updatedAt || 0), Number(incomingSt._updatedAt || 0));
+  out._deleted = Boolean((remoteSt._deleted && remoteSt._deletedAt >= out._updatedAt) || (incomingSt._deleted && incomingSt._deletedAt >= out._updatedAt));
+  out._deletedAt = Math.max(Number(remoteSt._deletedAt || 0), Number(incomingSt._deletedAt || 0));
+  return out;
+}
+
+function mergeDatabasesServer(remoteDb, incomingDb) {
+  const rDb = remoteDb && typeof remoteDb === 'object' ? remoteDb : {};
+  const iDb = incomingDb && typeof incomingDb === 'object' ? incomingDb : {};
+  const deletedMap = Object.assign({}, rDb.deletedStudents || {}, iDb.deletedStudents || {});
+  Object.keys(deletedMap).forEach(id => {
+    deletedMap[id] = Math.max(Number((rDb.deletedStudents || {})[id] || 0), Number((iDb.deletedStudents || {})[id] || 0));
+  });
+
+  // Merge school per field
+  const schA = rDb.school || {};
+  const schB = iDb.school || {};
+  const outSch = Object.assign({}, schA);
+  const sFa = schA._fieldUpdatedAt || {};
+  const sFb = schB._fieldUpdatedAt || {};
+  const outSf = Object.assign({}, sFa);
+  Object.keys(schB).forEach(k => {
+    if (k.startsWith('_')) return;
+    const tA = Number(sFa[k] || schA._updatedAt || 0);
+    const tB = Number(sFb[k] || schB._updatedAt || 0);
+    if (tB >= tA) {
+      outSch[k] = schB[k];
+      outSf[k] = tB;
+    }
+  });
+  outSch._fieldUpdatedAt = outSf;
+  outSch._updatedAt = Math.max(Number(schA._updatedAt || 0), Number(schB._updatedAt || 0));
+
+  const byId = new Map();
+  const order = [];
+  (Array.isArray(rDb.students) ? rDb.students : []).forEach(st => {
+    if (!st || !st.id) return;
+    byId.set(st.id, st);
+    order.push(st.id);
+  });
+  (Array.isArray(iDb.students) ? iDb.students : []).forEach(st => {
+    if (!st || !st.id) return;
+    if (!byId.has(st.id)) {
+      byId.set(st.id, st);
+      order.push(st.id);
+    } else {
+      byId.set(st.id, mergeStudentServer(byId.get(st.id), st));
+    }
+  });
+
+  const finalStudents = [];
+  order.forEach(id => {
+    const st = byId.get(id);
+    if (!st) return;
+    const delTs = Number(deletedMap[id] || 0);
+    if (st._deleted || (delTs > 0 && delTs >= Number(st._updatedAt || 0))) return;
+    finalStudents.push(st);
+  });
+
+  return {
+    updatedAt: Math.max(Date.now(), Number(rDb.updatedAt || 0), Number(iDb.updatedAt || 0)),
+    school: outSch,
+    students: finalStudents,
+    deletedStudents: deletedMap
   };
 }
 
@@ -3001,59 +3914,64 @@ exports.handler = async function (event) {
     'User-Agent': 'SGJ-RAPOR-Netlify-Function'
   };
 
+  async function readRemoteFile() {
+    const res = await fetch(apiBase + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders });
+    if (res.status === 404) return { exists: false, sha: null, data: null };
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error('GitHub GET gagal (' + res.status + '): ' + errText);
+    }
+    const meta = await res.json();
+    const clientSha = event.queryStringParameters && event.queryStringParameters.sha;
+    if (event.httpMethod === 'GET' && clientSha && meta.sha === clientSha) {
+      return { exists: true, sha: meta.sha, unchanged: true, data: null };
+    }
+    let rawJsonText = '';
+    if (meta && typeof meta.content === 'string' && meta.content.trim()) {
+      rawJsonText = Buffer.from(meta.content.replace(/\\s/g, ''), 'base64').toString('utf8');
+    } else if (meta && meta.sha) {
+      const blobRes = await fetch(
+        'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/git/blobs/' + meta.sha,
+        { headers: ghHeaders }
+      );
+      if (blobRes.ok) {
+        const blobJson = await blobRes.json();
+        rawJsonText = Buffer.from(String(blobJson.content || '').replace(/\\s/g, ''), 'base64').toString('utf8');
+      }
+    }
+    const parsed = rawJsonText ? JSON.parse(rawJsonText.replace(/^\\uFEFF/, '')) : null;
+    return { exists: true, sha: meta.sha || null, unchanged: false, data: parsed };
+  }
+
   try {
     if (event.httpMethod === 'GET') {
-      const res = await fetch(apiBase + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders });
-      if (res.status === 404) {
-        return respond(200, { ok: true, empty: true, data: null });
-      }
-      if (!res.ok) {
-        const errText = await res.text();
-        return respond(res.status, { ok: false, error: 'GitHub GET gagal: ' + errText });
-      }
-
-      const meta = await res.json();
-      let rawJsonText = '';
-
-      if (meta && typeof meta.content === 'string' && meta.content.trim()) {
-        rawJsonText = Buffer.from(meta.content.replace(/\\s/g, ''), 'base64').toString('utf8');
-      } else if (meta && meta.sha) {
-        const blobRes = await fetch(
-          'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/git/blobs/' + meta.sha,
-          { headers: ghHeaders }
-        );
-        if (blobRes.ok) {
-          const blobJson = await blobRes.json();
-          rawJsonText = Buffer.from(String(blobJson.content || '').replace(/\\s/g, ''), 'base64').toString('utf8');
-        }
-      }
-
-      const parsed = rawJsonText ? JSON.parse(rawJsonText.replace(/^\\uFEFF/, '')) : null;
-      return respond(200, { ok: true, empty: !parsed, data: parsed });
+      const remote = await readRemoteFile();
+      if (!remote.exists) return respond(200, { ok: true, empty: true, sha: null, data: null });
+      if (remote.unchanged) return respond(200, { ok: true, unchanged: true, sha: remote.sha });
+      return respond(200, { ok: true, empty: !remote.data, sha: remote.sha, data: remote.data });
     }
 
     if (event.httpMethod === 'POST') {
       const payload = JSON.parse(event.body || '{}');
-      const jsonContent = JSON.stringify({
-        updatedAt: Number(payload.updatedAt) || Date.now(),
-        school: payload.school || {},
-        students: Array.isArray(payload.students) ? payload.students : []
-      }, null, 2);
 
-      async function saveToGithub(attempt) {
-        let sha = null;
-        const headRes = await fetch(apiBase + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders });
-        if (headRes.ok) {
-          const headMeta = await headRes.json();
-          sha = headMeta.sha || null;
-        }
+      async function saveMergedToGithub(attempt) {
+        const remote = await readRemoteFile();
+        const merged = remote.exists && remote.data
+          ? mergeDatabasesServer(remote.data, payload)
+          : {
+              updatedAt: Number(payload.updatedAt) || Date.now(),
+              school: payload.school || {},
+              students: Array.isArray(payload.students) ? payload.students : [],
+              deletedStudents: payload.deletedStudents || {}
+            };
 
+        const jsonContent = JSON.stringify(merged, null, 2);
         const putBody = {
-          message: 'Sync SGJ-RAPOR DB (' + (Array.isArray(payload.students) ? payload.students.length : 0) + ' siswa)',
+          message: 'Merge Sync SGJ-RAPOR DB (' + merged.students.length + ' siswa)',
           content: Buffer.from(jsonContent, 'utf8').toString('base64'),
           branch
         };
-        if (sha) putBody.sha = sha;
+        if (remote.sha) putBody.sha = remote.sha;
 
         const putRes = await fetch(apiBase, {
           method: 'PUT',
@@ -3061,18 +3979,20 @@ exports.handler = async function (event) {
           body: JSON.stringify(putBody)
         });
 
-        if (putRes.status === 409 && attempt < 2) {
-          return await saveToGithub(attempt + 1);
+        if (putRes.status === 409 && attempt < 5) {
+          await new Promise(r => setTimeout(r, 180 + Math.floor(Math.random() * 250)));
+          return await saveMergedToGithub(attempt + 1);
         }
         if (!putRes.ok) {
           const errText = await putRes.text();
           throw new Error('GitHub PUT gagal (' + putRes.status + '): ' + errText);
         }
-        return await putRes.json();
+        const putJson = await putRes.json();
+        return { sha: putJson && putJson.content ? putJson.content.sha : null, merged };
       }
 
-      await saveToGithub(1);
-      return respond(200, { ok: true, saved: true });
+      const savedRes = await saveMergedToGithub(1);
+      return respond(200, { ok: true, saved: true, sha: savedRes.sha, mergedData: savedRes.merged });
     }
 
     return respond(405, { ok: false, error: 'Method tidak didukung.' });
@@ -3645,12 +4565,25 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     function createStudentObject(raw = {}) {
       const mapped = normalizeKelasAndPaket(raw.kelas || 'VII', raw.paket || '', raw.fase || '', raw.sourceSheet || '');
       const agama = (raw.agama || 'Islam').trim() || 'Islam';
-      const defaultGrades = buildCurriculumTemplate(mapped.paket, mapped.fase, agama).map(item => ({
-        ...item,
-        capaian: item.capaian || generateCapaianText(item.name, item.nilai, mapped.fase)
-      }));
+      const nowTs = Number(raw._updatedAt || Date.now());
+      const pilihanCount = { c: 0 };
+      const defaultGrades = buildCurriculumTemplate(mapped.paket, mapped.fase, agama).map((item, idx) => {
+        const isPilihan = Boolean(item.editableName) || String(item.group || '').toLowerCase().includes('pilihan');
+        const slotIdx = isPilihan ? pilihanCount.c++ : idx;
+        return {
+          ...item,
+          key: item.key || normalizeSubjectKey(item.group, item.name, slotIdx, isPilihan),
+          order: idx,
+          capaian: item.capaian || generateCapaianText(item.name, item.nilai, mapped.fase),
+          nilaiUpdatedAt: nowTs,
+          capaianUpdatedAt: nowTs,
+          nameUpdatedAt: nowTs,
+          updatedAt: nowTs,
+          updatedBy: ''
+        };
+      });
 
-      return {
+      return ensureStudentTimestamps({
         id: raw.id || ('st_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7)),
         nama: (raw.nama || 'Peserta Didik Baru').trim(),
         nisn: String(raw.nisn || '').trim(),
@@ -3690,7 +4623,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         ],
         grades: Array.isArray(raw.grades) && raw.grades.length > 0 ? raw.grades : defaultGrades,
         extraFields: raw.extraFields && typeof raw.extraFields === 'object' ? { ...raw.extraFields } : {}
-      };
+      }, nowTs);
     }
 
     function getDefaultSampleStudents() {
@@ -4150,6 +5083,12 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
           let updatedCount = 0;
 
           if (replaceMode || appState.isDefaultSample) {
+            if (replaceMode && !appState.isDefaultSample) {
+              const delNow = Date.now();
+              appState.students.forEach(oldSt => {
+                appState.deletedStudents[oldSt.id] = delNow;
+              });
+            }
             appState.students = parsedRows.map(raw => createStudentObject(raw));
             addedCount = appState.students.length;
           } else {
@@ -4169,10 +5108,19 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
               if (existingIdx >= 0) {
                 const prev = appState.students[existingIdx];
                 const kelasBerubah = prev.kelas !== incoming.kelas || prev.paket !== incoming.paket;
-                appState.students[existingIdx] = {
+                const nowTs = Date.now();
+                const updatedFMap = { ...(prev._fieldUpdatedAt || {}) };
+                Object.keys(incoming._fieldUpdatedAt || {}).forEach(k => {
+                  if (!['sakit', 'izin', 'alpa', 'catatanWali', 'ekskul'].includes(k)) {
+                    updatedFMap[k] = nowTs;
+                  }
+                });
+                appState.students[existingIdx] = ensureStudentTimestamps({
                   ...prev,
                   ...incoming,
                   id: prev.id,
+                  _fieldUpdatedAt: updatedFMap,
+                  _updatedAt: nowTs,
                   grades: kelasBerubah ? incoming.grades : prev.grades,
                   ekskul: prev.ekskul,
                   sakit: prev.sakit,
@@ -4180,7 +5128,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
                   alpa: prev.alpa,
                   catatanWali: prev.catatanWali,
                   extraFields: { ...(prev.extraFields || {}), ...(incoming.extraFields || {}) }
-                };
+                }, nowTs);
                 updatedCount += 1;
               } else {
                 appState.students.push(incoming);
@@ -4194,7 +5142,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
             appState.activeStudentId = appState.students[0]?.id || null;
           }
 
-          saveState();
+          saveState(false, { type: 'full_sync' });
           renderStudentTable();
           renderGradeEditor();
           renderRaporPreview();
@@ -4542,37 +5490,56 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
       };
 
       const mapped = normalizeKelasAndPaket(payload.kelas);
+      const nowTs = Date.now();
+      let savedStudentId = null;
       if (id) {
         const idx = appState.students.findIndex(s => s.id === id);
         if (idx >= 0) {
-          const prev = appState.students[idx];
+          const prev = ensureStudentTimestamps(appState.students[idx]);
           const needNewCurriculum = prev.paket !== mapped.paket || prev.fase !== mapped.fase;
-          const updated = {
+          const updatedFMap = { ...(prev._fieldUpdatedAt || {}) };
+          Object.keys(payload).forEach(k => { updatedFMap[k] = nowTs; });
+          updatedFMap.kelas = nowTs;
+          updatedFMap.paket = nowTs;
+          updatedFMap.fase = nowTs;
+
+          const updated = ensureStudentTimestamps({
             ...prev,
             ...payload,
             kelas: mapped.kelas,
             paket: mapped.paket,
             fase: mapped.fase,
+            _fieldUpdatedAt: updatedFMap,
+            _updatedAt: nowTs,
             grades: needNewCurriculum
-              ? buildCurriculumTemplate(mapped.paket, mapped.fase, payload.agama).map(g => ({
+              ? buildCurriculumTemplate(mapped.paket, mapped.fase, payload.agama).map((g, i) => ({
                   ...g,
-                  capaian: g.capaian || generateCapaianText(g.name, g.nilai, mapped.fase)
+                  key: normalizeSubjectKey(g.group, g.name, i, g.editableName),
+                  order: i,
+                  capaian: g.capaian || generateCapaianText(g.name, g.nilai, mapped.fase),
+                  nilaiUpdatedAt: nowTs,
+                  capaianUpdatedAt: nowTs,
+                  nameUpdatedAt: nowTs,
+                  updatedAt: nowTs,
+                  updatedBy: realtimeState.teacherName
                 }))
               : prev.grades
-          };
+          }, nowTs);
           appState.students[idx] = updated;
           appState.activeStudentId = updated.id;
+          savedStudentId = updated.id;
           showToast(`Biodata ${updated.nama} berhasil diperbarui.`, 'success');
         }
       } else {
-        const created = createStudentObject(payload);
+        const created = createStudentObject({ ...payload, _updatedAt: nowTs });
         appState.students.push(created);
         appState.activeStudentId = created.id;
+        savedStudentId = created.id;
         showToast(`Siswa baru "${created.nama}" berhasil ditambahkan!`, 'success');
       }
 
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, savedStudentId ? { type: 'student_full', studentId: savedStudentId } : { type: 'full_sync' });
       closeStudentModal();
       renderStudentTable();
       renderGradeEditor();
@@ -4586,12 +5553,14 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         'Hapus Peserta Didik?',
         `Apakah Anda yakin ingin menghapus data "${st.nama}" (${st.paket} Kelas ${st.kelas}) secara permanen?`,
         () => {
+          const delTs = Date.now();
+          appState.deletedStudents[studentId] = delTs;
           appState.students = appState.students.filter(s => s.id !== studentId);
           if (appState.activeStudentId === studentId) {
             appState.activeStudentId = appState.students[0]?.id || null;
           }
           appState.isDefaultSample = false;
-          saveState();
+          saveState(false, { type: 'student_delete', studentId, deletedAt: delTs });
           renderStudentTable();
           renderGradeEditor();
           renderRaporPreview();
@@ -4611,6 +5580,10 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         syncStudentSelectors();
         renderGradeEditor();
         renderRaporPreview();
+        if (window.__SGJ_REALTIME_ENGINE__ && typeof window.__SGJ_REALTIME_ENGINE__.updatePresence === 'function') {
+          window.__SGJ_REALTIME_ENGINE__.updatePresence();
+        }
+        updateRealtimeUiIndicators();
       }
     }
 
@@ -4656,15 +5629,15 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
           }
           rowNum += 1;
           const mapelInput = g.editableName
-            ? `<input type="text" value="${escapeHtml(g.name)}" oninput="updateGradeRow(${idx}, 'name', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50/40 font-semibold text-xs" />`
+            ? `<input type="text" id="grade-name-${idx}" value="${escapeHtml(g.name)}" oninput="updateGradeRow(${idx}, 'name', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50/40 font-semibold text-xs" />`
             : `<span class="font-semibold text-slate-800">${escapeHtml(g.name)}</span>`;
 
           html += `
-            <tr class="grade-data-row hover:bg-slate-50/70">
+            <tr class="grade-data-row hover:bg-slate-50/70 transition-colors" data-grade-key="${escapeHtml(g.key || '')}">
               <td data-label="No" class="py-2.5 px-3 text-center font-bold text-slate-500">${rowNum}</td>
               <td data-label="Mata Pelajaran" class="py-2.5 px-3">${mapelInput}</td>
               <td data-label="Nilai Akhir" class="py-2.5 px-3 text-center">
-                <input type="number" min="0" max="100" value="${escapeHtml(g.nilai ?? '')}" oninput="updateGradeRow(${idx}, 'nilai', this.value)" class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-extrabold text-slate-900 bg-white" />
+                <input type="number" id="grade-nilai-${idx}" min="0" max="100" value="${escapeHtml(g.nilai ?? '')}" oninput="updateGradeRow(${idx}, 'nilai', this.value)" class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-extrabold text-slate-900 bg-white" />
               </td>
               <td data-label="Capaian Kompetensi" class="py-2.5 px-3">
                 <textarea id="grade-capaian-${idx}" rows="2" oninput="updateGradeRow(${idx}, 'capaian', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white leading-snug">${escapeHtml(g.capaian || '')}</textarea>
@@ -4676,6 +5649,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
       }
 
       renderEkskulEditor(st);
+      updateRealtimeUiIndicators();
     }
 
     function renderEkskulEditor(st) {
@@ -4707,69 +5681,102 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     function updateActiveStudentField(field, value) {
       const st = getActiveStudent();
       if (!st) return;
+      const nowTs = Date.now();
       st[field] = value;
+      if (!st._fieldUpdatedAt) st._fieldUpdatedAt = {};
+      st._fieldUpdatedAt[field] = nowTs;
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_field', studentId: st.id, field, value, updatedAt: nowTs });
     }
 
     function updateGradeRow(index, field, value) {
       const st = getActiveStudent();
       if (!st || !Array.isArray(st.grades) || !st.grades[index]) return;
       const row = st.grades[index];
+      const nowTs = Date.now();
+      if (!row.key) {
+        row.key = normalizeSubjectKey(row.group, row.name, index, row.editableName);
+      }
       if (field === 'nilai') {
         const num = value === '' ? '' : Math.max(0, Math.min(100, Number(value)));
         row.nilai = num;
+        row.nilaiUpdatedAt = nowTs;
         // Otomatis sesuaikan deskripsi capaian hasil belajar secara natural mengikuti nilai yang diinput guru
         row.capaian = generateCapaianText(row.name, num, st.fase);
+        row.capaianUpdatedAt = nowTs;
         const capEl = document.getElementById(`grade-capaian-${index}`);
         if (capEl) capEl.value = row.capaian;
       } else if (field === 'name') {
         row.name = value;
+        row.nameUpdatedAt = nowTs;
         row.capaian = generateCapaianText(row.name, row.nilai, st.fase);
+        row.capaianUpdatedAt = nowTs;
         const capEl = document.getElementById(`grade-capaian-${index}`);
         if (capEl) capEl.value = row.capaian;
       } else {
         row[field] = value;
+        if (field === 'capaian') row.capaianUpdatedAt = nowTs;
       }
+      row.updatedAt = nowTs;
+      row.updatedBy = realtimeState.teacherName;
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_grade', studentId: st.id, gradeIndex: index, grade: { ...row }, updatedAt: nowTs });
     }
 
     function addEkskulRow() {
       const st = getActiveStudent();
       if (!st) return;
+      const nowTs = Date.now();
       if (!Array.isArray(st.ekskul)) st.ekskul = [];
       st.ekskul.push({ nama: 'Kegiatan Baru', predikat: 'Baik', keterangan: 'Aktif mengikuti kegiatan.' });
+      if (!st._fieldUpdatedAt) st._fieldUpdatedAt = {};
+      st._fieldUpdatedAt.ekskul = nowTs;
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_field', studentId: st.id, field: 'ekskul', value: st.ekskul, updatedAt: nowTs });
       renderEkskulEditor(st);
     }
 
     function updateEkskulRow(index, field, value) {
       const st = getActiveStudent();
       if (!st || !Array.isArray(st.ekskul) || !st.ekskul[index]) return;
+      const nowTs = Date.now();
       st.ekskul[index][field] = value;
+      if (!st._fieldUpdatedAt) st._fieldUpdatedAt = {};
+      st._fieldUpdatedAt.ekskul = nowTs;
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_field', studentId: st.id, field: 'ekskul', value: st.ekskul, updatedAt: nowTs });
     }
 
     function removeEkskulRow(index) {
       const st = getActiveStudent();
       if (!st || !Array.isArray(st.ekskul)) return;
+      const nowTs = Date.now();
       st.ekskul.splice(index, 1);
+      if (!st._fieldUpdatedAt) st._fieldUpdatedAt = {};
+      st._fieldUpdatedAt.ekskul = nowTs;
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_field', studentId: st.id, field: 'ekskul', value: st.ekskul, updatedAt: nowTs });
       renderEkskulEditor(st);
     }
 
     function autoGenerateDescriptions() {
       const st = getActiveStudent();
       if (!st) return;
+      const nowTs = Date.now();
       st.grades.forEach(g => {
         g.capaian = generateCapaianText(g.name, g.nilai, st.fase);
+        g.capaianUpdatedAt = nowTs;
+        g.updatedAt = nowTs;
+        g.updatedBy = realtimeState.teacherName;
       });
+      st._updatedAt = nowTs;
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'student_full', studentId: st.id });
       renderGradeEditor();
       showToast(`Capaian kompetensi ${st.nama} otomatis diperbarui sesuai nilai & Fase ${st.fase}.`, 'success');
     }
@@ -4781,18 +5788,27 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         'Sinkronkan Daftar Mata Pelajaran?',
         `Daftar mapel "${st.nama}" akan disesuaikan ulang dengan standar Kurikulum Nasional ${st.paket} Fase ${st.fase}.`,
         () => {
+          const nowTs = Date.now();
           const oldMap = new Map((st.grades || []).map(g => [g.name.toLowerCase(), g]));
-          st.grades = buildCurriculumTemplate(st.paket, st.fase, st.agama).map(tpl => {
+          st.grades = buildCurriculumTemplate(st.paket, st.fase, st.agama).map((tpl, idx) => {
             const prev = oldMap.get(tpl.name.toLowerCase());
             const nilai = prev ? prev.nilai : tpl.nilai;
             return {
               ...tpl,
+              key: normalizeSubjectKey(tpl.group, tpl.name, idx, tpl.editableName),
+              order: idx,
               nilai,
-              capaian: prev?.capaian || tpl.capaian || generateCapaianText(tpl.name, nilai, st.fase)
+              capaian: prev?.capaian || tpl.capaian || generateCapaianText(tpl.name, nilai, st.fase),
+              nilaiUpdatedAt: prev?.nilaiUpdatedAt || nowTs,
+              capaianUpdatedAt: prev?.capaianUpdatedAt || nowTs,
+              nameUpdatedAt: prev?.nameUpdatedAt || nowTs,
+              updatedAt: nowTs,
+              updatedBy: realtimeState.teacherName
             };
           });
+          st._updatedAt = nowTs;
           appState.isDefaultSample = false;
-          saveState();
+          saveState(false, { type: 'student_full', studentId: st.id });
           renderGradeEditor();
           renderRaporPreview();
           showToast(`Mapel ${st.nama} berhasil disinkronkan ke ${st.paket} Fase ${st.fase}.`, 'success');
@@ -5265,7 +6281,8 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     function saveSchoolForm(event) {
       event.preventDefault();
       const getVal = (id) => (document.getElementById(id)?.value || '').trim();
-      appState.school = {
+      const nowTs = Date.now();
+      const nextSchool = {
         yayasan: getVal('sch-yayasan') || DEFAULT_SCHOOL.yayasan,
         namaSekolah: getVal('sch-nama') || DEFAULT_SCHOOL.namaSekolah,
         npsn: getVal('sch-npsn'),
@@ -5285,8 +6302,11 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         kepalaNip: getVal('sch-nip-kepala') || '-',
         tempatTanggal: getVal('sch-tanggal') || DEFAULT_SCHOOL.tempatTanggal
       };
+      const fMap = {};
+      Object.keys(DEFAULT_SCHOOL).forEach(k => { fMap[k] = nowTs; });
+      appState.school = ensureSchoolTimestamps({ ...nextSchool, _fieldUpdatedAt: fMap, _updatedAt: nowTs }, nowTs);
       appState.isDefaultSample = false;
-      saveState();
+      saveState(false, { type: 'school' });
       syncSchoolHeaderUI();
       renderRaporPreview();
       showToast('Identitas PKBM berhasil disimpan & disinkronkan ke seluruh lembar rapor.', 'success');
@@ -5297,8 +6317,11 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         'Reset Identitas PKBM?',
         'Kembalikan seluruh data identitas sekolah ke pengaturan default PKBM Sunan Gunung Jati Kota Cirebon?',
         () => {
-          appState.school = { ...DEFAULT_SCHOOL };
-          saveState();
+          const nowTs = Date.now();
+          const fMap = {};
+          Object.keys(DEFAULT_SCHOOL).forEach(k => { fMap[k] = nowTs; });
+          appState.school = ensureSchoolTimestamps({ ...DEFAULT_SCHOOL, _fieldUpdatedAt: fMap, _updatedAt: nowTs }, nowTs);
+          saveState(false, { type: 'school' });
           syncSchoolHeaderUI();
           renderRaporPreview();
           showToast('Identitas PKBM dikembalikan ke pengaturan default.', 'info');
@@ -5339,150 +6362,345 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     async function initApp() {
       await requestBrowserPersistentStorage();
       await loadState();
+      initBroadcastChannelSync();
       setPaperSize(appState.paperSize || 'A4', false);
       syncSchoolHeaderUI();
       renderStudentTable();
       renderGradeEditor();
       renderRaporPreview();
       switchTab('students');
+      updateRealtimeUiIndicators();
+      if (window.__SGJ_REALTIME_ENGINE__ && typeof window.__SGJ_REALTIME_ENGINE__.init === 'function') {
+        await window.__SGJ_REALTIME_ENGINE__.init();
+      }
       await autoLoadCloudDatabaseOnStartup();
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 
-<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="20c84d8d-d4f7-4c48-8047-0b5a32e98629" data-app-host="app.netlify.com" data-account-tier="free"></script>
-<iframe id="nl-badge-frame" title="Powered by Netlify" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;style&gt;
-    :root{--nl-vw:1366px;--nl-vh:633px}
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:transparent;overflow:hidden}
-    body{display:flex;align-items:flex-end;justify-content:flex-end;height:100vh;
-      padding:8px 18px 18px 8px;
-      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#f4f9f9;-webkit-font-smoothing:antialiased}
-    .nl-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:max-content;max-width:calc(var(--nl-vw,100vw) - 26px)}
-    button{font-family:inherit;cursor:pointer}
-    :focus-visible{outline:2px solid #32e6e2;outline-offset:2px;border-radius:6px}
-    .nl-icon-btn{position:relative;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;background:transparent;color:#d5e3e6;transition:background .15s ease,color .15s ease}
-    .nl-icon-btn:hover{background:rgba(255,255,255,0.08);color:#f4f9f9}
-    .nl-tap::after{content:&quot;&quot;;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:max(100%,44px);height:max(100%,44px)}
-    @keyframes nl-rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
-  
-      .nl-card{position:relative;display:none;width:min(340px,calc(var(--nl-vw,100vw) - 26px));max-height:calc(var(--nl-vh,100vh) - 84px);overflow-y:auto;background:linear-gradient(180deg,#132832 0%,#0e1e25 100%);border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:18px;transform-origin:bottom right;animation:nl-rise .3s cubic-bezier(.34,1.4,.4,1) both}
-      .nl-card.open{display:block}
-      .nl-card-close{position:absolute;top:10px;right:10px}
-      .nl-card h2{margin:0;padding-right:30px;font-size:16px;font-weight:750;letter-spacing:-0.015em;line-height:1.35}
-      .nl-card h2 em{font-style:normal;background:linear-gradient(90deg,#32e6e2,#4d7cfe,#9a6bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-      .nl-card p{margin:8px 0 0;font-size:12.5px;color:#d5e3e6}
-      .nl-prompt{position:relative;margin-top:14px;background:#10222b;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:10px 12px;transition:border-color .15s ease,box-shadow .15s ease}
-      .nl-prompt:focus-within{border-color:#05bdba;box-shadow:0 0 0 3px rgba(5,189,186,0.18)}
-      .nl-prompt textarea{display:block;width:100%;height:38px;resize:none;border:0;outline:none;background:transparent;color:#f4f9f9;font:inherit;font-size:13px;line-height:19px;padding:0 28px 0 0}
-      .nl-prompt textarea::placeholder{color:#a9bdc2}
-      .nl-send{position:absolute;right:9px;bottom:9px;width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#05bdba;color:#02191b;transition:background .15s ease}
-      .nl-send:hover{background:#32e6e2}
-      @media (pointer: coarse){
-        .nl-prompt textarea{font-size:16px;line-height:21px;height:42px}
-      }
-      .nl-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#a9bdc2}
-      .nl-or::before,.nl-or::after{content:&quot;&quot;;flex:1;height:1px;background:rgba(255,255,255,0.09)}
-      .nl-drop{display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;background:#1b3a45;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:#cfe0e3;transition:background .15s ease,color .15s ease,border-color .15s ease}
-      .nl-drop:hover{background:#224753;color:#f4f9f9;border-color:rgba(50,230,226,0.3)}
-      .nl-drop .nl-arrow{transition:transform .18s cubic-bezier(.34,1.4,.4,1)}
-      .nl-drop:hover .nl-arrow{transform:translateX(3px)}
-      .nl-badge{display:flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg,#142b34,#0e1e25);color:#f4f9f9;border-radius:999px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;letter-spacing:0.01em;transition:border-color .2s ease}
-      .nl-badge:hover{border-color:rgba(50,230,226,0.26)}
-      .nl-hide{display:block;width:100%;margin-top:10px;border:0;background:transparent;color:#a9bdc2;font-size:11.5px;font-weight:600;padding:4px;border-radius:8px;transition:color .15s ease}
-      .nl-hide:hover{color:#d5e3e6;text-decoration:underline}
-      .nl-badge-label{color:#d5e3e6;font-weight:500}
-      .nl-badge-brand{font-weight:750}
-    &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-      &lt;div class=&quot;nl-wrap&quot;&gt;
-        &lt;section class=&quot;nl-card&quot; id=&quot;nl-card&quot; aria-label=&quot;Build your own site on Netlify&quot;&gt;
-          &lt;button type=&quot;button&quot; class=&quot;nl-icon-btn nl-tap nl-card-close&quot; id=&quot;nl-card-close&quot; aria-label=&quot;Close&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-          &lt;h2&gt;&lt;em&gt;Build your own site with Netlify&lt;/em&gt;&lt;/h2&gt;
-          &lt;p&gt;Describe what you want, and an AI agent designs, builds and deploys it in minutes.&lt;/p&gt;
-          &lt;form class=&quot;nl-prompt&quot; action=&quot;https://app.netlify.com/start&quot; method=&quot;get&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;textarea name=&quot;prompt&quot; rows=&quot;2&quot; required maxlength=&quot;300&quot; autocomplete=&quot;off&quot;
-                      enterkeyhint=&quot;go&quot;
-                      placeholder=&quot;A shop for my handmade surfboards&amp;hellip;&quot;
-                      aria-label=&quot;Describe the site you want to build&quot;&gt;&lt;/textarea&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;nl-send nl-tap&quot; aria-label=&quot;Build this site&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 12.75v-9.5M3.9 7.35 8 3.25l4.1 4.1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_source&quot; value=&quot;netlify_badge&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_campaign&quot; value=&quot;loops&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_medium&quot; value=&quot;owned&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_content&quot; value=&quot;prompt&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_id&quot; value=&quot;20c84d8d-d4f7-4c48-8047-0b5a32e98629&quot;&gt;
-            
-          &lt;/form&gt;
-          &lt;div class=&quot;nl-or&quot;&gt;&lt;span&gt;or&lt;/span&gt;&lt;/div&gt;
-          &lt;a class=&quot;nl-drop&quot; href=&quot;https://app.netlify.com/drop?utm_source=netlify_badge&amp;utm_campaign=loops&amp;utm_medium=owned&amp;utm_content=drop&amp;utm_id=20c84d8d-d4f7-4c48-8047-0b5a32e98629&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;span&gt;Drop a site you already have&lt;/span&gt;&lt;span class=&quot;nl-arrow&quot; aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;
-          &lt;/a&gt;
-          
-        &lt;/section&gt;
-        &lt;button type=&quot;button&quot; class=&quot;nl-badge&quot; id=&quot;nl-badge&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nl-card&quot;
-                aria-label=&quot;Powered by Netlify — build your own site&quot;&gt;
-          &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;-45.625 -47.625 456.25 456.25&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M122.608 207.222V298.975C122.608 301.415 123.574 303.775 125.317 305.518L177.467 357.668C181.06 361.261 186.932 361.261 190.525 357.668L232.675 315.519C236.268 311.926 236.268 306.053 232.675 302.434L133.119 202.878C129.231 198.99 122.608 201.726 122.608 207.222Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M232.675 44.8449L190.525 2.69468C186.932 -0.898228 181.06 -0.898228 177.467 2.69468L125.317 54.846C123.574 56.5889 122.608 58.922 122.608 61.362V153.115C122.608 158.584 129.231 161.346 133.119 157.459L232.675 57.9031C236.268 54.3101 236.268 48.4385 232.675 44.8187V44.8449Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M307.482 126.543L151.056 174.243C145.238 176.012 145.238 184.243 151.056 186.013L307.482 233.713C310.726 234.705 314.319 233.82 316.706 231.407L361.483 186.629C365.076 183.036 365.076 177.165 361.483 173.545L316.706 128.767C314.292 126.354 310.753 125.469 307.482 126.462V126.515V126.543Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path d=&quot;M48.6878 131.481L6.52195 173.647C2.91992 177.249 2.91992 183.089 6.52195 186.691L48.6883 228.857C52.2903 232.459 58.1302 232.459 61.7322 228.857L103.898 186.691C107.5 183.089 107.5 177.249 103.898 173.647L61.7317 131.481C58.1297 127.879 52.2899 127.879 48.6878 131.481Z&quot; fill=&quot;white&quot;/&gt;&lt;/svg&gt;
-          &lt;span&gt;&lt;span class=&quot;nl-badge-label&quot;&gt;Powered by&lt;/span&gt; &lt;span class=&quot;nl-badge-brand&quot;&gt;Netlify&lt;/span&gt;&lt;/span&gt;
-        &lt;/button&gt;
-      &lt;/div&gt;
-      &lt;script&gt;
-        
-    function nlSend(){
-      var wrap=document.querySelector('.nl-wrap'),boxes=[];
-      for(var i=0;i&lt;wrap.children.length;i++){
-        var c=wrap.children[i];
-        if(!c.offsetWidth||!c.offsetHeight)continue;
-        boxes.push({x:c.offsetLeft-wrap.offsetLeft+8,
-                    y:c.offsetTop-wrap.offsetTop+8,
-                    w:c.offsetWidth,h:c.offsetHeight});
-      }
-      parent.postMessage({nlHud:'resize',
-        width:wrap.offsetWidth+26,
-        height:wrap.offsetHeight+26,
-        boxes:boxes},'*');
+  <!-- ===================================================================== -->
+  <!-- ENGINE LIVE REALTIME CLOUD (OTOMATIS AKTIF & AMAN MULTI-GURU)         -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let rtDb = null;
+    let rtAuth = null;
+    let rtUser = null;
+    let rtAppId = 'sgj-rapor-default';
+    let presenceTimer = null;
+    let initialStudentsLoaded = false;
+    let pendingFieldTimers = new Map();
+
+    // Bersihkan nilai undefined agar selalu valid untuk penyimpanan dokumen cloud
+    function sanitizeForCloud(obj) {
+      if (obj === undefined) return null;
+      if (obj === null || typeof obj !== 'object') return obj;
+      if (Array.isArray(obj)) return obj.map(item => sanitizeForCloud(item));
+      const clean = {};
+      Object.entries(obj).forEach(([k, v]) => {
+        if (v !== undefined) clean[k] = sanitizeForCloud(v);
+      });
+      return clean;
     }
-    function nlSendSoon(){requestAnimationFrame(nlSend);}
-    window.addEventListener('load',nlSend);
-    window.addEventListener('message',function(e){
-      if(e.source!==parent||!e.data||e.data.nlHud!=='viewport')return;
-      var s=document.documentElement.style;
-      s.setProperty('--nl-vw',e.data.w+'px');
-      s.setProperty('--nl-vh',e.data.h+'px');
-      document.documentElement.classList.toggle('nl-narrow',e.data.w&lt;600);
-      nlSendSoon();
-    });
-    var nlCoarse=window.matchMedia('(pointer: coarse)').matches;
-    function nlSubmit(form){
-      if(form.requestSubmit)return form.requestSubmit();
-      if(form.checkValidity&amp;&amp;!form.checkValidity())
-        return form.reportValidity&amp;&amp;form.reportValidity();
-      form.submit();
+
+    function encodeStudentForCloud(st) {
+      const normalized = ensureStudentTimestamps(normalizeLoadedStudent(st));
+      const gradesByKey = {};
+      (normalized.grades || []).forEach((g, idx) => {
+        const safeKey = String(g.key || normalizeSubjectKey(g.group, g.name, idx, g.editableName)).replace(/[.~*/[\]]/g, '_');
+        gradesByKey[safeKey] = {
+          key: safeKey,
+          group: g.group || '',
+          name: g.name || '',
+          nilai: g.nilai ?? '',
+          capaian: g.capaian || '',
+          editableName: Boolean(g.editableName),
+          order: typeof g.order === 'number' ? g.order : idx,
+          nilaiUpdatedAt: Number(g.nilaiUpdatedAt || g.updatedAt || 0),
+          capaianUpdatedAt: Number(g.capaianUpdatedAt || g.updatedAt || 0),
+          nameUpdatedAt: Number(g.nameUpdatedAt || g.updatedAt || 0),
+          updatedAt: Number(g.updatedAt || 0),
+          updatedBy: g.updatedBy || ''
+        };
+      });
+      const copy = { ...normalized, gradesByKey };
+      delete copy.grades;
+      return sanitizeForCloud(copy);
     }
-  
-        var badge=document.getElementById('nl-badge'),card=document.getElementById('nl-card'),
-            box=card.querySelector('textarea');
-        function setOpen(open){
-          card.classList.toggle('open',open);
-          badge.setAttribute('aria-expanded',open?'true':'false');
-          nlSendSoon();
-          if(open&amp;&amp;!nlCoarse)box.focus();
+
+    async function writeStudentFull(st) {
+      if (!rtUser || !rtDb || !st || !st.id) return;
+      try {
+        const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_students', st.id);
+        await setDoc(ref, encodeStudentForCloud(st), { merge: true });
+      } catch (err) {
+        console.error('Realtime writeStudentFull error:', err);
+      }
+    }
+
+    async function writeSchoolDoc() {
+      if (!rtUser || !rtDb) return;
+      try {
+        const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_meta', 'school');
+        await setDoc(ref, sanitizeForCloud(ensureSchoolTimestamps(appState.school)), { merge: true });
+      } catch (err) {
+        console.error('Realtime writeSchoolDoc error:', err);
+      }
+    }
+
+    async function writeStudentSingleGrade(studentId, gradeObj, updatedAt) {
+      if (!rtUser || !rtDb || !studentId || !gradeObj) return;
+      const safeKey = String(gradeObj.key || 'mapel').replace(/[.~*/[\]]/g, '_');
+      const timerKey = `grade:${studentId}:${safeKey}`;
+      if (pendingFieldTimers.has(timerKey)) clearTimeout(pendingFieldTimers.get(timerKey));
+
+      pendingFieldTimers.set(timerKey, setTimeout(async () => {
+        pendingFieldTimers.delete(timerKey);
+        if (!rtUser || !rtDb) return;
+        try {
+          const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_students', studentId);
+          // Hanya kirim 1 mata pelajaran ini saja via merge: true -> 100% aman saat guru lain edit mapel lain!
+          await setDoc(ref, sanitizeForCloud({
+            id: studentId,
+            _updatedAt: updatedAt,
+            gradesByKey: {
+              [safeKey]: {
+                key: safeKey,
+                group: gradeObj.group || '',
+                name: gradeObj.name || '',
+                nilai: gradeObj.nilai ?? '',
+                capaian: gradeObj.capaian || '',
+                editableName: Boolean(gradeObj.editableName),
+                order: typeof gradeObj.order === 'number' ? gradeObj.order : 0,
+                nilaiUpdatedAt: Number(gradeObj.nilaiUpdatedAt || updatedAt),
+                capaianUpdatedAt: Number(gradeObj.capaianUpdatedAt || updatedAt),
+                nameUpdatedAt: Number(gradeObj.nameUpdatedAt || updatedAt),
+                updatedAt: updatedAt,
+                updatedBy: gradeObj.updatedBy || realtimeState.teacherName
+              }
+            }
+          }), { merge: true });
+        } catch (err) {
+          console.error('Realtime writeStudentSingleGrade error:', err);
         }
-        box.addEventListener('keydown',function(e){
-          if(e.key==='Enter'&amp;&amp;!e.shiftKey){e.preventDefault();nlSubmit(box.form);}
+      }, 280));
+    }
+
+    async function writeStudentSingleField(studentId, field, value, updatedAt) {
+      if (!rtUser || !rtDb || !studentId || !field) return;
+      const timerKey = `field:${studentId}:${field}`;
+      if (pendingFieldTimers.has(timerKey)) clearTimeout(pendingFieldTimers.get(timerKey));
+
+      pendingFieldTimers.set(timerKey, setTimeout(async () => {
+        pendingFieldTimers.delete(timerKey);
+        if (!rtUser || !rtDb) return;
+        try {
+          const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_students', studentId);
+          await setDoc(ref, sanitizeForCloud({
+            id: studentId,
+            [field]: value,
+            _updatedAt: updatedAt,
+            _fieldUpdatedAt: { [field]: updatedAt }
+          }), { merge: true });
+        } catch (err) {
+          console.error('Realtime writeStudentSingleField error:', err);
+        }
+      }, 280));
+    }
+
+    async function writeStudentDelete(studentId, deletedAt) {
+      if (!rtUser || !rtDb || !studentId) return;
+      try {
+        const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_students', studentId);
+        await setDoc(ref, {
+          id: studentId,
+          _deleted: true,
+          _deletedAt: deletedAt,
+          _updatedAt: deletedAt
+        }, { merge: true });
+      } catch (err) {
+        console.error('Realtime writeStudentDelete error:', err);
+      }
+    }
+
+    async function writeAllStudentsBatch() {
+      if (!rtUser || !rtDb) return;
+      await writeSchoolDoc();
+      const list = Array.isArray(appState.students) ? appState.students : [];
+      for (let i = 0; i < list.length; i += 12) {
+        const chunk = list.slice(i, i + 12);
+        await Promise.all(chunk.map(st => writeStudentFull(st)));
+      }
+      const deletedEntries = Object.entries(appState.deletedStudents || {});
+      for (const [id, ts] of deletedEntries) {
+        await writeStudentDelete(id, Number(ts) || Date.now());
+      }
+    }
+
+    async function updatePresence() {
+      if (!rtUser || !rtDb) return;
+      try {
+        const activeSt = getActiveStudent();
+        const ref = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_presence', realtimeState.userId);
+        await setDoc(ref, sanitizeForCloud({
+          userId: realtimeState.userId,
+          teacherName: realtimeState.teacherName,
+          activeTab: appState.activeTab || 'students',
+          activeStudentId: activeSt ? activeSt.id : '',
+          activeStudentName: activeSt ? activeSt.nama : '',
+          lastSeen: Date.now()
+        }), { merge: true });
+      } catch (err) {
+        console.error('Realtime presence error:', err);
+      }
+    }
+
+    function pushDelta(hint) {
+      if (!rtUser || !rtDb || !realtimeState.firestoreActive) return;
+      if (!hint) {
+        writeAllStudentsBatch();
+        return;
+      }
+      if (hint.type === 'student_grade') {
+        writeStudentSingleGrade(hint.studentId, hint.grade, hint.updatedAt);
+      } else if (hint.type === 'student_field') {
+        writeStudentSingleField(hint.studentId, hint.field, hint.value, hint.updatedAt);
+      } else if (hint.type === 'student_full') {
+        const st = appState.students.find(s => s.id === hint.studentId);
+        if (st) writeStudentFull(st);
+      } else if (hint.type === 'student_delete') {
+        writeStudentDelete(hint.studentId, hint.deletedAt);
+      } else if (hint.type === 'school') {
+        writeSchoolDoc();
+      } else {
+        writeAllStudentsBatch();
+      }
+    }
+
+    async function initRealtimeEngine() {
+      try {
+        const rawConfig = typeof __firebase_config !== 'undefined'
+          ? __firebase_config
+          : (window.__SGJ_FIREBASE_CONFIG__ || null);
+        if (!rawConfig) return false;
+
+        const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+        if (!firebaseConfig || !firebaseConfig.apiKey) return false;
+
+        rtAppId = typeof __app_id !== 'undefined' && __app_id ? String(__app_id) : 'sgj-rapor-default';
+
+        const app = initializeApp(firebaseConfig);
+        rtAuth = getAuth(app);
+        rtDb = getFirestore(app);
+
+        // WAJIB: Autentikasi terlebih dahulu sebelum semua operasi Firestore
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(rtAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(rtAuth);
+        }
+
+        rtUser = rtAuth.currentUser;
+        if (!rtUser) return false;
+
+        realtimeState.userId = rtUser.uid || realtimeState.deviceId;
+        realtimeState.firestoreActive = true;
+        updateCloudStatusBanner();
+
+        // 1. Listener Realtime Identitas PKBM
+        const schoolRef = doc(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_meta', 'school');
+        onSnapshot(schoolRef, (snap) => {
+          if (!rtUser || !snap.exists()) return;
+          const remoteSchool = snap.data();
+          const res = mergeSchoolRecords(appState.school, remoteSchool);
+          if (res.changed) {
+            appState.school = res.merged;
+            saveState(true);
+            applyRealtimeUIRefresh([], [], true);
+          }
+        }, (err) => {
+          console.error('Realtime school listener error:', err);
         });
-        badge.addEventListener('click',function(){setOpen(!card.classList.contains('open'));});
-        document.getElementById('nl-card-close').addEventListener('click',function(){setOpen(false);badge.focus();});
-        document.addEventListener('keydown',function(e){
-          if(e.key==='Escape'&amp;&amp;card.classList.contains('open')){setOpen(false);badge.focus();}
+
+        // 2. Listener Realtime Koleksi Siswa (1 Dokumen per Siswa + Map Per-Mapel)
+        const studentsCol = collection(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_students');
+        onSnapshot(studentsCol, (snap) => {
+          if (!rtUser) return;
+          const remoteList = [];
+          snap.forEach(docSnap => {
+            const d = docSnap.data();
+            if (d) remoteList.push({ ...d, id: d.id || docSnap.id });
+          });
+
+          if (!initialStudentsLoaded) {
+            initialStudentsLoaded = true;
+            if (remoteList.length === 0 && !appState.isDefaultSample && appState.students.length > 0) {
+              // Cloud masih kosong, unggah data lokal yang sudah ada
+              writeAllStudentsBatch();
+              return;
+            }
+          }
+
+          if (remoteList.length > 0) {
+            const res = mergeDatabaseStates(appState, { students: remoteList }, true);
+            if (res.changed) {
+              appState.students = res.students;
+              appState.deletedStudents = res.deletedStudents;
+              appState.isDefaultSample = false;
+              if (!appState.students.some(s => s.id === appState.activeStudentId)) {
+                appState.activeStudentId = appState.students[0]?.id || null;
+              }
+              saveState(true);
+              applyRealtimeUIRefresh(
+                res.activeStudentDiff.changedFields,
+                res.activeStudentDiff.changedGradeKeys,
+                false
+              );
+            } else {
+              realtimeState.lastSyncAt = Date.now();
+              updateRealtimeUiIndicators();
+            }
+          }
+        }, (err) => {
+          console.error('Realtime students listener error:', err);
         });
-        card.addEventListener('click',function(e){
-          if(e.target.closest('#nl-hide'))parent.postMessage({nlHud:'state',value:'hidden'},'*');
+
+        // 3. Listener Presence (Guru Online & Kolaborasi Siswa yang Sama)
+        const presenceCol = collection(rtDb, 'artifacts', rtAppId, 'public', 'data', 'sgj_presence');
+        onSnapshot(presenceCol, (snap) => {
+          if (!rtUser) return;
+          const peers = [];
+          snap.forEach(docSnap => {
+            const d = docSnap.data();
+            if (d) peers.push(d);
+          });
+          realtimeState.peers = peers;
+          updateRealtimeUiIndicators();
+        }, (err) => {
+          console.error('Realtime presence listener error:', err);
         });
-      &lt;/script&gt;
-    &lt;/body&gt;&lt;/html&gt;" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: none; color-scheme: dark; z-index: 2147483645; width: 197px; height: 64px; clip-path: path(&quot;M 3 3 H 184 V 51 H 3 Z&quot;);" data-nl-ready="1"></iframe></body></html>
+
+        await updatePresence();
+        if (presenceTimer) clearInterval(presenceTimer);
+        presenceTimer = setInterval(updatePresence, 20000);
+        updateCloudStatusBanner();
+        return true;
+      } catch (err) {
+        console.error('Realtime engine init fallback:', err);
+        realtimeState.firestoreActive = false;
+        return false;
+      }
+    }
+
+    window.__SGJ_REALTIME_ENGINE__ = {
+      init: initRealtimeEngine,
+      pushDelta,
+      updatePresence
+    };
+  </script>
+
+</body></html>
