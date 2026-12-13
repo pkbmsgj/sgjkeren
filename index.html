@@ -150,7 +150,7 @@
     }
 
     .rapor-meta-table td.meta-val-left {
-      padding-right: 5mm !important;
+      padding-right: 3mm !important;
     }
 
     .biodata-table {
@@ -915,7 +915,7 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-extrabold text-slate-900">Mode Kolaborasi Realtime Multi-Guru</span>
-              <span id="grade-realtime-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Live Realtime Instan • 17.30.29</span>
+              <span id="grade-realtime-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Live Realtime Instan • 18.28.28</span>
             </div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
               Perubahan nilai digabung otomatis <strong>per mata pelajaran &amp; per kolom</strong> tanpa menimpa input guru lain dan langsung muncul tanpa refresh.
@@ -1043,7 +1043,7 @@
     <!-- =================================================================== -->
     <!-- TAB 3: PRATINJAU COVER, BIODATA & CETAK A4 / F4 / LEGAL             -->
     <!-- =================================================================== -->
-    <section id="tab-preview" class="hidden space-y-3.5 sm:space-y-4">
+    <section id="tab-preview" class="space-y-3.5 sm:space-y-4 hidden">
       <!-- Control Toolbar (Hilang saat Print) -->
       <div class="no-print bg-white rounded-2xl shadow-xs border border-slate-200 p-3.5 sm:p-4 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1249,11 +1249,11 @@
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
             <div class="text-[10px] font-bold uppercase text-slate-400">Guru / Perangkat Online</div>
-            <div id="realtime-online-summary" class="text-[11px] font-bold text-emerald-700 mt-0.5 truncate">1 perangkat aktif (Guru-E0LW)</div>
+            <div id="realtime-online-summary" class="text-[11px] font-bold text-emerald-700 mt-0.5 truncate">1 perangkat aktif (Guru-TEHF)</div>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
             <div class="text-[10px] font-bold uppercase text-slate-400">Proteksi Input Bersamaan</div>
-            <div id="realtime-last-sync-label" class="text-[11px] font-bold text-blue-700 mt-0.5 truncate">Tersinkron 17.30.29 • Merge Per-Mapel</div>
+            <div id="realtime-last-sync-label" class="text-[11px] font-bold text-blue-700 mt-0.5 truncate">Tersinkron 18.28.28 • Merge Per-Mapel</div>
           </div>
         </div>
       </div>
@@ -1411,7 +1411,7 @@
               </button>
             </div>
 
-            <div id="gh-status-box" class="rounded-xl p-3 text-xs font-medium border bg-emerald-50 text-emerald-800 border-emerald-200">Auto-Sync aktif: 222 data siswa otomatis terbuka dari GitHub Raw (pkbmsgj/sgjkeren).</div>
+            <div id="gh-status-box" class="rounded-xl p-3 text-xs font-medium border bg-emerald-50 text-emerald-800 border-emerald-200">Konfigurasi GitHub (pkbmsgj/sgjkeren @ main) tersimpan permanen di perangkat ini.</div>
           </div>
 
           <!-- Backup & Restore JSON Lokal -->
@@ -5825,7 +5825,26 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
       return 'PROGRAM PAKET C (SETARA SMA/MA)';
     }
 
-    function buildCoverSheetHtml(st, sch) {
+    function getProgramKurikulumLabel(paket) {
+      if (paket === 'Paket A') return 'Paket A Kurikulum Merdeka';
+      if (paket === 'Paket B') return 'Paket B Kurikulum Merdeka';
+      return 'Paket C Program IPS Kurikulum Merdeka';
+    }
+
+    function getStudentRaporNumber(st, explicitOrder = null) {
+      let orderNum = Number(explicitOrder);
+      if (!orderNum || orderNum < 1) {
+        const idx = appState.students.findIndex(s => s.id === st.id);
+        orderNum = idx >= 0 ? idx + 1 : 1;
+      }
+      const seqStr = String(orderNum).padStart(3, '0');
+      const nisClean = String(st.nis || '').trim();
+      const nisPrefix = nisClean && nisClean !== '-' ? nisClean : '-';
+      return `${nisPrefix}/${seqStr}`;
+    }
+
+    function buildCoverSheetHtml(st, sch, explicitOrder = null) {
+      const nomorRapor = getStudentRaporNumber(st, explicitOrder);
       const legalParts = [
         sch.npsn && sch.npsn !== '-' ? `NPSN: ${sch.npsn}` : '',
         sch.noAhu && sch.noAhu !== '-' ? sch.noAhu : '',
@@ -5851,30 +5870,44 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         <div class="rapor-sheet sheet-cover">
           <div class="cover-outer-border">
             <div class="cover-inner-border">
-              <div style="width:100%; padding-top: 6mm;">
-                <div style="font-size: 15pt; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;">LAPORAN HASIL BELAJAR</div>
-                <div style="font-size: 13.5pt; font-weight: bold; margin-top: 2mm; text-transform: uppercase;">PENDIDIKAN KESETARAAN</div>
-                <div style="font-size: 12pt; font-weight: bold; margin-top: 2mm; color: #1e3a8a; text-transform: uppercase;">${escapeHtml(getProgramSetaraLabel(st.paket))}</div>
+              <!-- Nomor Rapor kecil di pojok kanan atas -->
+              <div style="position: absolute; top: 3.5mm; right: 5mm; font-size: 9pt; font-weight: normal; text-align: right; color: #000000;">
+                No. Rapor: <strong>${escapeHtml(nomorRapor)}</strong>
               </div>
 
-              <div style="margin: 7mm 0;">
-                <img src="${escapeHtml(sch.logoUrl || DEFAULT_SCHOOL.logoUrl)}" alt="Logo PKBM" style="width: 44mm; height: 44mm; object-fit: contain; margin: 0 auto;" onerror="this.onerror=null; this.src=window.FALLBACK_LOGO_SVG;" />
+              <!-- Judul Besar Cover di atas Logo -->
+              <div style="width: 100%; padding-top: 7mm;">
+                <div style="font-size: 28pt; font-weight: bold; letter-spacing: 2px; line-height: 1.1; color: #000000;">
+                  RAPOR
+                </div>
+                <div style="font-size: 14pt; font-weight: bold; margin-top: 2mm; color: #000000;">
+                  Laporan Hasil Belajar Peserta Didik
+                </div>
+                <div style="font-size: 11.5pt; font-weight: bold; margin-top: 2mm; color: #1e3a8a; letter-spacing: 0.4px;">
+                  ${escapeHtml(getProgramSetaraLabel(st.paket))}
+                </div>
               </div>
 
+              <!-- Logo PKBM -->
+              <div style="margin: 4mm 0;">
+                <img src="${escapeHtml(sch.logoUrl || DEFAULT_SCHOOL.logoUrl)}" alt="Logo PKBM" style="width: 42mm; height: 42mm; object-fit: contain; margin: 0 auto;" onerror="this.onerror=null; this.src=window.FALLBACK_LOGO_SVG;" />
+              </div>
+
+              <!-- Kotak Identitas Peserta Didik -->
               <div style="width: 82%; margin: 0 auto;">
-                <div style="font-size: 11pt; font-weight: bold; margin-bottom: 2.5mm;">Nama Peserta Didik :</div>
-                <div style="border: 1.5px solid #000000; padding: 3mm 4mm; font-size: 13pt; font-weight: bold; text-transform: uppercase; background: #ffffff;">
+                <div style="font-size: 11pt; font-weight: bold; margin-bottom: 2mm;">Nama Peserta Didik :</div>
+                <div style="border: 1.5px solid #000000; padding: 2.8mm 4mm; font-size: 13pt; font-weight: bold; text-transform: uppercase; background: #ffffff;">
                   ${escapeHtml(st.nama)}
                 </div>
 
-                <div style="font-size: 11pt; font-weight: bold; margin-top: 6mm; margin-bottom: 2.5mm;">NISN / NIS :</div>
-                <div style="border: 1.5px solid #000000; padding: 2.5mm 4mm; font-size: 11.5pt; font-weight: bold; background: #ffffff;">
+                <div style="font-size: 11pt; font-weight: bold; margin-top: 5mm; margin-bottom: 2mm;">NISN / NIS :</div>
+                <div style="border: 1.5px solid #000000; padding: 2.3mm 4mm; font-size: 11.5pt; font-weight: bold; background: #ffffff;">
                   ${escapeHtml(st.nisn || '-')} / ${escapeHtml(st.nis || '-')}
                 </div>
               </div>
 
               <!-- Footer Cover: Kop Resmi Satuan Pendidikan dari Identitas PKBM -->
-              <div style="width: 100%; margin-top: 9mm; padding-top: 3.5mm; padding-bottom: 2mm; border-top: 3px double #1e3a8a;">
+              <div style="width: 100%; margin-top: 6mm; padding-top: 3.5mm; padding-bottom: 2mm; border-top: 3px double #1e3a8a;">
                 <div style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.3px;">${escapeHtml(sch.yayasan || DEFAULT_SCHOOL.yayasan)}</div>
                 <div style="font-size: 13.5pt; font-weight: bold; margin-top: 1mm; color: #1e3a8a; letter-spacing: 0.3px;">${escapeHtml(sch.namaSekolah || DEFAULT_SCHOOL.namaSekolah)}</div>
                 ${legalParts.length ? `<div style="font-size: 8.8pt; font-weight: bold; margin-top: 1.2mm; color: #1e293b;">${escapeHtml(legalParts.join(' • '))}</div>` : ''}
@@ -6008,14 +6041,20 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         ? st.ekskul
         : [{ nama: '-', predikat: '-', keterangan: '-' }];
 
-      // Susun alamat PKBM secara bersih agar rapi dan tidak menampilkan nilai kosong / "-"
-      const alamatParts = [
-        sch.alamat && sch.alamat !== '-' ? sch.alamat : '',
-        sch.kelurahan && sch.kelurahan !== '-' ? `Kel. ${sch.kelurahan}` : '',
-        sch.kecamatan && sch.kecamatan !== '-' ? `Kec. ${sch.kecamatan}` : '',
-        sch.kabupaten && sch.kabupaten !== '-' ? sch.kabupaten : ''
-      ].filter(Boolean);
-      const alamatSekolahText = alamatParts.join(', ') || '-';
+      // Susun alamat PKBM menjadi 2 baris rapi (Baris 1: Jalan/RT/RW, Baris 2: Kel., Kec., Kab/Kota)
+      const jalanLine = sch.alamat && sch.alamat !== '-' ? sch.alamat.trim() : '';
+      const wilayahLine = [
+        sch.kelurahan && sch.kelurahan !== '-' ? `Kel. ${sch.kelurahan.trim()}` : '',
+        sch.kecamatan && sch.kecamatan !== '-' ? `Kec. ${sch.kecamatan.trim()}` : '',
+        sch.kabupaten && sch.kabupaten !== '-' ? sch.kabupaten.trim() : ''
+      ].filter(Boolean).join(', ');
+
+      let alamatSekolahHtml = '-';
+      if (jalanLine && wilayahLine) {
+        alamatSekolahHtml = `${escapeHtml(jalanLine)},<br/>${escapeHtml(wilayahLine)}`;
+      } else if (jalanLine || wilayahLine) {
+        alamatSekolahHtml = escapeHtml(jalanLine || wilayahLine);
+      }
 
       return `
         <div class="rapor-sheet">
@@ -6026,15 +6065,15 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
               <div style="font-size: 10pt; font-weight: bold;">${escapeHtml(sch.namaSekolah || DEFAULT_SCHOOL.namaSekolah)} — ${escapeHtml(getProgramSetaraLabel(st.paket))}</div>
             </div>
 
-            <!-- Identitas Ringkas Siswa (2 Kolom Terpisah Tegas: Alamat Terkunci di Kolom Kiri) -->
+            <!-- Identitas Ringkas Siswa (2 Kolom Terpisah Tegas: Alamat 2 Baris Rapi & Kolom Sebelahnya Geser Proporsional) -->
             <table class="rapor-meta-table" style="margin-bottom: 2.5mm;">
               <colgroup>
-                <col style="width: 19%;" />
-                <col style="width: 2%;" />
-                <col style="width: 39%;" />
-                <col style="width: 17%;" />
-                <col style="width: 2%;" />
-                <col style="width: 21%;" />
+                <col style="width: 17.5%;" />
+                <col style="width: 1.2%;" />
+                <col style="width: 39.3%;" />
+                <col style="width: 15.0%;" />
+                <col style="width: 1.2%;" />
+                <col style="width: 25.8%;" />
               </colgroup>
               <tr>
                 <td>Nama Peserta Didik</td>
@@ -6063,10 +6102,10 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
               <tr>
                 <td>Alamat</td>
                 <td>:</td>
-                <td class="meta-val-left">${escapeHtml(alamatSekolahText)}</td>
-                <td>NPSN</td>
+                <td class="meta-val-left">${alamatSekolahHtml}</td>
+                <td>Program</td>
                 <td>:</td>
-                <td>${escapeHtml(sch.npsn || '-')}</td>
+                <td style="font-weight: bold;">${escapeHtml(getProgramKurikulumLabel(st.paket))}</td>
               </tr>
             </table>
 
