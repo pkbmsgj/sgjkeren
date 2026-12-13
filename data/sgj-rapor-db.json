@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797167260561,
+  "updatedAt": 1797167276744,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -18951,27 +18951,27 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 86,
+          "nilai": 85,
           "capaian": "Menunjukkan penguasaan sangat baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797161308281,
-          "capaianUpdatedAt": 1797161308281,
+          "nilaiUpdatedAt": 1797167259858,
+          "capaianUpdatedAt": 1797167259858,
           "nameUpdatedAt": 1797161308281,
-          "updatedAt": 1797161308281,
-          "updatedBy": ""
+          "updatedAt": 1797167259858,
+          "updatedBy": "Guru-6Z3N"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Bahasa Indonesia",
-          "nilai": "",
-          "capaian": "Mengikuti pembelajaran Bahasa Indonesia pada Fase E dan mulai memahami menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan.",
+          "nilai": 85,
+          "capaian": "Menunjukkan penguasaan sangat baik dalam menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan pada Fase E.",
           "key": "kelompok_mata_pelajaran_umum__bahasa_indonesia",
           "order": 2,
-          "nilaiUpdatedAt": 1797167245078,
-          "capaianUpdatedAt": 1797167245078,
+          "nilaiUpdatedAt": 1797167252367,
+          "capaianUpdatedAt": 1797167252367,
           "nameUpdatedAt": 1797161308281,
-          "updatedAt": 1797167245078,
+          "updatedAt": 1797167252367,
           "updatedBy": "Guru-6Z3N"
         },
         {
@@ -19172,7 +19172,7 @@
         "ekskul": 1797161308281,
         "extraFields": 1797161308281
       },
-      "_updatedAt": 1797167245078,
+      "_updatedAt": 1797167259858,
       "_createdAt": 1797161308281,
       "_deleted": false,
       "_deletedAt": 0
