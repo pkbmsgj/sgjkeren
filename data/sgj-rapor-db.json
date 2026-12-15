@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797335846869,
+  "updatedAt": 1797335876349,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -22440,15 +22440,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Matematika",
-          "nilai": 84,
-          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E; terus tingkatkan ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
+          "nilai": 70,
+          "capaian": "Cukup mampu dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E, perlu latihan rutin pada ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
           "key": "kelompok_mata_pelajaran_umum__matematika",
           "order": 3,
-          "nilaiUpdatedAt": 1797161308287,
-          "capaianUpdatedAt": 1797161308287,
+          "nilaiUpdatedAt": 1797335865086,
+          "capaianUpdatedAt": 1797335865086,
           "nameUpdatedAt": 1797161308287,
-          "updatedAt": 1797161308287,
-          "updatedBy": ""
+          "updatedAt": 1797335865086,
+          "updatedBy": "Guru-WVBV"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -22635,7 +22635,7 @@
         "ekskul": 1797161308287,
         "extraFields": 1797161308287
       },
-      "_updatedAt": 1797307599756,
+      "_updatedAt": 1797335865086,
       "_createdAt": 1797161308287,
       "_deleted": false,
       "_deletedAt": 0
