@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797310049884,
+  "updatedAt": 1797310055353,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -50143,14 +50143,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 7,
-          "capaian": "Perlu bimbingan lebih lanjut dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F serta penguatan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
+          "nilai": 75,
+          "capaian": "Cukup mampu dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F, perlu latihan rutin pada penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797310044789,
-          "capaianUpdatedAt": 1797310044789,
+          "nilaiUpdatedAt": 1797310046424,
+          "capaianUpdatedAt": 1797310046424,
           "nameUpdatedAt": 1797161308335,
-          "updatedAt": 1797310044789,
+          "updatedAt": 1797310046424,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -50364,7 +50364,7 @@
         "ekskul": 1797161308335,
         "extraFields": 1797161308335
       },
-      "_updatedAt": 1797310044789,
+      "_updatedAt": 1797310046424,
       "_createdAt": 1797161308335,
       "_deleted": false,
       "_deletedAt": 0
