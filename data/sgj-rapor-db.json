@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797336186210,
+  "updatedAt": 1797336758943,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -25614,15 +25614,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Matematika",
-          "nilai": 84,
-          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E; terus tingkatkan ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
+          "nilai": 70,
+          "capaian": "Cukup mampu dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E, perlu latihan rutin pada ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
           "key": "kelompok_mata_pelajaran_umum__matematika",
           "order": 3,
-          "nilaiUpdatedAt": 1797161308292,
-          "capaianUpdatedAt": 1797161308292,
+          "nilaiUpdatedAt": 1797336636493,
+          "capaianUpdatedAt": 1797336636493,
           "nameUpdatedAt": 1797161308292,
-          "updatedAt": 1797161308292,
-          "updatedBy": ""
+          "updatedAt": 1797336636493,
+          "updatedBy": "Guru-WVBV"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -25809,7 +25809,7 @@
         "ekskul": 1797161308292,
         "extraFields": 1797161308292
       },
-      "_updatedAt": 1797307951042,
+      "_updatedAt": 1797336636493,
       "_createdAt": 1797161308292,
       "_deleted": false,
       "_deletedAt": 0
@@ -25903,15 +25903,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Matematika",
-          "nilai": 84,
-          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E; terus tingkatkan ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
+          "nilai": 75,
+          "capaian": "Cukup mampu dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E, perlu latihan rutin pada ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
           "key": "kelompok_mata_pelajaran_umum__matematika",
           "order": 3,
-          "nilaiUpdatedAt": 1797161308292,
-          "capaianUpdatedAt": 1797161308292,
+          "nilaiUpdatedAt": 1797336657000,
+          "capaianUpdatedAt": 1797336657000,
           "nameUpdatedAt": 1797161308292,
-          "updatedAt": 1797161308292,
-          "updatedBy": ""
+          "updatedAt": 1797336657000,
+          "updatedBy": "Guru-WVBV"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -26098,7 +26098,7 @@
         "ekskul": 1797161308292,
         "extraFields": 1797161308292
       },
-      "_updatedAt": 1797307974027,
+      "_updatedAt": 1797336657000,
       "_createdAt": 1797161308292,
       "_deleted": false,
       "_deletedAt": 0
@@ -26192,15 +26192,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Matematika",
-          "nilai": 84,
-          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E; terus tingkatkan ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
+          "nilai": 70,
+          "capaian": "Cukup mampu dalam memahami konsep bilangan, penalaran logis, serta menyelesaikan persoalan hitungan dalam konteks keseharian pada Fase E, perlu latihan rutin pada ketelitian langkah pengerjaan dan pemecahan soal cerita yang lebih bervariasi.",
           "key": "kelompok_mata_pelajaran_umum__matematika",
           "order": 3,
-          "nilaiUpdatedAt": 1797161308293,
-          "capaianUpdatedAt": 1797161308293,
+          "nilaiUpdatedAt": 1797336693143,
+          "capaianUpdatedAt": 1797336693143,
           "nameUpdatedAt": 1797161308293,
-          "updatedAt": 1797161308293,
-          "updatedBy": ""
+          "updatedAt": 1797336693143,
+          "updatedBy": "Guru-WVBV"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -26387,7 +26387,7 @@
         "ekskul": 1797161308293,
         "extraFields": 1797161308293
       },
-      "_updatedAt": 1797307992705,
+      "_updatedAt": 1797336693143,
       "_createdAt": 1797161308293,
       "_deleted": false,
       "_deletedAt": 0
