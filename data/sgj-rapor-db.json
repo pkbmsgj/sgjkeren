@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797441955352,
+  "updatedAt": 1797441983284,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -29059,14 +29059,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Bahasa Indonesia",
-          "nilai": 75,
-          "capaian": "Cukup mampu dalam menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan pada Fase E, perlu latihan rutin pada ketepatan struktur kalimat, pengembangan kosakata, dan kejelasan penyampaian ide.",
+          "nilai": 7,
+          "capaian": "Perlu bimbingan lebih lanjut dalam menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan pada Fase E serta penguatan ketepatan struktur kalimat, pengembangan kosakata, dan kejelasan penyampaian ide.",
           "key": "kelompok_mata_pelajaran_umum__bahasa_indonesia",
           "order": 2,
-          "nilaiUpdatedAt": 1797438571134,
-          "capaianUpdatedAt": 1797438571134,
+          "nilaiUpdatedAt": 1797441979580,
+          "capaianUpdatedAt": 1797441979580,
           "nameUpdatedAt": 1797161308297,
-          "updatedAt": 1797438571134,
+          "updatedAt": 1797441979580,
           "updatedBy": "Guru-ZMXU"
         },
         {
@@ -29267,7 +29267,7 @@
         "ekskul": 1797161308297,
         "extraFields": 1797161308297
       },
-      "_updatedAt": 1797438571134,
+      "_updatedAt": 1797441979580,
       "_createdAt": 1797161308297,
       "_deleted": false,
       "_deletedAt": 0
