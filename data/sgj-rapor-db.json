@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797441987290,
+  "updatedAt": 1797543955261,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -97,10 +97,10 @@
           "key": "kelompok_mata_pelajaran_umum__pendidikan_agama_islam_dan_budi_pekerti",
           "order": 0,
           "nilaiUpdatedAt": 1797163335086,
-          "capaianUpdatedAt": 1797163335086,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797163335086,
-          "updatedBy": "Guru-Q0F1"
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -110,10 +110,10 @@
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
           "nilaiUpdatedAt": 1797303711904,
-          "capaianUpdatedAt": 1797303711904,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797303711904,
-          "updatedBy": "Guru-4D6A"
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -123,10 +123,10 @@
           "key": "kelompok_mata_pelajaran_umum__bahasa_indonesia",
           "order": 2,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -136,10 +136,10 @@
           "key": "kelompok_mata_pelajaran_umum__matematika",
           "order": 3,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -149,10 +149,10 @@
           "key": "kelompok_mata_pelajaran_umum__pendidikan_jasmani_olahraga_dan_kesehatan",
           "order": 4,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -162,23 +162,23 @@
           "key": "kelompok_mata_pelajaran_umum__seni_dan_budaya",
           "order": 5,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Ilmu Pengetahuan Alam dan Sosial",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mengamati gejala alam, keterkaitan lingkungan, serta interaksi kehidupan sosial di sekitar pada Fase B.",
+          "nilai": 83,
+          "capaian": "Menunjukkan penguasaan baik dalam mengamati gejala alam, keterkaitan lingkungan, serta interaksi kehidupan sosial di sekitar pada Fase B; terus tingkatkan kemampuan mengaitkan hasil pengamatan sederhana dengan pemecahan masalah lingkungan.",
           "key": "kelompok_mata_pelajaran_umum__ilmu_pengetahuan_alam_dan_sosial",
           "order": 6,
-          "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "nilaiUpdatedAt": 1797543950407,
+          "capaianUpdatedAt": 1797543950407,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543950407,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -188,10 +188,10 @@
           "key": "kelompok_mata_pelajaran_umum__bahasa_inggris",
           "order": 7,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
@@ -201,10 +201,10 @@
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__pemberdayaan",
           "order": 8,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
@@ -214,10 +214,10 @@
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__keterampilan",
           "order": 9,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Muatan Lokal",
@@ -227,10 +227,10 @@
           "key": "muatan_lokal__muatan_lokal_bahasa_cirebon",
           "order": 10,
           "nilaiUpdatedAt": 1797161308247,
-          "capaianUpdatedAt": 1797161308247,
+          "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797161308247,
-          "updatedBy": ""
+          "updatedAt": 1797543887307,
+          "updatedBy": "Guru-N5V5"
         }
       ],
       "extraFields": {},
@@ -270,7 +270,7 @@
         "ekskul": 1797161308247,
         "extraFields": 1797161308247
       },
-      "_updatedAt": 1797303711904,
+      "_updatedAt": 1797543950407,
       "_createdAt": 1797161308247,
       "_deleted": false,
       "_deletedAt": 0
