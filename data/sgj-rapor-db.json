@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797543959564,
+  "updatedAt": 1797544157993,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -7920,15 +7920,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Ilmu Pengetahuan Alam",
-          "nilai": 84,
-          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep sains, pengamatan ilmiah, dan keterkaitannya dengan fenomena alam sehari-hari pada Fase D; terus tingkatkan analisis data pengamatan dan penerapan konsep IPA pada persoalan praktis.",
+          "nilai": 85,
+          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami konsep sains, pengamatan ilmiah, dan keterkaitannya dengan fenomena alam sehari-hari pada Fase D.",
           "key": "kelompok_mata_pelajaran_umum__ilmu_pengetahuan_alam",
           "order": 4,
-          "nilaiUpdatedAt": 1797161308265,
-          "capaianUpdatedAt": 1797161308265,
+          "nilaiUpdatedAt": 1797544153720,
+          "capaianUpdatedAt": 1797544153720,
           "nameUpdatedAt": 1797161308265,
-          "updatedAt": 1797161308265,
-          "updatedBy": ""
+          "updatedAt": 1797544153720,
+          "updatedBy": "Guru-N5V5"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -8059,7 +8059,7 @@
         "ekskul": 1797161308265,
         "extraFields": 1797161308265
       },
-      "_updatedAt": 1797304733699,
+      "_updatedAt": 1797544153720,
       "_createdAt": 1797161308265,
       "_deleted": false,
       "_deletedAt": 0
