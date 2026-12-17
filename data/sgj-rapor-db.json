@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797543955261,
+  "updatedAt": 1797543959564,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -170,14 +170,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Ilmu Pengetahuan Alam dan Sosial",
-          "nilai": 83,
-          "capaian": "Menunjukkan penguasaan baik dalam mengamati gejala alam, keterkaitan lingkungan, serta interaksi kehidupan sosial di sekitar pada Fase B; terus tingkatkan kemampuan mengaitkan hasil pengamatan sederhana dengan pemecahan masalah lingkungan.",
+          "nilai": 85,
+          "capaian": "Menunjukkan penguasaan sangat baik dalam mengamati gejala alam, keterkaitan lingkungan, serta interaksi kehidupan sosial di sekitar pada Fase B.",
           "key": "kelompok_mata_pelajaran_umum__ilmu_pengetahuan_alam_dan_sosial",
           "order": 6,
-          "nilaiUpdatedAt": 1797543950407,
-          "capaianUpdatedAt": 1797543950407,
+          "nilaiUpdatedAt": 1797543953310,
+          "capaianUpdatedAt": 1797543953310,
           "nameUpdatedAt": 1797161308247,
-          "updatedAt": 1797543950407,
+          "updatedAt": 1797543953310,
           "updatedBy": "Guru-N5V5"
         },
         {
@@ -270,7 +270,7 @@
         "ekskul": 1797161308247,
         "extraFields": 1797161308247
       },
-      "_updatedAt": 1797543950407,
+      "_updatedAt": 1797543953310,
       "_createdAt": 1797161308247,
       "_deleted": false,
       "_deletedAt": 0
