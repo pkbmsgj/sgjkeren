@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797544179017,
+  "updatedAt": 1797544183876,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -7846,7 +7846,7 @@
       "tanggalDiterima": "13 Juli 2026",
       "semester": "1 (Ganjil)",
       "tahunPelajaran": "2026/2027",
-      "waliKelas": "",
+      "waliKelas": "Rita ",
       "nipWaliKelas": "-",
       "sakit": 0,
       "izin": 0,
@@ -8050,7 +8050,7 @@
         "tanggalDiterima": 1797161308265,
         "semester": 1797161308265,
         "tahunPelajaran": 1797161308265,
-        "waliKelas": 1797544176135,
+        "waliKelas": 1797544180605,
         "nipWaliKelas": 1797161308265,
         "sakit": 1797161308265,
         "izin": 1797161308265,
@@ -8059,7 +8059,7 @@
         "ekskul": 1797161308265,
         "extraFields": 1797161308265
       },
-      "_updatedAt": 1797544176135,
+      "_updatedAt": 1797544180605,
       "_createdAt": 1797161308265,
       "_deleted": false,
       "_deletedAt": 0
