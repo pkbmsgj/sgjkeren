@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797544187822,
+  "updatedAt": 1797559644406,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -100,7 +100,7 @@
           "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
           "updatedAt": 1797543887307,
-          "updatedBy": "Guru-N5V5"
+          "updatedBy": "Guru-Q0F1"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -113,7 +113,7 @@
           "capaianUpdatedAt": 1797543887307,
           "nameUpdatedAt": 1797161308247,
           "updatedAt": 1797543887307,
-          "updatedBy": "Guru-N5V5"
+          "updatedBy": "Guru-4D6A"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -7881,14 +7881,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 81,
+          "nilai": 80,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase D; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797304733699,
-          "capaianUpdatedAt": 1797304733699,
+          "nilaiUpdatedAt": 1797559637381,
+          "capaianUpdatedAt": 1797559637381,
           "nameUpdatedAt": 1797161308265,
-          "updatedAt": 1797304733699,
+          "updatedAt": 1797559637381,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -8059,7 +8059,7 @@
         "ekskul": 1797161308265,
         "extraFields": 1797161308265
       },
-      "_updatedAt": 1797544183638,
+      "_updatedAt": 1797559637381,
       "_createdAt": 1797161308265,
       "_deleted": false,
       "_deletedAt": 0
@@ -20102,14 +20102,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 84,
+          "nilai": 83,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797307366738,
-          "capaianUpdatedAt": 1797307366738,
+          "nilaiUpdatedAt": 1797558416465,
+          "capaianUpdatedAt": 1797558416465,
           "nameUpdatedAt": 1797161308283,
-          "updatedAt": 1797307366738,
+          "updatedAt": 1797558416465,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -20323,7 +20323,7 @@
         "ekskul": 1797161308283,
         "extraFields": 1797161308283
       },
-      "_updatedAt": 1797436960891,
+      "_updatedAt": 1797558416465,
       "_createdAt": 1797161308283,
       "_deleted": false,
       "_deletedAt": 0
@@ -22698,14 +22698,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 79,
+          "nilai": 78,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797307677329,
-          "capaianUpdatedAt": 1797307677329,
+          "nilaiUpdatedAt": 1797558497301,
+          "capaianUpdatedAt": 1797558497301,
           "nameUpdatedAt": 1797161308288,
-          "updatedAt": 1797307677329,
+          "updatedAt": 1797558497301,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -22919,7 +22919,7 @@
         "ekskul": 1797174121928,
         "extraFields": 1797161308288
       },
-      "_updatedAt": 1797437459853,
+      "_updatedAt": 1797558497301,
       "_createdAt": 1797161308288,
       "_deleted": false,
       "_deletedAt": 0
@@ -23854,14 +23854,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 79,
+          "nilai": 78,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797307774810,
-          "capaianUpdatedAt": 1797307774810,
+          "nilaiUpdatedAt": 1797558517924,
+          "capaianUpdatedAt": 1797558517924,
           "nameUpdatedAt": 1797161308290,
-          "updatedAt": 1797307774810,
+          "updatedAt": 1797558517924,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -24075,7 +24075,7 @@
         "ekskul": 1797161308290,
         "extraFields": 1797161308290
       },
-      "_updatedAt": 1797437663389,
+      "_updatedAt": 1797558517924,
       "_createdAt": 1797161308290,
       "_deleted": false,
       "_deletedAt": 0
@@ -31936,14 +31936,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 84,
+          "nilai": 83,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797308755247,
-          "capaianUpdatedAt": 1797308755247,
+          "nilaiUpdatedAt": 1797558594641,
+          "capaianUpdatedAt": 1797558594641,
           "nameUpdatedAt": 1797161308301,
-          "updatedAt": 1797308755247,
+          "updatedAt": 1797558594641,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -32157,7 +32157,7 @@
         "ekskul": 1797161308301,
         "extraFields": 1797161308301
       },
-      "_updatedAt": 1797438935841,
+      "_updatedAt": 1797558594641,
       "_createdAt": 1797161308301,
       "_deleted": false,
       "_deletedAt": 0
@@ -35115,14 +35115,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 82,
+          "nilai": 81,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase E; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797308967304,
-          "capaianUpdatedAt": 1797308967304,
+          "nilaiUpdatedAt": 1797558618102,
+          "capaianUpdatedAt": 1797558618102,
           "nameUpdatedAt": 1797161308306,
-          "updatedAt": 1797308967304,
+          "updatedAt": 1797558618102,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -35336,7 +35336,7 @@
         "ekskul": 1797161308306,
         "extraFields": 1797161308306
       },
-      "_updatedAt": 1797439480684,
+      "_updatedAt": 1797558618102,
       "_createdAt": 1797161308306,
       "_deleted": false,
       "_deletedAt": 0
@@ -39739,14 +39739,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 81,
+          "nilai": 80,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797309206799,
-          "capaianUpdatedAt": 1797309206799,
+          "nilaiUpdatedAt": 1797558657673,
+          "capaianUpdatedAt": 1797558657673,
           "nameUpdatedAt": 1797161308312,
-          "updatedAt": 1797309206799,
+          "updatedAt": 1797558657673,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -39960,7 +39960,7 @@
         "ekskul": 1797161308312,
         "extraFields": 1797161308312
       },
-      "_updatedAt": 1797440267334,
+      "_updatedAt": 1797558657673,
       "_createdAt": 1797161308312,
       "_deleted": false,
       "_deletedAt": 0
@@ -43207,14 +43207,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 81,
+          "nilai": 80,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797309671362,
-          "capaianUpdatedAt": 1797309671362,
+          "nilaiUpdatedAt": 1797558737966,
+          "capaianUpdatedAt": 1797558737966,
           "nameUpdatedAt": 1797161308324,
-          "updatedAt": 1797309671362,
+          "updatedAt": 1797558737966,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -43428,7 +43428,7 @@
         "ekskul": 1797161308324,
         "extraFields": 1797161308324
       },
-      "_updatedAt": 1797440731914,
+      "_updatedAt": 1797558737966,
       "_createdAt": 1797161308324,
       "_deleted": false,
       "_deletedAt": 0
@@ -47542,14 +47542,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 80,
+          "nilai": 79,
           "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797309887441,
-          "capaianUpdatedAt": 1797309887441,
+          "nilaiUpdatedAt": 1797558758105,
+          "capaianUpdatedAt": 1797558758105,
           "nameUpdatedAt": 1797161308332,
-          "updatedAt": 1797309887441,
+          "updatedAt": 1797558758105,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -47763,7 +47763,7 @@
         "ekskul": 1797161308332,
         "extraFields": 1797161308332
       },
-      "_updatedAt": 1797441047615,
+      "_updatedAt": 1797558758105,
       "_createdAt": 1797161308332,
       "_deleted": false,
       "_deletedAt": 0
@@ -59391,14 +59391,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F.",
+          "nilai": 84,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797310772170,
-          "capaianUpdatedAt": 1797310772170,
+          "nilaiUpdatedAt": 1797558784504,
+          "capaianUpdatedAt": 1797558784504,
           "nameUpdatedAt": 1797161308349,
-          "updatedAt": 1797310772170,
+          "updatedAt": 1797558784504,
           "updatedBy": "Guru-4D6A"
         },
         {
@@ -59612,7 +59612,7 @@
         "ekskul": 1797161308349,
         "extraFields": 1797161308349
       },
-      "_updatedAt": 1797441739296,
+      "_updatedAt": 1797558784504,
       "_createdAt": 1797161308349,
       "_deleted": false,
       "_deletedAt": 0
