@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797833112932,
+  "updatedAt": 1797833115857,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -59213,28 +59213,28 @@
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
           "name": "Pemberdayaan",
-          "nilai": 8,
-          "capaian": "Perlu bimbingan lebih lanjut dalam membangun kemandirian belajar, komunikasi positif, kerja sama, dan karakter dimensi profil lulusan pada Fase F serta penguatan inisiatif diri, tanggung jawab, serta keberanian berperan aktif di lingkungan sekitar.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam membangun kemandirian belajar, komunikasi positif, kerja sama, dan karakter dimensi profil lulusan pada Fase F; terus tingkatkan inisiatif diri, tanggung jawab, serta keberanian berperan aktif di lingkungan sekitar.",
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__pemberdayaan",
           "order": 12,
-          "nilaiUpdatedAt": 1797833109500,
-          "capaianUpdatedAt": 1797833109500,
+          "nilaiUpdatedAt": 1797833109814,
+          "capaianUpdatedAt": 1797833109814,
           "nameUpdatedAt": 1797161308349,
-          "updatedAt": 1797833109500,
+          "updatedAt": 1797833109814,
           "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
           "name": "Keterampilan",
-          "nilai": 88,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mempraktikkan keterampilan fungsional dan vokasional sesuai tahapan kerja yang aman serta rapi pada Fase F.",
+          "nilai": 79,
+          "capaian": "Menunjukkan penguasaan baik dalam mempraktikkan keterampilan fungsional dan vokasional sesuai tahapan kerja yang aman serta rapi pada Fase F; terus tingkatkan kualitas hasil karya, kreativitas, dan kemandirian dalam mengembangkannya sebagai bekal kecakapan hidup.",
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__keterampilan",
           "order": 13,
-          "nilaiUpdatedAt": 1797161308349,
-          "capaianUpdatedAt": 1797161308349,
+          "nilaiUpdatedAt": 1797833112156,
+          "capaianUpdatedAt": 1797833112156,
           "nameUpdatedAt": 1797161308349,
-          "updatedAt": 1797161308349,
-          "updatedBy": ""
+          "updatedAt": 1797833112156,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Muatan Lokal",
@@ -59287,7 +59287,7 @@
         "ekskul": 1797161308349,
         "extraFields": 1797161308349
       },
-      "_updatedAt": 1797833109500,
+      "_updatedAt": 1797833112156,
       "_createdAt": 1797161308349,
       "_deleted": false,
       "_deletedAt": 0,
