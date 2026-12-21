@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832766830,
+  "updatedAt": 1797832770475,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -56585,16 +56585,16 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Geografi",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami karakteristik wilayah, pemetaan sederhana, serta pelestarian sumber daya alam pada Fase F.",
+          "nilai": "",
+          "capaian": "Mengikuti pembelajaran Geografi pada Fase F dan mulai memahami memahami karakteristik wilayah, pemetaan sederhana, serta pelestarian sumber daya alam.",
           "editableName": true,
           "key": "pilihan_2",
           "order": 10,
-          "nilaiUpdatedAt": 1797161308344,
-          "capaianUpdatedAt": 1797161308344,
+          "nilaiUpdatedAt": 1797832766507,
+          "capaianUpdatedAt": 1797832766507,
           "nameUpdatedAt": 1797161308344,
-          "updatedAt": 1797161308344,
-          "updatedBy": ""
+          "updatedAt": 1797832766507,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
@@ -56687,7 +56687,7 @@
         "ekskul": 1797161308344,
         "extraFields": 1797161308344
       },
-      "_updatedAt": 1797832762246,
+      "_updatedAt": 1797832766507,
       "_createdAt": 1797161308344,
       "_deleted": false,
       "_deletedAt": 0,
