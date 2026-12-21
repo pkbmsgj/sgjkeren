@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797837610779,
+  "updatedAt": 1797837613909,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -28581,14 +28581,14 @@
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
           "name": "Keterampilan",
-          "nilai": 87,
+          "nilai": 88,
           "capaian": "Menunjukkan penguasaan sangat baik dalam mempraktikkan keterampilan fungsional dan vokasional sesuai tahapan kerja yang aman serta rapi pada Fase E.",
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__keterampilan",
           "order": 13,
-          "nilaiUpdatedAt": 1797837606705,
-          "capaianUpdatedAt": 1797837606705,
+          "nilaiUpdatedAt": 1797837610388,
+          "capaianUpdatedAt": 1797837610388,
           "nameUpdatedAt": 1797161308296,
-          "updatedAt": 1797837606705,
+          "updatedAt": 1797837610388,
           "updatedBy": "Guru-FTA8"
         },
         {
@@ -28642,7 +28642,7 @@
         "ekskul": 1797835114781,
         "extraFields": 1797161308296
       },
-      "_updatedAt": 1797837606705,
+      "_updatedAt": 1797837610388,
       "_createdAt": 1797161308296,
       "_deleted": false,
       "_deletedAt": 0,
