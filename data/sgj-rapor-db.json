@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797830657085,
+  "updatedAt": 1797830668268,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -38222,11 +38222,6 @@
           "nama": "Kewirausahaan & Komputer",
           "predikat": "Baik",
           "keterangan": "Aktif mengikuti praktik keterampilan mingguan."
-        },
-        {
-          "nama": "Kepramukaan / Kerohanian",
-          "predikat": "Baik",
-          "keterangan": "Menunjukkan sikap disiplin dan kerja sama yang baik."
         }
       ],
       "grades": [
@@ -38464,10 +38459,10 @@
         "izin": 1797161308310,
         "alpa": 1797161308310,
         "catatanWali": 1797161308310,
-        "ekskul": 1797161308310,
+        "ekskul": 1797830665382,
         "extraFields": 1797161308310
       },
-      "_updatedAt": 1797830652266,
+      "_updatedAt": 1797830665382,
       "_createdAt": 1797161308310,
       "_deleted": false,
       "_deletedAt": 0,
