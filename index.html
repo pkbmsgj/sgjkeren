@@ -6973,4 +6973,96 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+
+<!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_START -->
+<style id="sgj-hide-rapor-header-style">.sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }</style>
+<script>
+(function() {
+  const TITLE_RE = /^\s*LAPORAN\s+HASIL\s+BELAJAR\s*\(RAPOR\)\s*$/i;
+  const SUBTITLE_RE = /PKBM\s+Sunan\s+Gunung\s+Jati.*PROGRAM\s+PAKET|PROGRAM\s+PAKET\s+[ABC]\s*\(SETARA/i;
+  const PROTECTED_RE = /\b(NISN|Mata\s+Pelajaran|Capaian\s+Kompetensi|Nilai\s+Akhir|Nama\s+Peserta\s+Didik)\b/i;
+
+  function markHeaderElements(doc) {
+    if (!doc || !doc.body) return;
+    try {
+      const nodes = doc.body.querySelectorAll('h1, h2, h3, h4, div, p, span, header');
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (!el || el.classList.contains('sgj-hidden-rapor-header')) continue;
+        // Cek elemen judul utama yang bukan pembungkus besar
+        if (el.children.length > 2) continue;
+        const txt = (el.textContent || '').trim();
+        if (!TITLE_RE.test(txt)) continue;
+
+        // Periksa apakah elemen induknya adalah kotak header rapor (berisi judul + baris PKBM/Paket)
+        const parent = el.parentElement;
+        if (parent && parent !== doc.body) {
+          const parentText = (parent.textContent || '').trim();
+          const hasTable = !!parent.querySelector('table');
+          if (!hasTable && parentText.length <= 260 && !PROTECTED_RE.test(parentText)) {
+            parent.classList.add('sgj-hidden-rapor-header');
+            continue;
+          }
+        }
+
+        // Jika induk terlalu besar, sembunyikan judul dan elemen subtitle di sebelahnya saja
+        el.classList.add('sgj-hidden-rapor-header');
+        let next = el.nextElementSibling;
+        let step = 0;
+        while (next && step < 3) {
+          const nextText = (next.textContent || '').trim();
+          if (SUBTITLE_RE.test(nextText) && !next.querySelector('table') && nextText.length <= 200) {
+            next.classList.add('sgj-hidden-rapor-header');
+          }
+          next = next.nextElementSibling;
+          step++;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function runCleanup() {
+    markHeaderElements(document);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runCleanup);
+  } else {
+    runCleanup();
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(runCleanup);
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  // Tangani juga jika aplikasi mencetak rapor melalui popup window (window.open + document.write)
+  if (!window.__sgjOrigWindowOpen) {
+    window.__sgjOrigWindowOpen = window.open;
+    window.open = function() {
+      const win = window.__sgjOrigWindowOpen.apply(this, arguments);
+      try {
+        if (win && win.document && typeof win.document.write === 'function') {
+          const origWrite = win.document.write.bind(win.document);
+          win.document.write = function(markup) {
+            const res = origWrite(markup);
+            try {
+              if (!win.document.getElementById('sgj-hide-rapor-header-style')) {
+                const st = win.document.createElement('style');
+                st.id = 'sgj-hide-rapor-header-style';
+                st.textContent = ".sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }";
+                (win.document.head || win.document.documentElement).appendChild(st);
+              }
+              markHeaderElements(win.document);
+            } catch (err) {}
+            return res;
+          };
+        }
+      } catch (err) {}
+      return win;
+    };
+  }
+})();
+</script>
+<!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_END -->
 </body></html>
