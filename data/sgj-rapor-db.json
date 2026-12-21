@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797830449184,
+  "updatedAt": 1797830452866,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -36778,7 +36778,7 @@
       "tahunPelajaran": "2026/2027",
       "waliKelas": "Ike Mayasari,S.Pd.I",
       "nipWaliKelas": "-",
-      "sakit": 0,
+      "sakit": 3,
       "izin": 0,
       "alpa": 0,
       "catatanWali": "Pertahankan semangat belajar, kedisiplinan, dan keaktifan dalam setiap kegiatan pembelajaran di PKBM Sunan Gunung Jati.",
@@ -37020,14 +37020,14 @@
         "tahunPelajaran": 1797161308308,
         "waliKelas": 1797161308308,
         "nipWaliKelas": 1797161308308,
-        "sakit": 1797161308308,
+        "sakit": 1797830450402,
         "izin": 1797161308308,
         "alpa": 1797161308308,
         "catatanWali": 1797161308308,
         "ekskul": 1797830447268,
         "extraFields": 1797161308308
       },
-      "_updatedAt": 1797830447268,
+      "_updatedAt": 1797830450402,
       "_createdAt": 1797161308308,
       "_deleted": false,
       "_deletedAt": 0,
