@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832943938,
+  "updatedAt": 1797832947480,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -57160,30 +57160,30 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Geografi",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami karakteristik wilayah, pemetaan sederhana, serta pelestarian sumber daya alam pada Fase F.",
+          "nilai": 79,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami karakteristik wilayah, pemetaan sederhana, serta pelestarian sumber daya alam pada Fase F; terus tingkatkan kesadaran mitigasi lingkungan dan pemanfaatan ruang secara berkelanjutan.",
           "editableName": true,
           "key": "pilihan_2",
           "order": 10,
-          "nilaiUpdatedAt": 1797161308345,
-          "capaianUpdatedAt": 1797161308345,
+          "nilaiUpdatedAt": 1797832942284,
+          "capaianUpdatedAt": 1797832942284,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797161308345,
-          "updatedBy": ""
+          "updatedAt": 1797832942284,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Informatika",
-          "nilai": 88,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mengoperasikan perangkat digital, mengolah informasi, serta menerapkan etika berinternet dengan aman pada Fase F.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam mengoperasikan perangkat digital, mengolah informasi, serta menerapkan etika berinternet dengan aman pada Fase F; terus tingkatkan pemanfaatan teknologi digital secara produktif, kreatif, dan bertanggung jawab.",
           "editableName": true,
           "key": "pilihan_3",
           "order": 11,
-          "nilaiUpdatedAt": 1797161308345,
-          "capaianUpdatedAt": 1797161308345,
+          "nilaiUpdatedAt": 1797832944203,
+          "capaianUpdatedAt": 1797832944203,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797161308345,
-          "updatedBy": ""
+          "updatedAt": 1797832944203,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
@@ -57262,7 +57262,7 @@
         "ekskul": 1797161308345,
         "extraFields": 1797161308345
       },
-      "_updatedAt": 1797832939340,
+      "_updatedAt": 1797832944203,
       "_createdAt": 1797161308345,
       "_deleted": false,
       "_deletedAt": 0,
