@@ -6976,56 +6976,102 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 
 
 
+
 <!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_START -->
 <style id="sgj-hide-rapor-header-style">.sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }
 
 .sgj-capaian-divider-block {
-  width: 100%;
-  margin: 10px 0 12px 0;
-  padding: 0;
-  page-break-inside: avoid;
-  break-inside: avoid;
+  display: block !important;
+  width: 100% !important;
+  margin: 10px 0 12px 0 !important;
+  padding: 0 !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
 }
 .sgj-capaian-line {
-  border: 0;
-  border-top: 2px solid #000000;
-  margin: 0 0 10px 0;
-  height: 0;
-  width: 100%;
-  display: block;
+  display: block !important;
+  width: 100% !important;
+  height: 0 !important;
+  border: 0 !important;
+  border-top: 2px solid #000000 !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
 }
 .sgj-capaian-title {
-  text-align: center;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  color: #000000;
-  margin: 0;
-  line-height: 1.4;
+  display: block !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.5px !important;
+  color: #000000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
 }</style>
 <script>
 (function() {
   const REMOVE_HEADER = true;
   const ADD_DIVIDER = true;
   const CAPAIAN_TITLE = "CAPAIAN HASIL BELAJAR";
-  const COMBINED_CSS = ".sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }\n\n.sgj-capaian-divider-block {\n  width: 100%;\n  margin: 10px 0 12px 0;\n  padding: 0;\n  page-break-inside: avoid;\n  break-inside: avoid;\n}\n.sgj-capaian-line {\n  border: 0;\n  border-top: 2px solid #000000;\n  margin: 0 0 10px 0;\n  height: 0;\n  width: 100%;\n  display: block;\n}\n.sgj-capaian-title {\n  text-align: center;\n  font-weight: 700;\n  font-size: 13px;\n  letter-spacing: 0.5px;\n  color: #000000;\n  margin: 0;\n  line-height: 1.4;\n}";
+  const COMBINED_CSS = ".sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }\n\n.sgj-capaian-divider-block {\n  display: block !important;\n  width: 100% !important;\n  margin: 10px 0 12px 0 !important;\n  padding: 0 !important;\n  page-break-inside: avoid !important;\n  break-inside: avoid !important;\n}\n.sgj-capaian-line {\n  display: block !important;\n  width: 100% !important;\n  height: 0 !important;\n  border: 0 !important;\n  border-top: 2px solid #000000 !important;\n  margin: 0 0 10px 0 !important;\n  padding: 0 !important;\n  -webkit-print-color-adjust: exact !important;\n  print-color-adjust: exact !important;\n}\n.sgj-capaian-title {\n  display: block !important;\n  text-align: center !important;\n  font-weight: 700 !important;\n  font-size: 13px !important;\n  letter-spacing: 0.5px !important;\n  color: #000000 !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  line-height: 1.4 !important;\n}";
 
   const TITLE_RE = /^\s*LAPORAN\s+HASIL\s+BELAJAR\s*\(RAPOR\)\s*$/i;
   const SUBTITLE_RE = /PKBM\s+Sunan\s+Gunung\s+Jati.*PROGRAM\s+PAKET|PROGRAM\s+PAKET\s+[ABC]\s*\(SETARA/i;
   const PROTECTED_RE = /\b(NISN|Mata\s+Pelajaran|Capaian\s+Kompetensi|Nilai\s+Akhir|Nama\s+Peserta\s+Didik)\b/i;
 
-  // Filter ketat khusus header Rapor Nilai (mengecualikan halaman Keterangan/Biodata Peserta Didik)
+  // Filter khusus membedakan Rapor Nilai vs Keterangan Peserta Didik (Biodata)
   const BIODATA_EXCLUDE_RE = /(Jenis\s+Kelamin|Tempat[\s,/]+Tanggal\s+Lahir|Tempat\s+Lahir|Agama|Nama\s+Orang\s+Tua|Pekerjaan\s+Orang\s+Tua|Keterangan\s+Tentang\s+Diri|Status\s+dalam\s+Keluarga|Anak\s+Ke|Pas\s+Foto|Diterima\s+di)/i;
-  const GRADE_TABLE_RE = /(Mata\s+Pelajaran|Nilai\s+Akhir|Capaian\s+Kompetensi)/i;
+  const GRADE_TABLE_RE = /(Mata\s+Pelajaran|Muatan\s+Pelajaran|Nilai\s+Akhir|Capaian\s+Kompetensi)/i;
+  const RAPOR_META_RE = /(Semester|Tahun\s+Pelajaran|Tahun\s+Ajaran|Kelas\s*\/\s*Fase|Program)/i;
 
-  function isRaporNilaiHeaderText(txt) {
-    if (!txt || txt.length > 900) return false;
-    if (!/Nama\s+Peserta\s+Didik/i.test(txt)) return false;
-    // Wajib memiliki Semester DAN Tahun Pelajaran (ciri khas header rapor nilai, bukan biodata)
-    if (!/Semester/i.test(txt) || !/Tahun\s+Pelajaran/i.test(txt)) return false;
-    if (GRADE_TABLE_RE.test(txt)) return false;
-    if (BIODATA_EXCLUDE_RE.test(txt)) return false;
+  function normText(el) {
+    return ((el && el.textContent) || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function isGradeTable(tbl) {
+    const clean = normText(tbl);
+    if (!clean || BIODATA_EXCLUDE_RE.test(clean)) return false;
+    const hasSubject = /(Mata\s+Pelajaran|Muatan\s+Pelajaran)/i.test(clean);
+    const hasScore = /(Nilai\s+Akhir|Nilai|Capaian\s+Kompetensi|Predikat)/i.test(clean);
+    return hasSubject && hasScore;
+  }
+
+  function findGradeTables(doc) {
+    const result = [];
+    const tables = doc.body.querySelectorAll('table');
+    for (let i = 0; i < tables.length; i++) {
+      if (isGradeTable(tables[i])) {
+        result.push(tables[i]);
+      }
+    }
+    return result;
+  }
+
+  function isRaporNilaiHeaderText(clean) {
+    if (!clean || clean.length > 1600) return false;
+    if (!/Nama\s+Peserta\s+Didik/i.test(clean)) return false;
+    if (!RAPOR_META_RE.test(clean)) return false;
+    if (GRADE_TABLE_RE.test(clean)) return false;
+    if (BIODATA_EXCLUDE_RE.test(clean)) return false;
     return true;
+  }
+
+  function createDividerNode(doc) {
+    const wrap = doc.createElement('div');
+    wrap.className = 'sgj-capaian-divider-block';
+
+    const line = doc.createElement('div');
+    line.className = 'sgj-capaian-line';
+
+    const titleEl = doc.createElement('div');
+    titleEl.className = 'sgj-capaian-title';
+    titleEl.textContent = CAPAIAN_TITLE;
+
+    wrap.appendChild(line);
+    wrap.appendChild(titleEl);
+    return wrap;
   }
 
   function markHeaderElements(doc) {
@@ -7036,12 +7082,12 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         const el = nodes[i];
         if (!el || el.classList.contains('sgj-hidden-rapor-header')) continue;
         if (el.children.length > 2) continue;
-        const txt = (el.textContent || '').trim();
+        const txt = normText(el);
         if (!TITLE_RE.test(txt)) continue;
 
         const parent = el.parentElement;
         if (parent && parent !== doc.body) {
-          const parentText = (parent.textContent || '').trim();
+          const parentText = normText(parent);
           const hasTable = !!parent.querySelector('table');
           if (!hasTable && parentText.length <= 260 && !PROTECTED_RE.test(parentText)) {
             parent.classList.add('sgj-hidden-rapor-header');
@@ -7053,7 +7099,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         let next = el.nextElementSibling;
         let step = 0;
         while (next && step < 3) {
-          const nextText = (next.textContent || '').trim();
+          const nextText = normText(next);
           if (SUBTITLE_RE.test(nextText) && !next.querySelector('table') && nextText.length <= 200) {
             next.classList.add('sgj-hidden-rapor-header');
           }
@@ -7067,25 +7113,28 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
   function insertCapaianDivider(doc) {
     if (!ADD_DIVIDER || !doc || !doc.body) return;
     try {
+      // Syarat mutlak: hanya berjalan jika halaman memuat tabel nilai mata pelajaran
+      // (otomatis mencegah muncul di halaman Keterangan Peserta Didik / Biodata)
+      const gradeTables = findGradeTables(doc);
+      if (gradeTables.length === 0) return;
+
       const candidates = [];
       const tables = doc.body.querySelectorAll('table');
       for (let i = 0; i < tables.length; i++) {
         const tbl = tables[i];
-        const txt = (tbl.textContent || '');
-        if (isRaporNilaiHeaderText(txt)) {
+        if (isRaporNilaiHeaderText(normText(tbl))) {
           candidates.push(tbl);
         }
       }
 
       if (candidates.length === 0) {
-        const blocks = doc.body.querySelectorAll('div, section');
+        const blocks = doc.body.querySelectorAll('div, section, header');
         for (let i = 0; i < blocks.length; i++) {
           const el = blocks[i];
           if (el.classList.contains('sgj-capaian-divider-block')) continue;
-          const txt = (el.textContent || '');
-          if (isRaporNilaiHeaderText(txt)) {
-            const hasInnerMatch = Array.from(el.querySelectorAll('div, section, table')).some(function(child) {
-              return isRaporNilaiHeaderText(child.textContent || '');
+          if (isRaporNilaiHeaderText(normText(el))) {
+            const hasInnerMatch = Array.from(el.querySelectorAll('div, section, header, table')).some(function(child) {
+              return isRaporNilaiHeaderText(normText(child));
             });
             if (!hasInnerMatch) {
               candidates.push(el);
@@ -7094,25 +7143,26 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
         }
       }
 
+      let insertedCount = 0;
       for (let j = 0; j < candidates.length; j++) {
         const target = candidates[j];
         if (!target || !target.parentNode) continue;
         const nextEl = target.nextElementSibling;
-        if (nextEl && nextEl.classList && nextEl.classList.contains('sgj-capaian-divider-block')) continue;
+        if (nextEl && nextEl.classList && nextEl.classList.contains('sgj-capaian-divider-block')) {
+          insertedCount++;
+          continue;
+        }
+        target.insertAdjacentElement('afterend', createDividerNode(doc));
+        insertedCount++;
+      }
 
-        const wrap = doc.createElement('div');
-        wrap.className = 'sgj-capaian-divider-block';
-
-        const hr = doc.createElement('hr');
-        hr.className = 'sgj-capaian-line';
-
-        const titleEl = doc.createElement('div');
-        titleEl.className = 'sgj-capaian-title';
-        titleEl.textContent = CAPAIAN_TITLE;
-
-        wrap.appendChild(hr);
-        wrap.appendChild(titleEl);
-        target.insertAdjacentElement('afterend', wrap);
+      // Jalur cadangan wajib: jika blok identitas tidak cocok dengan pola standar,
+      // sisipkan garis & judul tepat di atas tabel nilai mata pelajaran pertama
+      if (insertedCount === 0 && !doc.body.querySelector('.sgj-capaian-divider-block')) {
+        const firstGradeTable = gradeTables[0];
+        if (firstGradeTable && firstGradeTable.parentNode) {
+          firstGradeTable.insertAdjacentElement('beforebegin', createDividerNode(doc));
+        }
       }
     } catch (e) {}
   }
@@ -7131,6 +7181,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
   } else {
     runCleanup();
   }
+  window.addEventListener('beforeprint', runCleanup);
 
   if (typeof MutationObserver !== 'undefined') {
     const obs = new MutationObserver(runCleanup);
@@ -7155,6 +7206,10 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
             } catch (err) {}
           };
 
+          if (typeof win.addEventListener === 'function') {
+            win.addEventListener('beforeprint', injectIntoPopup);
+            win.addEventListener('load', injectIntoPopup);
+          }
           if (typeof win.document.write === 'function') {
             const origWrite = win.document.write.bind(win.document);
             win.document.write = function(markup) {
