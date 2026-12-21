@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797833366140,
+  "updatedAt": 1797833369565,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -19984,7 +19984,7 @@
       "waliKelas": "NURSAMAD,SE",
       "nipWaliKelas": "-",
       "sakit": 2,
-      "izin": 0,
+      "izin": 2,
       "alpa": 0,
       "catatanWali": "Pertahankan semangat belajar, kedisiplinan, dan keaktifan dalam setiap kegiatan pembelajaran di PKBM Sunan Gunung Jati.",
       "ekskul": [
@@ -20231,13 +20231,13 @@
         "waliKelas": 1797161308283,
         "nipWaliKelas": 1797161308283,
         "sakit": 1797833362679,
-        "izin": 1797161308283,
+        "izin": 1797833366139,
         "alpa": 1797161308283,
         "catatanWali": 1797161308283,
         "ekskul": 1797823100105,
         "extraFields": 1797161308283
       },
-      "_updatedAt": 1797833362679,
+      "_updatedAt": 1797833366139,
       "_createdAt": 1797161308283,
       "_deleted": false,
       "_deletedAt": 0,
