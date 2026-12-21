@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832940036,
+  "updatedAt": 1797832943938,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -57132,30 +57132,30 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Ekonomi",
-          "nilai": "",
-          "capaian": "Mengikuti pembelajaran Ekonomi pada Fase F dan mulai memahami memahami konsep kebutuhan, pengelolaan keuangan sederhana, serta kegiatan ekonomi masyarakat.",
+          "nilai": 78,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep kebutuhan, pengelolaan keuangan sederhana, serta kegiatan ekonomi masyarakat pada Fase F; terus tingkatkan penerapan literasi finansial dan analisis peluang usaha secara bijak.",
           "editableName": true,
           "key": "pilihan_0",
           "order": 8,
-          "nilaiUpdatedAt": 1797832936244,
-          "capaianUpdatedAt": 1797832936244,
+          "nilaiUpdatedAt": 1797832937192,
+          "capaianUpdatedAt": 1797832937192,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797832936244,
+          "updatedAt": 1797832937192,
           "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Sosiologi",
-          "nilai": 86,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami interaksi sosial, keberagaman masyarakat, dan peran individu dalam lingkungan sosial pada Fase F.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami interaksi sosial, keberagaman masyarakat, dan peran individu dalam lingkungan sosial pada Fase F; terus tingkatkan kepekaan sosial serta penyikapan secara bijak terhadap perubahan di masyarakat.",
           "editableName": true,
           "key": "pilihan_1",
           "order": 9,
-          "nilaiUpdatedAt": 1797161308345,
-          "capaianUpdatedAt": 1797161308345,
+          "nilaiUpdatedAt": 1797832939340,
+          "capaianUpdatedAt": 1797832939340,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797161308345,
-          "updatedBy": ""
+          "updatedAt": 1797832939340,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
@@ -57262,7 +57262,7 @@
         "ekskul": 1797161308345,
         "extraFields": 1797161308345
       },
-      "_updatedAt": 1797832936244,
+      "_updatedAt": 1797832939340,
       "_createdAt": 1797161308345,
       "_deleted": false,
       "_deletedAt": 0,
