@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797835161088,
+  "updatedAt": 1797835165733,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -48931,27 +48931,27 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Pancasila",
-          "nilai": 75,
-          "capaian": "Cukup mampu dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F, perlu latihan rutin pada penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
+          "nilai": 82,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami nilai-nilai Pancasila, norma, hak serta kewajiban sebagai warga negara pada Fase F; terus tingkatkan penerapan sikap gotong royong, musyawarah, dan kepedulian sosial secara nyata.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_pancasila",
           "order": 1,
-          "nilaiUpdatedAt": 1797309969651,
-          "capaianUpdatedAt": 1797309969651,
+          "nilaiUpdatedAt": 1797835162974,
+          "capaianUpdatedAt": 1797835162974,
           "nameUpdatedAt": 1797161308334,
-          "updatedAt": 1797309969651,
-          "updatedBy": "Guru-4D6A"
+          "updatedAt": 1797835162974,
+          "updatedBy": "Guru-FTA8"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Bahasa Indonesia",
-          "nilai": 8,
-          "capaian": "Perlu bimbingan lebih lanjut dalam menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan pada Fase F serta penguatan ketepatan struktur kalimat, pengembangan kosakata, dan kejelasan penyampaian ide.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam menyimak, membaca pemahaman, berbicara, serta menuangkan gagasan secara runtut dalam bentuk tulisan pada Fase F; terus tingkatkan ketepatan struktur kalimat, pengembangan kosakata, dan kejelasan penyampaian ide.",
           "key": "kelompok_mata_pelajaran_umum__bahasa_indonesia",
           "order": 2,
-          "nilaiUpdatedAt": 1797835158334,
-          "capaianUpdatedAt": 1797835158334,
+          "nilaiUpdatedAt": 1797835159477,
+          "capaianUpdatedAt": 1797835159477,
           "nameUpdatedAt": 1797161308334,
-          "updatedAt": 1797835158334,
+          "updatedAt": 1797835159477,
           "updatedBy": "Guru-FTA8"
         },
         {
@@ -49152,7 +49152,7 @@
         "ekskul": 1797161308334,
         "extraFields": 1797161308334
       },
-      "_updatedAt": 1797835158334,
+      "_updatedAt": 1797835162974,
       "_createdAt": 1797161308334,
       "_deleted": false,
       "_deletedAt": 0,
