@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832970319,
+  "updatedAt": 1797832975016,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -57201,28 +57201,28 @@
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
           "name": "Keterampilan",
-          "nilai": 88,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mempraktikkan keterampilan fungsional dan vokasional sesuai tahapan kerja yang aman serta rapi pada Fase F.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam mempraktikkan keterampilan fungsional dan vokasional sesuai tahapan kerja yang aman serta rapi pada Fase F; terus tingkatkan kualitas hasil karya, kreativitas, dan kemandirian dalam mengembangkannya sebagai bekal kecakapan hidup.",
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__keterampilan",
           "order": 13,
-          "nilaiUpdatedAt": 1797161308345,
-          "capaianUpdatedAt": 1797161308345,
+          "nilaiUpdatedAt": 1797832969653,
+          "capaianUpdatedAt": 1797832969653,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797161308345,
-          "updatedBy": ""
+          "updatedAt": 1797832969653,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Muatan Lokal",
           "name": "Muatan Lokal (Bahasa Cirebon)",
-          "nilai": 86,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mengenal, menggunakan, serta melestarikan bahasa dan kearifan budaya lokal Cirebon dengan santun pada Fase F.",
+          "nilai": 8,
+          "capaian": "Perlu bimbingan lebih lanjut dalam mengenal, menggunakan, serta melestarikan bahasa dan kearifan budaya lokal Cirebon dengan santun pada Fase F serta penguatan penggunaan unggah-ungguh bahasa daerah secara tepat dalam komunikasi sehari-hari.",
           "key": "muatan_lokal__muatan_lokal_bahasa_cirebon",
           "order": 14,
-          "nilaiUpdatedAt": 1797161308345,
-          "capaianUpdatedAt": 1797161308345,
+          "nilaiUpdatedAt": 1797832971737,
+          "capaianUpdatedAt": 1797832971737,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797161308345,
-          "updatedBy": ""
+          "updatedAt": 1797832971737,
+          "updatedBy": "Guru-TJIM"
         }
       ],
       "extraFields": {},
@@ -57262,7 +57262,7 @@
         "ekskul": 1797161308345,
         "extraFields": 1797161308345
       },
-      "_updatedAt": 1797832966732,
+      "_updatedAt": 1797832971737,
       "_createdAt": 1797161308345,
       "_deleted": false,
       "_deletedAt": 0,
