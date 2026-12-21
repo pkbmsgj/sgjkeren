@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832451228,
+  "updatedAt": 1797832454712,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -55421,16 +55421,16 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Sosiologi",
-          "nilai": 86,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami interaksi sosial, keberagaman masyarakat, dan peran individu dalam lingkungan sosial pada Fase F.",
+          "nilai": "",
+          "capaian": "Mengikuti pembelajaran Sosiologi pada Fase F dan mulai memahami memahami interaksi sosial, keberagaman masyarakat, dan peran individu dalam lingkungan sosial.",
           "editableName": true,
           "key": "pilihan_1",
           "order": 9,
-          "nilaiUpdatedAt": 1797161308342,
-          "capaianUpdatedAt": 1797161308342,
+          "nilaiUpdatedAt": 1797832449406,
+          "capaianUpdatedAt": 1797832449406,
           "nameUpdatedAt": 1797161308342,
-          "updatedAt": 1797161308342,
-          "updatedBy": ""
+          "updatedAt": 1797832449406,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
@@ -55537,7 +55537,7 @@
         "ekskul": 1797161308342,
         "extraFields": 1797161308342
       },
-      "_updatedAt": 1797832445983,
+      "_updatedAt": 1797832449406,
       "_createdAt": 1797161308342,
       "_deleted": false,
       "_deletedAt": 0,
