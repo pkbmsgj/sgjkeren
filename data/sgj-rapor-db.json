@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832229952,
+  "updatedAt": 1797832233149,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -55065,14 +55065,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Bahasa Inggris",
-          "nilai": 7,
-          "capaian": "Perlu bimbingan lebih lanjut dalam memahami kosakata dasar, teks sederhana, dan ungkapan komunikasi Bahasa Inggris pada Fase F serta penguatan kepercayaan diri dalam bercakap-cakap serta ketepatan struktur kalimat tertulis.",
+          "nilai": 75,
+          "capaian": "Cukup mampu dalam memahami kosakata dasar, teks sederhana, dan ungkapan komunikasi Bahasa Inggris pada Fase F, perlu latihan rutin pada kepercayaan diri dalam bercakap-cakap serta ketepatan struktur kalimat tertulis.",
           "key": "kelompok_mata_pelajaran_umum__bahasa_inggris",
           "order": 4,
-          "nilaiUpdatedAt": 1797832225676,
-          "capaianUpdatedAt": 1797832225676,
+          "nilaiUpdatedAt": 1797832226725,
+          "capaianUpdatedAt": 1797832226725,
           "nameUpdatedAt": 1797161308342,
-          "updatedAt": 1797832225676,
+          "updatedAt": 1797832226725,
           "updatedBy": "Guru-TJIM"
         },
         {
@@ -55247,7 +55247,7 @@
         "ekskul": 1797832020143,
         "extraFields": 1797161308342
       },
-      "_updatedAt": 1797832225676,
+      "_updatedAt": 1797832226725,
       "_createdAt": 1797161308342,
       "_deleted": false,
       "_deletedAt": 0,
