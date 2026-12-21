@@ -6974,27 +6974,56 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 })();
 </script>
 
+
 <!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_START -->
-<style id="sgj-hide-rapor-header-style">.sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }</style>
+<style id="sgj-hide-rapor-header-style">.sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }
+
+.sgj-capaian-divider-block {
+  width: 100%;
+  margin: 10px 0 12px 0;
+  padding: 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.sgj-capaian-line {
+  border: 0;
+  border-top: 2px solid #000000;
+  margin: 0 0 10px 0;
+  height: 0;
+  width: 100%;
+  display: block;
+}
+.sgj-capaian-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: #000000;
+  margin: 0;
+  line-height: 1.4;
+}</style>
 <script>
 (function() {
+  const REMOVE_HEADER = true;
+  const ADD_DIVIDER = true;
+  const CAPAIAN_TITLE = "CAPAIAN HASIL BELAJAR";
+  const COMBINED_CSS = ".sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }\n\n.sgj-capaian-divider-block {\n  width: 100%;\n  margin: 10px 0 12px 0;\n  padding: 0;\n  page-break-inside: avoid;\n  break-inside: avoid;\n}\n.sgj-capaian-line {\n  border: 0;\n  border-top: 2px solid #000000;\n  margin: 0 0 10px 0;\n  height: 0;\n  width: 100%;\n  display: block;\n}\n.sgj-capaian-title {\n  text-align: center;\n  font-weight: 700;\n  font-size: 13px;\n  letter-spacing: 0.5px;\n  color: #000000;\n  margin: 0;\n  line-height: 1.4;\n}";
+
   const TITLE_RE = /^\s*LAPORAN\s+HASIL\s+BELAJAR\s*\(RAPOR\)\s*$/i;
   const SUBTITLE_RE = /PKBM\s+Sunan\s+Gunung\s+Jati.*PROGRAM\s+PAKET|PROGRAM\s+PAKET\s+[ABC]\s*\(SETARA/i;
   const PROTECTED_RE = /\b(NISN|Mata\s+Pelajaran|Capaian\s+Kompetensi|Nilai\s+Akhir|Nama\s+Peserta\s+Didik)\b/i;
 
   function markHeaderElements(doc) {
-    if (!doc || !doc.body) return;
+    if (!REMOVE_HEADER || !doc || !doc.body) return;
     try {
       const nodes = doc.body.querySelectorAll('h1, h2, h3, h4, div, p, span, header');
       for (let i = 0; i < nodes.length; i++) {
         const el = nodes[i];
         if (!el || el.classList.contains('sgj-hidden-rapor-header')) continue;
-        // Cek elemen judul utama yang bukan pembungkus besar
         if (el.children.length > 2) continue;
         const txt = (el.textContent || '').trim();
         if (!TITLE_RE.test(txt)) continue;
 
-        // Periksa apakah elemen induknya adalah kotak header rapor (berisi judul + baris PKBM/Paket)
         const parent = el.parentElement;
         if (parent && parent !== doc.body) {
           const parentText = (parent.textContent || '').trim();
@@ -7005,7 +7034,6 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
           }
         }
 
-        // Jika induk terlalu besar, sembunyikan judul dan elemen subtitle di sebelahnya saja
         el.classList.add('sgj-hidden-rapor-header');
         let next = el.nextElementSibling;
         let step = 0;
@@ -7021,8 +7049,68 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     } catch (e) {}
   }
 
+  function insertCapaianDivider(doc) {
+    if (!ADD_DIVIDER || !doc || !doc.body) return;
+    try {
+      const candidates = [];
+      const tables = doc.body.querySelectorAll('table');
+      for (let i = 0; i < tables.length; i++) {
+        const tbl = tables[i];
+        const txt = (tbl.textContent || '');
+        if (/Nama\s+Peserta\s+Didik/i.test(txt) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(txt) && !/(Mata\s+Pelajaran|Nilai\s+Akhir)/i.test(txt)) {
+          candidates.push(tbl);
+        }
+      }
+
+      if (candidates.length === 0) {
+        const blocks = doc.body.querySelectorAll('div, section');
+        for (let i = 0; i < blocks.length; i++) {
+          const el = blocks[i];
+          if (el.classList.contains('sgj-capaian-divider-block')) continue;
+          const txt = (el.textContent || '');
+          if (txt.length > 1000) continue;
+          if (/Nama\s+Peserta\s+Didik/i.test(txt) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(txt) && !/(Mata\s+Pelajaran|Nilai\s+Akhir)/i.test(txt)) {
+            const hasInnerMatch = Array.from(el.querySelectorAll('div, section, table')).some(function(child) {
+              const ct = child.textContent || '';
+              return /Nama\s+Peserta\s+Didik/i.test(ct) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(ct);
+            });
+            if (!hasInnerMatch) {
+              candidates.push(el);
+            }
+          }
+        }
+      }
+
+      for (let j = 0; j < candidates.length; j++) {
+        const target = candidates[j];
+        if (!target || !target.parentNode) continue;
+        const nextEl = target.nextElementSibling;
+        if (nextEl && nextEl.classList && nextEl.classList.contains('sgj-capaian-divider-block')) continue;
+
+        const wrap = doc.createElement('div');
+        wrap.className = 'sgj-capaian-divider-block';
+
+        const hr = doc.createElement('hr');
+        hr.className = 'sgj-capaian-line';
+
+        const titleEl = doc.createElement('div');
+        titleEl.className = 'sgj-capaian-title';
+        titleEl.textContent = CAPAIAN_TITLE;
+
+        wrap.appendChild(hr);
+        wrap.appendChild(titleEl);
+        target.insertAdjacentElement('afterend', wrap);
+      }
+    } catch (e) {}
+  }
+
+  function applyAllLayoutPatches(doc) {
+    markHeaderElements(doc);
+    insertCapaianDivider(doc);
+  }
+
   function runCleanup() {
-    markHeaderElements(document);
+    applyAllLayoutPatches(document);
   }
 
   if (document.readyState === 'loading') {
@@ -7036,27 +7124,40 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     obs.observe(document.documentElement, { childList: true, subtree: true });
   }
 
-  // Tangani juga jika aplikasi mencetak rapor melalui popup window (window.open + document.write)
   if (!window.__sgjOrigWindowOpen) {
     window.__sgjOrigWindowOpen = window.open;
     window.open = function() {
       const win = window.__sgjOrigWindowOpen.apply(this, arguments);
       try {
-        if (win && win.document && typeof win.document.write === 'function') {
-          const origWrite = win.document.write.bind(win.document);
-          win.document.write = function(markup) {
-            const res = origWrite(markup);
+        if (win && win.document) {
+          const injectIntoPopup = function() {
             try {
               if (!win.document.getElementById('sgj-hide-rapor-header-style')) {
                 const st = win.document.createElement('style');
                 st.id = 'sgj-hide-rapor-header-style';
-                st.textContent = ".sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }";
+                st.textContent = COMBINED_CSS;
                 (win.document.head || win.document.documentElement).appendChild(st);
               }
-              markHeaderElements(win.document);
+              applyAllLayoutPatches(win.document);
             } catch (err) {}
-            return res;
           };
+
+          if (typeof win.document.write === 'function') {
+            const origWrite = win.document.write.bind(win.document);
+            win.document.write = function(markup) {
+              const res = origWrite(markup);
+              injectIntoPopup();
+              return res;
+            };
+          }
+          if (typeof win.document.close === 'function') {
+            const origClose = win.document.close.bind(win.document);
+            win.document.close = function() {
+              const res = origClose();
+              injectIntoPopup();
+              return res;
+            };
+          }
         }
       } catch (err) {}
       return win;
