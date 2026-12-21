@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832244547,
+  "updatedAt": 1797832247933,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -55117,16 +55117,16 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Ekonomi",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami konsep kebutuhan, pengelolaan keuangan sederhana, serta kegiatan ekonomi masyarakat pada Fase F.",
+          "nilai": 80,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami konsep kebutuhan, pengelolaan keuangan sederhana, serta kegiatan ekonomi masyarakat pada Fase F; terus tingkatkan penerapan literasi finansial dan analisis peluang usaha secara bijak.",
           "editableName": true,
           "key": "pilihan_0",
           "order": 8,
-          "nilaiUpdatedAt": 1797161308342,
-          "capaianUpdatedAt": 1797161308342,
+          "nilaiUpdatedAt": 1797832243916,
+          "capaianUpdatedAt": 1797832243916,
           "nameUpdatedAt": 1797161308342,
-          "updatedAt": 1797161308342,
-          "updatedBy": ""
+          "updatedAt": 1797832243916,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
@@ -55247,7 +55247,7 @@
         "ekskul": 1797832020143,
         "extraFields": 1797161308342
       },
-      "_updatedAt": 1797832238182,
+      "_updatedAt": 1797832243916,
       "_createdAt": 1797161308342,
       "_deleted": false,
       "_deletedAt": 0,
