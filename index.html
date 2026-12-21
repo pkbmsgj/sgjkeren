@@ -6975,6 +6975,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 </script>
 
 
+
 <!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_START -->
 <style id="sgj-hide-rapor-header-style">.sgj-hidden-rapor-header { display: none !important; } @media print { .sgj-hidden-rapor-header { display: none !important; } }
 
@@ -7012,6 +7013,20 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
   const TITLE_RE = /^\s*LAPORAN\s+HASIL\s+BELAJAR\s*\(RAPOR\)\s*$/i;
   const SUBTITLE_RE = /PKBM\s+Sunan\s+Gunung\s+Jati.*PROGRAM\s+PAKET|PROGRAM\s+PAKET\s+[ABC]\s*\(SETARA/i;
   const PROTECTED_RE = /\b(NISN|Mata\s+Pelajaran|Capaian\s+Kompetensi|Nilai\s+Akhir|Nama\s+Peserta\s+Didik)\b/i;
+
+  // Filter ketat khusus header Rapor Nilai (mengecualikan halaman Keterangan/Biodata Peserta Didik)
+  const BIODATA_EXCLUDE_RE = /(Jenis\s+Kelamin|Tempat[\s,/]+Tanggal\s+Lahir|Tempat\s+Lahir|Agama|Nama\s+Orang\s+Tua|Pekerjaan\s+Orang\s+Tua|Keterangan\s+Tentang\s+Diri|Status\s+dalam\s+Keluarga|Anak\s+Ke|Pas\s+Foto|Diterima\s+di)/i;
+  const GRADE_TABLE_RE = /(Mata\s+Pelajaran|Nilai\s+Akhir|Capaian\s+Kompetensi)/i;
+
+  function isRaporNilaiHeaderText(txt) {
+    if (!txt || txt.length > 900) return false;
+    if (!/Nama\s+Peserta\s+Didik/i.test(txt)) return false;
+    // Wajib memiliki Semester DAN Tahun Pelajaran (ciri khas header rapor nilai, bukan biodata)
+    if (!/Semester/i.test(txt) || !/Tahun\s+Pelajaran/i.test(txt)) return false;
+    if (GRADE_TABLE_RE.test(txt)) return false;
+    if (BIODATA_EXCLUDE_RE.test(txt)) return false;
+    return true;
+  }
 
   function markHeaderElements(doc) {
     if (!REMOVE_HEADER || !doc || !doc.body) return;
@@ -7057,7 +7072,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
       for (let i = 0; i < tables.length; i++) {
         const tbl = tables[i];
         const txt = (tbl.textContent || '');
-        if (/Nama\s+Peserta\s+Didik/i.test(txt) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(txt) && !/(Mata\s+Pelajaran|Nilai\s+Akhir)/i.test(txt)) {
+        if (isRaporNilaiHeaderText(txt)) {
           candidates.push(tbl);
         }
       }
@@ -7068,11 +7083,9 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
           const el = blocks[i];
           if (el.classList.contains('sgj-capaian-divider-block')) continue;
           const txt = (el.textContent || '');
-          if (txt.length > 1000) continue;
-          if (/Nama\s+Peserta\s+Didik/i.test(txt) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(txt) && !/(Mata\s+Pelajaran|Nilai\s+Akhir)/i.test(txt)) {
+          if (isRaporNilaiHeaderText(txt)) {
             const hasInnerMatch = Array.from(el.querySelectorAll('div, section, table')).some(function(child) {
-              const ct = child.textContent || '';
-              return /Nama\s+Peserta\s+Didik/i.test(ct) && /(NISN|Satuan\s+Pendidikan|Tahun\s+Pelajaran)/i.test(ct);
+              return isRaporNilaiHeaderText(child.textContent || '');
             });
             if (!hasInnerMatch) {
               candidates.push(el);
