@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832738777,
+  "updatedAt": 1797832745190,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -56518,15 +56518,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Sejarah",
-          "nilai": 86,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami kronologi peristiwa sejarah bangsa dan mengambil keteladanan dari perjalanan sejarah pada Fase F.",
+          "nilai": "",
+          "capaian": "Mengikuti pembelajaran Sejarah pada Fase F dan mulai memahami memahami kronologi peristiwa sejarah bangsa dan mengambil keteladanan dari perjalanan sejarah.",
           "key": "kelompok_mata_pelajaran_umum__sejarah",
           "order": 5,
-          "nilaiUpdatedAt": 1797161308344,
-          "capaianUpdatedAt": 1797161308344,
+          "nilaiUpdatedAt": 1797832741124,
+          "capaianUpdatedAt": 1797832741124,
           "nameUpdatedAt": 1797161308344,
-          "updatedAt": 1797161308344,
-          "updatedBy": ""
+          "updatedAt": 1797832741124,
+          "updatedBy": "Guru-TJIM"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -56687,7 +56687,7 @@
         "ekskul": 1797161308344,
         "extraFields": 1797161308344
       },
-      "_updatedAt": 1797832734125,
+      "_updatedAt": 1797832741124,
       "_createdAt": 1797161308344,
       "_deleted": false,
       "_deletedAt": 0,
