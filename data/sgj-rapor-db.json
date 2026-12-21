@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797832966614,
+  "updatedAt": 1797832970319,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -57188,14 +57188,14 @@
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
           "name": "Pemberdayaan",
-          "nilai": 80,
+          "nilai": 79,
           "capaian": "Menunjukkan penguasaan baik dalam membangun kemandirian belajar, komunikasi positif, kerja sama, dan karakter dimensi profil lulusan pada Fase F; terus tingkatkan inisiatif diri, tanggung jawab, serta keberanian berperan aktif di lingkungan sekitar.",
           "key": "ko_kurikuler_muatan_pemberdayaan_dan_keterampilan__pemberdayaan",
           "order": 12,
-          "nilaiUpdatedAt": 1797832962442,
-          "capaianUpdatedAt": 1797832962442,
+          "nilaiUpdatedAt": 1797832966732,
+          "capaianUpdatedAt": 1797832966732,
           "nameUpdatedAt": 1797161308345,
-          "updatedAt": 1797832962442,
+          "updatedAt": 1797832966732,
           "updatedBy": "Guru-TJIM"
         },
         {
@@ -57262,7 +57262,7 @@
         "ekskul": 1797161308345,
         "extraFields": 1797161308345
       },
-      "_updatedAt": 1797832962442,
+      "_updatedAt": 1797832966732,
       "_createdAt": 1797161308345,
       "_deleted": false,
       "_deletedAt": 0,
