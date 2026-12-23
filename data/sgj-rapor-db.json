@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797991014745,
+  "updatedAt": 1797991018161,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -984,7 +984,7 @@
       "tahunPelajaran": "2026/2027",
       "waliKelas": "Griyana Anggreani, S.Pd",
       "nipWaliKelas": "-",
-      "sakit": 0,
+      "sakit": 1,
       "izin": 0,
       "alpa": 0,
       "catatanWali": "Pertahankan semangat belajar, kedisiplinan, dan keaktifan dalam setiap kegiatan pembelajaran di PKBM Sunan Gunung Jati.",
@@ -1170,14 +1170,14 @@
         "tahunPelajaran": 1797161308250,
         "waliKelas": 1797161308250,
         "nipWaliKelas": 1797161308250,
-        "sakit": 1797161308250,
+        "sakit": 1797991012395,
         "izin": 1797161308250,
         "alpa": 1797161308250,
         "catatanWali": 1797161308250,
         "ekskul": 1797991010017,
         "extraFields": 1797161308250
       },
-      "_updatedAt": 1797991010017,
+      "_updatedAt": 1797991012395,
       "_createdAt": 1797161308250,
       "_deleted": false,
       "_deletedAt": 0
