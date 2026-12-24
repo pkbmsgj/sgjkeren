@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798089119654,
+  "updatedAt": 1798089124679,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -14927,15 +14927,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Ilmu Pengetahuan Sosial",
-          "nilai": 86,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam memahami dinamika sosial, aktivitas ekonomi, dan kondisi geografis masyarakat pada Fase D.",
+          "nilai": 82,
+          "capaian": "Menunjukkan penguasaan baik dalam memahami dinamika sosial, aktivitas ekonomi, dan kondisi geografis masyarakat pada Fase D; terus tingkatkan analisis keterkaitan peristiwa sosial dengan kehidupan bermasyarakat masa kini.",
           "key": "kelompok_mata_pelajaran_umum__ilmu_pengetahuan_sosial",
           "order": 5,
-          "nilaiUpdatedAt": 1797161308275,
-          "capaianUpdatedAt": 1797161308275,
+          "nilaiUpdatedAt": 1798089121225,
+          "capaianUpdatedAt": 1798089121225,
           "nameUpdatedAt": 1797161308275,
-          "updatedAt": 1797161308275,
-          "updatedBy": ""
+          "updatedAt": 1798089121225,
+          "updatedBy": "Guru-L971"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -15053,7 +15053,7 @@
         "ekskul": 1797161308275,
         "extraFields": 1797161308275
       },
-      "_updatedAt": 1798089116675,
+      "_updatedAt": 1798089121225,
       "_createdAt": 1797161308275,
       "_deleted": false,
       "_deletedAt": 0
