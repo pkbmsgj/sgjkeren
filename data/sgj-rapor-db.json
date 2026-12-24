@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798089488956,
+  "updatedAt": 1798089497985,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -18389,11 +18389,11 @@
           "capaian": "Menunjukkan penguasaan sangat baik dalam mengapresiasi karya seni budaya serta mengekspresikan kreativitas melalui karya nyata pada Fase D.",
           "key": "kelompok_mata_pelajaran_umum__seni_dan_budaya",
           "order": 8,
-          "nilaiUpdatedAt": 1797161308280,
-          "capaianUpdatedAt": 1797161308280,
+          "nilaiUpdatedAt": 1798089495928,
+          "capaianUpdatedAt": 1798089495928,
           "nameUpdatedAt": 1797161308280,
-          "updatedAt": 1797161308280,
-          "updatedBy": ""
+          "updatedAt": 1798089495928,
+          "updatedBy": "Guru-L971"
         },
         {
           "group": "Ko Kurikuler Muatan Pemberdayaan dan Keterampilan",
@@ -18472,7 +18472,7 @@
         "ekskul": 1797161308280,
         "extraFields": 1797161308280
       },
-      "_updatedAt": 1798089486803,
+      "_updatedAt": 1798089495928,
       "_createdAt": 1797161308280,
       "_deleted": false,
       "_deletedAt": 0
