@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798089205700,
+  "updatedAt": 1798089208859,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -15194,14 +15194,14 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Jasmani Olahraga dan Kesehatan",
-          "nilai": 8,
-          "capaian": "Perlu bimbingan lebih lanjut dalam mempraktikkan gerak kebugaran jasmani, sportivitas, serta menerapkan pola hidup bersih dan sehat pada Fase D serta penguatan keteraturan latihan fisik dan pembiasaan gaya hidup sehat sehari-hari.",
+          "nilai": 84,
+          "capaian": "Menunjukkan penguasaan baik dalam mempraktikkan gerak kebugaran jasmani, sportivitas, serta menerapkan pola hidup bersih dan sehat pada Fase D; terus tingkatkan keteraturan latihan fisik dan pembiasaan gaya hidup sehat sehari-hari.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_jasmani_olahraga_dan_kesehatan",
           "order": 7,
-          "nilaiUpdatedAt": 1798089203814,
-          "capaianUpdatedAt": 1798089203814,
+          "nilaiUpdatedAt": 1798089204877,
+          "capaianUpdatedAt": 1798089204877,
           "nameUpdatedAt": 1797161308276,
-          "updatedAt": 1798089203814,
+          "updatedAt": 1798089204877,
           "updatedBy": "Guru-L971"
         },
         {
@@ -15294,7 +15294,7 @@
         "ekskul": 1797161308276,
         "extraFields": 1797161308276
       },
-      "_updatedAt": 1798089203814,
+      "_updatedAt": 1798089204877,
       "_createdAt": 1797161308276,
       "_deleted": false,
       "_deletedAt": 0
