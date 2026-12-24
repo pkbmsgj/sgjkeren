@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798089356638,
+  "updatedAt": 1798089363402,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -16815,15 +16815,15 @@
         {
           "group": "Kelompok Mata Pelajaran Umum",
           "name": "Pendidikan Agama Islam dan Budi Pekerti",
-          "nilai": 87,
+          "nilai": 86,
           "capaian": "Menunjukkan penguasaan sangat baik dalam memahami ajaran agama, melaksanakan ibadah, serta mengamalkan nilai akhlak mulia dalam kehidupan sehari-hari pada Fase D.",
           "key": "kelompok_mata_pelajaran_umum__pendidikan_agama_islam_dan_budi_pekerti",
           "order": 0,
-          "nilaiUpdatedAt": 1797161308278,
-          "capaianUpdatedAt": 1797161308278,
+          "nilaiUpdatedAt": 1798089361593,
+          "capaianUpdatedAt": 1798089361593,
           "nameUpdatedAt": 1797161308278,
-          "updatedAt": 1797161308278,
-          "updatedBy": ""
+          "updatedAt": 1798089361593,
+          "updatedBy": "Guru-L971"
         },
         {
           "group": "Kelompok Mata Pelajaran Umum",
@@ -17006,7 +17006,7 @@
         "ekskul": 1797161308278,
         "extraFields": 1797161308278
       },
-      "_updatedAt": 1798089350485,
+      "_updatedAt": 1798089361593,
       "_createdAt": 1797161308278,
       "_deleted": false,
       "_deletedAt": 0
