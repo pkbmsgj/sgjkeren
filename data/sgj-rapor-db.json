@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798092385720,
+  "updatedAt": 1798092389882,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -11649,7 +11649,7 @@
       "tahunPelajaran": "2026/2027",
       "waliKelas": "Monica Indrianie, S.d",
       "nipWaliKelas": "-",
-      "sakit": 0,
+      "sakit": 5,
       "izin": 0,
       "alpa": 0,
       "catatanWali": "Pertahankan semangat belajar, kedisiplinan, dan keaktifan dalam setiap kegiatan pembelajaran di PKBM Sunan Gunung Jati.",
@@ -11848,14 +11848,14 @@
         "tahunPelajaran": 1797161308271,
         "waliKelas": 1797161308271,
         "nipWaliKelas": 1797161308271,
-        "sakit": 1797161308271,
+        "sakit": 1798092387650,
         "izin": 1797161308271,
         "alpa": 1797161308271,
         "catatanWali": 1797161308271,
         "ekskul": 1798092383655,
         "extraFields": 1797161308271
       },
-      "_updatedAt": 1798092383655,
+      "_updatedAt": 1798092387650,
       "_createdAt": 1797161308271,
       "_deleted": false,
       "_deletedAt": 0
