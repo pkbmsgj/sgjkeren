@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798089040601,
+  "updatedAt": 1798089050158,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -14764,15 +14764,15 @@
         {
           "group": "Muatan Lokal",
           "name": "Muatan Lokal (Bahasa Cirebon)",
-          "nilai": 85,
-          "capaian": "Menunjukkan penguasaan sangat baik dalam mengenal, menggunakan, serta melestarikan bahasa dan kearifan budaya lokal Cirebon dengan santun pada Fase D.",
+          "nilai": 82,
+          "capaian": "Menunjukkan penguasaan baik dalam mengenal, menggunakan, serta melestarikan bahasa dan kearifan budaya lokal Cirebon dengan santun pada Fase D; terus tingkatkan penggunaan unggah-ungguh bahasa daerah secara tepat dalam komunikasi sehari-hari.",
           "key": "muatan_lokal__muatan_lokal_bahasa_cirebon",
           "order": 11,
-          "nilaiUpdatedAt": 1797161308275,
-          "capaianUpdatedAt": 1797161308275,
+          "nilaiUpdatedAt": 1798089048183,
+          "capaianUpdatedAt": 1798089048183,
           "nameUpdatedAt": 1797161308275,
-          "updatedAt": 1797161308275,
-          "updatedBy": ""
+          "updatedAt": 1798089048183,
+          "updatedBy": "Guru-L971"
         }
       ],
       "extraFields": {},
@@ -14812,7 +14812,7 @@
         "ekskul": 1797161308275,
         "extraFields": 1797161308275
       },
-      "_updatedAt": 1798089038476,
+      "_updatedAt": 1798089048183,
       "_createdAt": 1797161308275,
       "_deleted": false,
       "_deletedAt": 0
