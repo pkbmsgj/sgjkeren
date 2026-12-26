@@ -7521,4 +7521,183 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 })();
 </script>
 <!-- SGJ_AUTO_NAIK_KELAS_V2_END -->
+<!-- SGJ_PRINT_SCALE90_F4_LEGAL_V1_START -->
+<style id="sgj-print-scale90-f4-legal-style">
+  :root {
+    --sgj-print-scale: 0.9;
+    --sgj-f4-top-margin: 16mm;       /* 2x dari padding-top asli F4 (8mm) - naikkan jika hologram lebih rendah */
+    --sgj-f4-bottom-margin: 8mm;     /* Tetap seperti asli */
+    --sgj-f4-side-margin: 10mm;      /* Tetap seperti asli */
+    --sgj-legal-top-margin: 18mm;    /* 2x dari padding-top asli Legal (9mm) - naikkan jika hologram lebih rendah */
+    --sgj-legal-bottom-margin: 9mm;  /* Tetap seperti asli */
+    --sgj-legal-side-margin: 10.5mm; /* Tetap seperti asli */
+  }
+
+  /* Preview di layar = WYSIWYG sama persis dengan hasil cetak */
+  .paper-f4 .rapor-sheet {
+    padding: var(--sgj-f4-top-margin) var(--sgj-f4-side-margin) var(--sgj-f4-bottom-margin) var(--sgj-f4-side-margin) !important;
+  }
+
+  .paper-legal .rapor-sheet {
+    padding: var(--sgj-legal-top-margin) var(--sgj-legal-side-margin) var(--sgj-legal-bottom-margin) var(--sgj-legal-side-margin) !important;
+  }
+
+  /* Cover: terkunci 100% di dalam area aman, skala 90% rata tengah dari atas */
+  .paper-f4 .rapor-sheet.sheet-cover > .cover-outer-border,
+  .paper-legal .rapor-sheet.sheet-cover > .cover-outer-border {
+    height: 100% !important;
+    width: 100% !important;
+    transform: scale(var(--sgj-print-scale)) !important;
+    transform-origin: top center !important;
+  }
+
+  /* Identitas, Biodata & Nilai: skala dimulai dari atas-tengah agar rapi proporsional */
+  .paper-f4 .rapor-sheet > .rapor-sheet-inner,
+  .paper-legal .rapor-sheet > .rapor-sheet-inner {
+    transform-origin: top center !important;
+  }
+
+  @media print {
+    .paper-f4 .rapor-sheet {
+      width: 215mm !important;
+      height: 329mm !important;
+      max-height: 329mm !important;
+      padding: var(--sgj-f4-top-margin) var(--sgj-f4-side-margin) var(--sgj-f4-bottom-margin) var(--sgj-f4-side-margin) !important;
+      overflow: hidden !important;
+    }
+
+    .paper-legal .rapor-sheet {
+      width: 216mm !important;
+      height: 355mm !important;
+      max-height: 355mm !important;
+      padding: var(--sgj-legal-top-margin) var(--sgj-legal-side-margin) var(--sgj-legal-bottom-margin) var(--sgj-legal-side-margin) !important;
+      overflow: hidden !important;
+    }
+
+    .paper-f4 .rapor-sheet.sheet-cover > .cover-outer-border,
+    .paper-legal .rapor-sheet.sheet-cover > .cover-outer-border {
+      height: 100% !important;
+      width: 100% !important;
+      transform: scale(var(--sgj-print-scale)) !important;
+      transform-origin: top center !important;
+    }
+
+    .paper-f4 .rapor-sheet > .rapor-sheet-inner,
+    .paper-legal .rapor-sheet > .rapor-sheet-inner {
+      transform-origin: top center !important;
+    }
+  }
+</style>
+<script>
+(function() {
+  if (window.__SGJ_PRINT_SCALE90_F4_LEGAL_V1__) return;
+  window.__SGJ_PRINT_SCALE90_F4_LEGAL_V1__ = true;
+
+  var BASE_SCALE = 0.9;
+  var MIN_SAFETY_SCALE = 0.65;
+  var origFitAll = typeof window.fitAllSheetsToSinglePage === 'function'
+    ? window.fitAllSheetsToSinglePage
+    : null;
+
+  function getTargetPaperMode(container) {
+    if (!container) return null;
+    if (container.classList.contains('paper-f4')) return 'F4';
+    if (container.classList.contains('paper-legal')) return 'LEGAL';
+    return null;
+  }
+
+  function applyF4LegalScale90() {
+    var container = document.getElementById('rapor-print-container');
+    if (!container) return;
+
+    var paperMode = getTargetPaperMode(container);
+    if (!paperMode) {
+      // Kertas A4: bersihkan transformOrigin lalu jalankan fungsi asli 100% tanpa perubahan
+      var allInners = container.querySelectorAll('.rapor-sheet-inner');
+      for (var k = 0; k < allInners.length; k++) {
+        allInners[k].style.transformOrigin = '';
+      }
+      if (origFitAll) origFitAll.apply(this, arguments);
+      return;
+    }
+
+    var sheets = Array.from(container.querySelectorAll('.rapor-sheet'));
+    for (var i = 0; i < sheets.length; i++) {
+      var sheet = sheets[i];
+
+      // Cover sudah terkunci murni lewat CSS (height: 100% + scale(0.9) top center)
+      if (sheet.classList.contains('sheet-cover')) continue;
+
+      var inner = sheet.querySelector('.rapor-sheet-inner');
+      if (!inner) continue;
+
+      // Reset ke ukuran & spasi asli terlebih dahulu
+      inner.classList.remove('rapor-tight-spacing');
+      inner.style.transform = '';
+      inner.style.transformOrigin = 'top center';
+      inner.style.width = '100%';
+
+      var tables = Array.from(inner.querySelectorAll('.rapor-table'));
+      for (var t = 0; t < tables.length; t++) {
+        tables[t].style.fontSize = '';
+        tables[t].style.lineHeight = '';
+      }
+
+      var cs = window.getComputedStyle(sheet);
+      var padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      // Safety buffer 6px (~1,6mm) agar muat aman di layar (330/356mm) sekaligus saat print (329/355mm)
+      var availH = sheet.clientHeight - padY - 6;
+      if (availH <= 100) continue;
+
+      // 1. Jika sudah muat di skala tepat 90% dengan spasi & font asli -> langsung terapkan 90%
+      if ((inner.scrollHeight * BASE_SCALE) <= availH) {
+        inner.style.transform = 'scale(' + BASE_SCALE + ')';
+        continue;
+      }
+
+      // 2. Tahap 1: Rapatkan spasi antar-bagian, skala tetap 90%
+      inner.classList.add('rapor-tight-spacing');
+      if ((inner.scrollHeight * BASE_SCALE) <= availH) {
+        inner.style.transform = 'scale(' + BASE_SCALE + ')';
+        continue;
+      }
+
+      // 3. Tahap 2: Turunkan font tabel bertahap (minimal 8.5pt), skala tetap 90%
+      var stepFonts = [9.0, 8.8, 8.6, 8.5];
+      var fittedAt90 = false;
+      for (var f = 0; f < stepFonts.length; f++) {
+        var pt = stepFonts[f];
+        for (var j = 0; j < tables.length; j++) {
+          tables[j].style.fontSize = pt + 'pt';
+          tables[j].style.lineHeight = '1.14';
+        }
+        if ((inner.scrollHeight * BASE_SCALE) <= availH) {
+          inner.style.transform = 'scale(' + BASE_SCALE + ')';
+          fittedAt90 = true;
+          break;
+        }
+      }
+      if (fittedAt90) continue;
+
+      // 4. Pengaman Mutlak: Jika isi sangat panjang, turunkan skala di bawah 90% agar dilarang melebihi bawah
+      var finalContentH = inner.scrollHeight;
+      if (finalContentH > 0) {
+        var safeScale = Math.min(BASE_SCALE, Math.max(MIN_SAFETY_SCALE, (availH - 2) / finalContentH));
+        inner.style.transform = 'scale(' + safeScale.toFixed(4) + ')';
+      } else {
+        inner.style.transform = 'scale(' + BASE_SCALE + ')';
+      }
+    }
+  }
+
+  window.fitAllSheetsToSinglePage = applyF4LegalScale90;
+
+  // Dijalankan setelah patch SGJ_HIDE_RAPOR_PRINT_HEADER_V1 menyisipkan divider di beforeprint
+  window.addEventListener('beforeprint', applyF4LegalScale90);
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(applyF4LegalScale90, 80);
+  });
+})();
+</script>
+<!-- SGJ_PRINT_SCALE90_F4_LEGAL_V1_END -->
 </body></html>
