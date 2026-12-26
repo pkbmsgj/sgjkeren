@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798295169354,
+  "updatedAt": 1798296310095,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -12373,7 +12373,7 @@
       "pekerjaanWali": "-",
       "alamatWali": "-",
       "tanggalDiterima": "13 Juli 2026",
-      "semester": "1 (Ganjil)",
+      "semester": " (Ganjil)",
       "tahunPelajaran": "2026/2027",
       "waliKelas": "Monica Indrianie, S.Pd",
       "nipWaliKelas": "-",
@@ -12572,7 +12572,7 @@
         "pekerjaanWali": 1797161308272,
         "alamatWali": 1797161308272,
         "tanggalDiterima": 1797161308272,
-        "semester": 1797161308272,
+        "semester": 1798296302340,
         "tahunPelajaran": 1797161308272,
         "waliKelas": 1798092546758,
         "nipWaliKelas": 1797161308272,
@@ -12583,7 +12583,7 @@
         "ekskul": 1798092536288,
         "extraFields": 1797161308272
       },
-      "_updatedAt": 1798092546758,
+      "_updatedAt": 1798296302340,
       "_createdAt": 1797161308272,
       "_deleted": false,
       "_deletedAt": 0
