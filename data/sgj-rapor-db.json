@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798259670602,
+  "updatedAt": 1798259674303,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -35124,15 +35124,15 @@
         {
           "group": "Kelompok Mata Pelajaran Pilihan *)",
           "name": "Informatika",
-          "nilai": 89,
+          "nilai": 87,
           "capaian": "Menunjukkan penguasaan sangat baik dalam mengoperasikan perangkat digital, mengolah informasi, serta menerapkan etika berinternet dengan aman pada Fase E.",
           "editableName": true,
           "key": "pilihan_3",
           "order": 11,
-          "nilaiUpdatedAt": 1798259667638,
-          "capaianUpdatedAt": 1798259667638,
+          "nilaiUpdatedAt": 1798259670446,
+          "capaianUpdatedAt": 1798259670446,
           "nameUpdatedAt": 1797161308306,
-          "updatedAt": 1798259667638,
+          "updatedAt": 1798259670446,
           "updatedBy": "Guru-ZTBD"
         },
         {
@@ -35212,7 +35212,7 @@
         "ekskul": 1797161308306,
         "extraFields": 1797161308306
       },
-      "_updatedAt": 1798259667638,
+      "_updatedAt": 1798259670446,
       "_createdAt": 1797161308306,
       "_deleted": false,
       "_deletedAt": 0,
