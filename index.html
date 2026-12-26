@@ -7234,4 +7234,216 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 })();
 </script>
 <!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_END -->
+<!-- SGJ_AUTO_NAIK_KELAS_V1_START -->
+<script>
+(function() {
+  if (window.__SGJ_AUTO_NAIK_KELAS_V1_LOADED__) return;
+  window.__SGJ_AUTO_NAIK_KELAS_V1_LOADED__ = true;
+
+  var FINAL_GRADES = { 6: true, 9: true, 12: true };
+
+  var NEXT_CLASS_MAP = {
+    1:  { num: 2,  roman: 'II',   word: 'Dua' },
+    2:  { num: 3,  roman: 'III',  word: 'Tiga' },
+    3:  { num: 4,  roman: 'IV',   word: 'Empat' },
+    4:  { num: 5,  roman: 'V',    word: 'Lima' },
+    5:  { num: 6,  roman: 'VI',   word: 'Enam' },
+    7:  { num: 8,  roman: 'VIII', word: 'Delapan' },
+    8:  { num: 9,  roman: 'IX',   word: 'Sembilan' },
+    10: { num: 11, roman: 'XI',   word: 'Sebelas' },
+    11: { num: 12, roman: 'XII',  word: 'Dua Belas' }
+  };
+
+  var ROMAN_LIST = [
+    { roman: 'XII',  num: 12 },
+    { roman: 'XI',   num: 11 },
+    { roman: 'X',    num: 10 },
+    { roman: 'IX',   num: 9 },
+    { roman: 'VIII', num: 8 },
+    { roman: 'VII',  num: 7 },
+    { roman: 'VI',   num: 6 },
+    { roman: 'V',    num: 5 },
+    { roman: 'IV',   num: 4 },
+    { roman: 'III',  num: 3 },
+    { roman: 'II',   num: 2 },
+    { roman: 'I',    num: 1 }
+  ];
+
+  function parseGradeNumber(rawKelas) {
+    var text = String(rawKelas || '').toUpperCase().trim();
+    if (!text) return null;
+
+    // Abaikan angka tahun pelajaran seperti 2026/2027
+    var cleaned = text.replace(/20\d{2}\s*[/-]\s*20\d{2}/g, ' ').trim();
+
+    // 1. Cek angka Arab di awal atau setelah kata KELAS/KLS/ROMBEL (mis. "7", "10A", "Kelas 11 IPA 1")
+    var numMatch = cleaned.match(/(?:^|\b(?:KELAS|KLS|ROMBEL)\s*)(1[0-2]|[1-9])(?=$|[\s\-./,A-Z])/);
+    if (numMatch) {
+      var n = parseInt(numMatch[1], 10);
+      if (n >= 1 && n <= 12) return n;
+    }
+
+    // 2. Cek angka Romawi dari yang terpanjang ke terpendek (XII -> I)
+    for (var i = 0; i < ROMAN_LIST.length; i++) {
+      var item = ROMAN_LIST[i];
+      var re = new RegExp('(?:^|[^A-Z])' + item.roman + '(?=$|[^A-Z])');
+      if (re.test(cleaned)) {
+        return item.num;
+      }
+    }
+
+    return null;
+  }
+
+  function getKenaikanKelasInfo(st) {
+    if (!st) return { show: false, isFinal: false, currentNum: null, next: null };
+
+    var gradeNum = parseGradeNumber(st.kelas);
+    if (gradeNum === null && typeof window.normalizeKelasAndPaket === 'function') {
+      try {
+        var norm = window.normalizeKelasAndPaket(st.kelas, st.paket, st.fase);
+        if (norm && norm.kelas) {
+          gradeNum = parseGradeNumber(norm.kelas);
+        }
+      } catch (e) {}
+    }
+
+    if (gradeNum === null) {
+      return { show: false, isFinal: false, currentNum: null, next: null };
+    }
+
+    // Kelas akhir (6 / VI, 9 / IX, 12 / XII) -> LULUS, TIDAK diberi keterangan naik kelas
+    if (FINAL_GRADES[gradeNum]) {
+      return { show: false, isFinal: true, currentNum: gradeNum, next: null };
+    }
+
+    var nextInfo = NEXT_CLASS_MAP[gradeNum] || null;
+    if (!nextInfo) {
+      return { show: false, isFinal: false, currentNum: gradeNum, next: null };
+    }
+
+    return {
+      show: true,
+      isFinal: false,
+      currentNum: gradeNum,
+      next: nextInfo,
+      label: 'Naik ke kelas ' + nextInfo.roman + ' (' + nextInfo.word + ')'
+    };
+  }
+
+  function buildKenaikanBoxHtml(st) {
+    var info = getKenaikanKelasInfo(st);
+    if (!info.show || !info.next) return '';
+
+    var isCompactC = st && st.paket === 'Paket C';
+    return (
+      '\n            <!-- Auto Keterangan Kenaikan Kelas (Khusus Kelas Awal & Pertengahan) -->\n' +
+      '            <table class="rapor-table rapor-sub-section sgj-auto-naik-kelas-box ' + (isCompactC ? 'compact-paket-c' : '') + '" style="margin-top: 2.5mm;">\n' +
+      '              <thead>\n' +
+      '                <tr><th style="text-align: left;">Keterangan Kenaikan Kelas</th></tr>\n' +
+      '              </thead>\n' +
+      '              <tbody>\n' +
+      '                <tr>\n' +
+      '                  <td style="padding: 3px 6px;">\n' +
+      '                    Berdasarkan pencapaian kompetensi peserta didik, maka ditetapkan: <strong>' + info.label + '</strong>.\n' +
+      '                  </td>\n' +
+      '                </tr>\n' +
+      '              </tbody>\n' +
+      '            </table>\n'
+    );
+  }
+
+  function injectKenaikanIntoNilaiHtml(html, st) {
+    if (!html || typeof html !== 'string') return html;
+    if (html.indexOf('sgj-auto-naik-kelas-box') !== -1) return html;
+
+    var boxHtml = buildKenaikanBoxHtml(st);
+    if (!boxHtml) return html;
+
+    // Sisipkan tepat sebelum Blok Tanda Tangan Resmi (di bawah Catatan Wali Kelas)
+    var commentMarker = '<!-- Blok Tanda Tangan Resmi -->';
+    if (html.indexOf(commentMarker) !== -1) {
+      return html.replace(commentMarker, boxHtml + '\n            ' + commentMarker);
+    }
+
+    var signDivRegex = /(<div[^>]*class="[^"]*rapor-sign-block[^"]*"[^>]*>)/i;
+    if (signDivRegex.test(html)) {
+      return html.replace(signDivRegex, boxHtml + '\n            $1');
+    }
+
+    return html;
+  }
+
+  // 1. Wrap buildNilaiSheetHtml secara non-intrusif (tanpa mengubah kode asli)
+  if (typeof window.buildNilaiSheetHtml === 'function') {
+    var origBuildNilaiSheetHtml = window.buildNilaiSheetHtml;
+    window.buildNilaiSheetHtml = function(st, sch) {
+      var html = origBuildNilaiSheetHtml.apply(this, arguments);
+      try {
+        return injectKenaikanIntoNilaiHtml(html, st);
+      } catch (err) {
+        return html;
+      }
+    };
+  }
+
+  // 2. Indikator status otomatis di Editor Input Nilai (read-only, non-intrusif)
+  function updateEditorKenaikanBadge() {
+    try {
+      var catatanEl = document.getElementById('grade-catatan');
+      if (!catatanEl || !catatanEl.parentElement) return;
+      if (typeof window.getActiveStudent !== 'function') return;
+
+      var st = window.getActiveStudent();
+      var badge = document.getElementById('sgj-auto-naik-kelas-info');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.id = 'sgj-auto-naik-kelas-info';
+        badge.style.cssText = 'margin-top:8px;padding:7px 10px;border-radius:10px;font-size:11px;line-height:1.4;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;';
+        catatanEl.parentElement.appendChild(badge);
+      }
+
+      if (!st) {
+        badge.style.display = 'none';
+        return;
+      }
+
+      var info = getKenaikanKelasInfo(st);
+      badge.style.display = 'block';
+      if (info.show) {
+        badge.style.borderColor = '#86efac';
+        badge.style.background = '#f0fdf4';
+        badge.style.color = '#166534';
+        badge.innerHTML = '<strong>Auto Keterangan Naik Kelas (Aktif):</strong> Otomatis tampil di rapor — <strong>' + info.label + '</strong>.';
+      } else if (info.isFinal) {
+        badge.style.borderColor = '#fde68a';
+        badge.style.background = '#fffbeb';
+        badge.style.color = '#92400e';
+        badge.innerHTML = '<strong>Kelas Akhir (Kelas ' + (st.kelas || info.currentNum) + '):</strong> Keterangan naik kelas otomatis <strong>tidak ditampilkan</strong> (lulus).';
+      } else {
+        badge.style.borderColor = '#cbd5e1';
+        badge.style.background = '#f8fafc';
+        badge.style.color = '#475569';
+        badge.innerHTML = '<strong>Auto Keterangan Naik Kelas:</strong> Kelas belum terdeteksi.';
+      }
+    } catch (e) {}
+  }
+
+  if (typeof window.renderGradeEditor === 'function') {
+    var origRenderGradeEditor = window.renderGradeEditor;
+    window.renderGradeEditor = function() {
+      var res = origRenderGradeEditor.apply(this, arguments);
+      updateEditorKenaikanBadge();
+      return res;
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(updateEditorKenaikanBadge, 50);
+  });
+
+  window.__sgjGetKenaikanKelasInfo = getKenaikanKelasInfo;
+})();
+</script>
+<!-- SGJ_AUTO_NAIK_KELAS_V1_END -->
 </body></html>
