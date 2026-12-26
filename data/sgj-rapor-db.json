@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798293425529,
+  "updatedAt": 1798294126687,
   "school": {
     "yayasan": "YAYASAN SUNAN GUNUNG JATI KOTA CIREBON",
     "namaSekolah": "PKBM Sunan Gunung Jati",
@@ -68,7 +68,7 @@
       "pekerjaanWali": "-",
       "alamatWali": "-",
       "tanggalDiterima": "13 Juli 2026",
-      "semester": "1 (Ganjil)",
+      "semester": "2",
       "tahunPelajaran": "2026/2027",
       "waliKelas": "Carno, S.pd",
       "nipWaliKelas": "-",
@@ -254,7 +254,7 @@
         "pekerjaanWali": 1797161308247,
         "alamatWali": 1797161308247,
         "tanggalDiterima": 1797161308247,
-        "semester": 1797161308247,
+        "semester": 1798294117901,
         "tahunPelajaran": 1797161308247,
         "waliKelas": 1797822686752,
         "nipWaliKelas": 1797161308247,
@@ -265,7 +265,7 @@
         "ekskul": 1797834711814,
         "extraFields": 1797161308247
       },
-      "_updatedAt": 1798096556969,
+      "_updatedAt": 1798294117901,
       "_createdAt": 1797161308247,
       "_deleted": false,
       "_deletedAt": 0
