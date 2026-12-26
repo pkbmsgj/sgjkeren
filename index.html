@@ -7234,11 +7234,11 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 })();
 </script>
 <!-- SGJ_HIDE_RAPOR_PRINT_HEADER_V1_END -->
-<!-- SGJ_AUTO_NAIK_KELAS_V1_START -->
+<!-- SGJ_AUTO_NAIK_KELAS_V2_START -->
 <script>
 (function() {
-  if (window.__SGJ_AUTO_NAIK_KELAS_V1_LOADED__) return;
-  window.__SGJ_AUTO_NAIK_KELAS_V1_LOADED__ = true;
+  if (window.__SGJ_AUTO_NAIK_KELAS_V2_LOADED__) return;
+  window.__SGJ_AUTO_NAIK_KELAS_V2_LOADED__ = true;
 
   var FINAL_GRADES = { 6: true, 9: true, 12: true };
 
@@ -7269,21 +7269,61 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     { roman: 'I',    num: 1 }
   ];
 
+  function escText(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function isSemesterDua(rawSemester) {
+    var text = String(rawSemester || '').toUpperCase().trim();
+    if (!text) return false;
+
+    // Abaikan tahun pelajaran / tahun 4 digit (mis. 2026/2027 atau 2026) agar angka 2 tidak salah terbaca
+    var cleaned = text
+      .replace(/20\d{2}\s*[/-]\s*20\d{2}/g, ' ')
+      .replace(/\b20\d{2}\b/g, ' ')
+      .trim();
+
+    // Jika eksplisit Ganjil/Gasal tanpa kata Genap -> bukan Semester 2
+    if (/\b(GANJIL|GASAL)\b/.test(cleaned) && !/\bGENAP\b/.test(cleaned)) {
+      return false;
+    }
+
+    // Cek kata GENAP
+    if (/\bGENAP\b/.test(cleaned)) {
+      return true;
+    }
+
+    // Cek angka 2 berdiri sendiri ("2", "2 (Genap)", "Semester 2", "Smt 2", "2/Genap")
+    if (/(?:^|[^0-9])2(?=$|[^0-9])/.test(cleaned)) {
+      return true;
+    }
+
+    // Cek Romawi II berdiri sendiri ("II", "II (Genap)", "Semester II", "Smt II")
+    if (/(?:^|[^A-Z])II(?=$|[^A-Z])/.test(cleaned)) {
+      return true;
+    }
+
+    return false;
+  }
+
   function parseGradeNumber(rawKelas) {
     var text = String(rawKelas || '').toUpperCase().trim();
     if (!text) return null;
 
-    // Abaikan angka tahun pelajaran seperti 2026/2027
     var cleaned = text.replace(/20\d{2}\s*[/-]\s*20\d{2}/g, ' ').trim();
 
-    // 1. Cek angka Arab di awal atau setelah kata KELAS/KLS/ROMBEL (mis. "7", "10A", "Kelas 11 IPA 1")
+    // 1. Cek angka Arab di awal atau setelah KELAS/KLS/ROMBEL (mis. "7", "10A", "Kelas 11 IPA 1")
     var numMatch = cleaned.match(/(?:^|\b(?:KELAS|KLS|ROMBEL)\s*)(1[0-2]|[1-9])(?=$|[\s\-./,A-Z])/);
     if (numMatch) {
       var n = parseInt(numMatch[1], 10);
       if (n >= 1 && n <= 12) return n;
     }
 
-    // 2. Cek angka Romawi dari yang terpanjang ke terpendek (XII -> I)
+    // 2. Cek angka Romawi dari terpanjang ke terpendek (XII -> I)
     for (var i = 0; i < ROMAN_LIST.length; i++) {
       var item = ROMAN_LIST[i];
       var re = new RegExp('(?:^|[^A-Z])' + item.roman + '(?=$|[^A-Z])');
@@ -7296,9 +7336,13 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
   }
 
   function getKenaikanKelasInfo(st) {
-    if (!st) return { show: false, isFinal: false, currentNum: null, next: null };
+    if (!st) {
+      return { show: false, isSemester2: false, isFinal: false, currentNum: null, next: null, label: '' };
+    }
 
+    var sem2 = isSemesterDua(st.semester);
     var gradeNum = parseGradeNumber(st.kelas);
+
     if (gradeNum === null && typeof window.normalizeKelasAndPaket === 'function') {
       try {
         var norm = window.normalizeKelasAndPaket(st.kelas, st.paket, st.fase);
@@ -7309,25 +7353,29 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     }
 
     if (gradeNum === null) {
-      return { show: false, isFinal: false, currentNum: null, next: null };
+      return { show: false, isSemester2: sem2, isFinal: false, currentNum: null, next: null, label: '' };
     }
 
-    // Kelas akhir (6 / VI, 9 / IX, 12 / XII) -> LULUS, TIDAK diberi keterangan naik kelas
+    // Kelas akhir (6 / VI, 9 / IX, 12 / XII) -> LULUS, tidak pernah diberi keterangan naik kelas
     if (FINAL_GRADES[gradeNum]) {
-      return { show: false, isFinal: true, currentNum: gradeNum, next: null };
+      return { show: false, isSemester2: sem2, isFinal: true, currentNum: gradeNum, next: null, label: '' };
     }
 
     var nextInfo = NEXT_CLASS_MAP[gradeNum] || null;
     if (!nextInfo) {
-      return { show: false, isFinal: false, currentNum: gradeNum, next: null };
+      return { show: false, isSemester2: sem2, isFinal: false, currentNum: gradeNum, next: null, label: '' };
     }
 
+    var labelText = 'Naik ke kelas ' + nextInfo.roman + ' (' + nextInfo.word + ')';
+
+    // Khusus Semester 2: hanya tampil jika sem2 === true
     return {
-      show: true,
+      show: sem2,
+      isSemester2: sem2,
       isFinal: false,
       currentNum: gradeNum,
       next: nextInfo,
-      label: 'Naik ke kelas ' + nextInfo.roman + ' (' + nextInfo.word + ')'
+      label: labelText
     };
   }
 
@@ -7337,7 +7385,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 
     var isCompactC = st && st.paket === 'Paket C';
     return (
-      '\n            <!-- Auto Keterangan Kenaikan Kelas (Khusus Kelas Awal & Pertengahan) -->\n' +
+      '\n            <!-- Auto Keterangan Kenaikan Kelas (Khusus Semester 2, Kelas Awal & Pertengahan) -->\n' +
       '            <table class="rapor-table rapor-sub-section sgj-auto-naik-kelas-box ' + (isCompactC ? 'compact-paket-c' : '') + '" style="margin-top: 2.5mm;">\n' +
       '              <thead>\n' +
       '                <tr><th style="text-align: left;">Keterangan Kenaikan Kelas</th></tr>\n' +
@@ -7345,7 +7393,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
       '              <tbody>\n' +
       '                <tr>\n' +
       '                  <td style="padding: 3px 6px;">\n' +
-      '                    Berdasarkan pencapaian kompetensi peserta didik, maka ditetapkan: <strong>' + info.label + '</strong>.\n' +
+      '                    Berdasarkan pencapaian kompetensi peserta didik, maka ditetapkan: <strong>' + escText(info.label) + '</strong>.\n' +
       '                  </td>\n' +
       '                </tr>\n' +
       '              </tbody>\n' +
@@ -7360,7 +7408,6 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     var boxHtml = buildKenaikanBoxHtml(st);
     if (!boxHtml) return html;
 
-    // Sisipkan tepat sebelum Blok Tanda Tangan Resmi (di bawah Catatan Wali Kelas)
     var commentMarker = '<!-- Blok Tanda Tangan Resmi -->';
     if (html.indexOf(commentMarker) !== -1) {
       return html.replace(commentMarker, boxHtml + '\n            ' + commentMarker);
@@ -7374,7 +7421,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     return html;
   }
 
-  // 1. Wrap buildNilaiSheetHtml secara non-intrusif (tanpa mengubah kode asli)
+  // 1. Wrap buildNilaiSheetHtml secara non-intrusif (berlaku untuk Preview, Cetak Satuan & Cetak Massal)
   if (typeof window.buildNilaiSheetHtml === 'function') {
     var origBuildNilaiSheetHtml = window.buildNilaiSheetHtml;
     window.buildNilaiSheetHtml = function(st, sch) {
@@ -7410,16 +7457,22 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
 
       var info = getKenaikanKelasInfo(st);
       badge.style.display = 'block';
-      if (info.show) {
-        badge.style.borderColor = '#86efac';
-        badge.style.background = '#f0fdf4';
-        badge.style.color = '#166534';
-        badge.innerHTML = '<strong>Auto Keterangan Naik Kelas (Aktif):</strong> Otomatis tampil di rapor — <strong>' + info.label + '</strong>.';
-      } else if (info.isFinal) {
+
+      if (info.isFinal) {
         badge.style.borderColor = '#fde68a';
         badge.style.background = '#fffbeb';
         badge.style.color = '#92400e';
-        badge.innerHTML = '<strong>Kelas Akhir (Kelas ' + (st.kelas || info.currentNum) + '):</strong> Keterangan naik kelas otomatis <strong>tidak ditampilkan</strong> (lulus).';
+        badge.innerHTML = '<strong>Kelas Akhir (Kelas ' + escText(st.kelas || info.currentNum) + '):</strong> Keterangan naik kelas otomatis <strong>tidak ditampilkan</strong> (lulus).';
+      } else if (info.show) {
+        badge.style.borderColor = '#86efac';
+        badge.style.background = '#f0fdf4';
+        badge.style.color = '#166534';
+        badge.innerHTML = '<strong>Auto Keterangan Naik Kelas (Aktif — Semester 2):</strong> Otomatis tampil di rapor — <strong>' + escText(info.label) + '</strong>.';
+      } else if (info.next && !info.isSemester2) {
+        badge.style.borderColor = '#bae6fd';
+        badge.style.background = '#f0f9ff';
+        badge.style.color = '#075985';
+        badge.innerHTML = '<strong>Auto Keterangan Naik Kelas (Siap untuk Semester 2):</strong> Tidak tampil di Semester 1. Nanti saat Semester diisi <strong>2 (Genap)</strong>, otomatis muncul <strong>' + escText(info.label) + '</strong>.';
       } else {
         badge.style.borderColor = '#cbd5e1';
         badge.style.background = '#f8fafc';
@@ -7429,6 +7482,7 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     } catch (e) {}
   }
 
+  // Hook render & perubahan field agar indikator selalu sinkron secara live
   if (typeof window.renderGradeEditor === 'function') {
     var origRenderGradeEditor = window.renderGradeEditor;
     window.renderGradeEditor = function() {
@@ -7438,12 +7492,33 @@ Aplikasi E-Rapor Pendidikan Kesetaraan (Paket A, Paket B, Paket C) Kurikulum Nas
     };
   }
 
+  if (typeof window.updateActiveStudentField === 'function') {
+    var origUpdateActiveStudentField = window.updateActiveStudentField;
+    window.updateActiveStudentField = function(field) {
+      var res = origUpdateActiveStudentField.apply(this, arguments);
+      if (field === 'semester' || field === 'kelas' || field === 'paket') {
+        updateEditorKenaikanBadge();
+      }
+      return res;
+    };
+  }
+
+  if (typeof window.patchGradeEditorLive === 'function') {
+    var origPatchGradeEditorLive = window.patchGradeEditorLive;
+    window.patchGradeEditorLive = function() {
+      var res = origPatchGradeEditorLive.apply(this, arguments);
+      updateEditorKenaikanBadge();
+      return res;
+    };
+  }
+
   window.addEventListener('DOMContentLoaded', function() {
     setTimeout(updateEditorKenaikanBadge, 50);
   });
 
+  window.__sgjIsSemesterDua = isSemesterDua;
   window.__sgjGetKenaikanKelasInfo = getKenaikanKelasInfo;
 })();
 </script>
-<!-- SGJ_AUTO_NAIK_KELAS_V1_END -->
+<!-- SGJ_AUTO_NAIK_KELAS_V2_END -->
 </body></html>
